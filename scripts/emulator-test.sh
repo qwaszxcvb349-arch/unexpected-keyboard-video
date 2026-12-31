@@ -83,6 +83,7 @@ adb shell uiautomator dump /sdcard/ui4.xml > /dev/null 2>&1
 adb shell cat /sdcard/ui4.xml > shots/07-decor-ui.xml || true
 adb shell input keyevent 4 || true
 sleep 3
+adb logcat -d > shots/logcat-silent.txt
 
 adb shell ls -la /data/user_de/0/juloo.keyboard2.video/shared_prefs > shots/06-prefs-dir.txt 2>&1 || true
 adb shell cat /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml > shots/06-prefs.txt 2>&1 || true

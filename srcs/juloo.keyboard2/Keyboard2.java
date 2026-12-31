@@ -168,7 +168,8 @@ public class Keyboard2 extends InputMethodService
   {
     Log.i("UKVideo", "tools pane: opening");
     if (_tools_pane == null)
-      _tools_pane = new ToolsPane(this, new ToolsPane.Callback()
+      _tools_pane = new ToolsPane(new ContextThemeWrapper(this, _config.theme),
+          new ToolsPane.Callback()
       {
         public void tool_clicked(String id)
         {
@@ -470,7 +471,8 @@ public class Keyboard2 extends InputMethodService
   {
     Log.i("UKVideo", "decor pane: opening");
     if (_decor_pane == null)
-      _decor_pane = new DecorPane(this, _decor_callback);
+      _decor_pane = new DecorPane(new ContextThemeWrapper(this, _config.theme),
+          _decor_callback);
     _decor_pane.refresh();
     setInputView(_decor_pane.view());
   }
