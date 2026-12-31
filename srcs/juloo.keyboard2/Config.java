@@ -28,6 +28,12 @@ public final class Config extends ConfigPrefs
 
   private final SharedPreferences _prefs;
 
+  /** The preferences this configuration was read from. */
+  public SharedPreferences prefs()
+  {
+    return _prefs;
+  }
+
   // From resources
   public final float marginTop;
   public final float keyPadding;

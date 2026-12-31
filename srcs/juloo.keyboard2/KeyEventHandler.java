@@ -268,9 +268,28 @@ public final class KeyEventHandler
     InputConnection conn = _recv.getCurrentInputConnection();
     if (conn == null)
       return;
+    android.content.SharedPreferences prefs = _config.prefs();
+    // Arabic digits and punctuation, for single characters only.
+    if (text.length() == 1)
+    {
+      text = Shortcuts.Typing.digits(text,
+          prefs.getBoolean(Shortcuts.Typing.KEY_ARABIC_DIGITS, false));
+      if (prefs.getBoolean(Shortcuts.Typing.KEY_ARABIC_PUNCT, true))
+        text = Shortcuts.Typing.punctuation(text);
+    }
     _autocap.typed(text);
     _typedword.typed(text);
     conn.commitText(text, 1);
+    // A space or a new line ends the word: expand a shortcut if one matches.
+    if ((text.equals(" ") || text.equals("\n"))
+        && prefs.getBoolean(Shortcuts.KEY_ENABLED, true))
+    {
+      try
+      {
+        Shortcuts.apply_before_cursor(conn, prefs);
+      }
+      catch (Exception e) { /* Never break typing. */ }
+    }
   }
 
   void replace_surrounding_text(int remove_before, int remove_after,
