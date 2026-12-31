@@ -110,7 +110,10 @@ field_text() {
 adb shell am start -a android.intent.action.SENDTO -d sms:10087 || true
 sleep 6
 adb shell input tap 540 1240 || true
+sleep 3
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel keyboard > /dev/null || true
 sleep 4
+adb exec-out screencap -p > shots/18a-touch-start.png
 echo "touch: starting" > shots/18-touch.txt
 for point in "60 1528 edge-left" "196 1528 between-keys" "940 1528 edge-right" "540 1490 top-of-key" "540 1560 bottom-of-key"; do
   set -- $point

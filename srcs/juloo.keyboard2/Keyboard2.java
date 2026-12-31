@@ -158,6 +158,7 @@ public class Keyboard2 extends InputMethodService
             case "emoji_search": show_emoji_search(); break;
             case "stickers": show_stickers(); break;
             case "keyboard":
+              ensure_visible();
               setInputView(_keyboard_container_view);
               _keyboard_layout_view.reset();
               break;
