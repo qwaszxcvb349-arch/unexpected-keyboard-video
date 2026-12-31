@@ -101,6 +101,31 @@ adb exec-out screencap -p > shots/16-stickers.png
 open_panel keyboard
 adb exec-out screencap -p > shots/17-keyboard-again.png
 adb logcat -d -s UKVideo | grep 'debug panel' | tail -12 || true
+# Touch accuracy: taps on key edges, on a corner and between two keys must
+# each produce exactly one letter, and fast repeated taps must not drop any.
+field_text() {
+  adb shell uiautomator dump /sdcard/ui9.xml > /dev/null 2>&1
+  adb shell cat /sdcard/ui9.xml 2>/dev/null | grep -o 'text="[^"]*"' | sed -n '2p'
+}
+adb shell am start -a android.intent.action.SENDTO -d sms:10087 || true
+sleep 6
+adb shell input tap 540 1240 || true
+sleep 4
+echo "touch: starting" > shots/18-touch.txt
+for point in "60 1528 edge-left" "196 1528 between-keys" "940 1528 edge-right" "540 1490 top-of-key" "540 1560 bottom-of-key"; do
+  set -- $point
+  adb shell input tap $1 $2 || true
+  sleep 2
+  echo "tap $1,$2 ($3) -> $(field_text)" >> shots/18-touch.txt
+done
+adb shell input tap 540 1528 || true
+adb shell input tap 540 1528 || true
+adb shell input tap 540 1528 || true
+sleep 3
+echo "fast triple tap -> $(field_text)" >> shots/18-touch.txt
+adb exec-out screencap -p > shots/18-touch.png
+cat shots/18-touch.txt
+
 adb logcat -d > shots/logcat-silent.txt
 
 adb shell ls -la /data/user_de/0/juloo.keyboard2.video/shared_prefs > shots/06-prefs-dir.txt 2>&1 || true
