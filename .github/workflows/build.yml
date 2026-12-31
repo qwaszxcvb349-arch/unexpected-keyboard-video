@@ -179,6 +179,18 @@ jobs:
             sleep 20
             adb exec-out screencap -p > shots/03b-keyboard-video-contact.png
             adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
+            # Decorated text panel: swipe left on the Ctrl key (its fifth gesture is "decor").
+            adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
+            sleep 6
+            adb shell input tap 540 2170 || true
+            sleep 8
+            adb shell input text "hello" || true
+            sleep 2
+            adb shell input swipe 120 1988 10 1988 400 || true
+            sleep 6
+            adb exec-out screencap -p > shots/07-decor-panel.png
+            adb shell uiautomator dump /sdcard/ui4.xml > /dev/null 2>&1
+            adb shell cat /sdcard/ui4.xml > shots/07-decor-ui.xml || true
             adb logcat -d > shots/logcat-silent.txt
             grep -i -E 'FATAL|AndroidRuntime|Video background|AndroidXMedia3' shots/logcat-silent.txt | head -40 || true
 
