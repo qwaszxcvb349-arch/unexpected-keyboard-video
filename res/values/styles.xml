@@ -90,7 +90,7 @@
     <item name="android:layout_width">wrap_content</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:layout_gravity">center_vertical</item>
-    <item name="android:layout_marginRight">12dp</item>
+    <item name="android:layout_marginEnd">12dp</item>
   </style>
   <style name="clipboardEntryButton">
     <item name="android:layout_width">24dp</item>
@@ -153,7 +153,7 @@
     <item name="android:layout_weight">0</item>
     <item name="android:layout_width">wrap_content</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:layout_marginRight">8dp</item>
+    <item name="android:layout_marginEnd">8dp</item>
     <item name="android:textSize">12sp</item>
   </style>
   <style name="dictionary_download_button">

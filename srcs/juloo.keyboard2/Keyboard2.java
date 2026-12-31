@@ -43,6 +43,8 @@ public class Keyboard2 extends InputMethodService
   private ToolsPane _tools_pane;
   private QuickSettingsPane _quick_settings;
   private TranslationPane _translation_pane;
+  private TextToolsPane _text_tools;
+  private TextEditPane _text_edit;
   /** The part of the keyboard that is drawn over the video background. */
   private ViewGroup _keyboard_content_view;
   private Keyboard2View _keyboard_layout_view;
@@ -186,8 +188,18 @@ public class Keyboard2 extends InputMethodService
           Log.i("UKVideo", "tools pane: " + id);
           if (id.equals("mic"))
             _recvr.handle_event_key(KeyValue.Event.SWITCH_VOICE_TYPING);
-          else if (id.equals("settings") || id.equals("size"))
+          else if (id.equals("settings"))
             show_quick_settings();
+          else if (id.equals("size"))
+          {
+            show_quick_settings();
+            if (_quick_settings != null)
+              _quick_settings.show_section("size");
+          }
+          else if (id.equals("text_tools"))
+            show_text_tools();
+          else if (id.equals("edit_text"))
+            show_text_edit();
           else if (id.equals("translate"))
             show_translation_pane();
           else if (id.equals("general"))
@@ -253,6 +265,48 @@ public class Keyboard2 extends InputMethodService
           });
     setInputView(_translation_pane.view());
     _translation_pane.start();
+  }
+
+  void show_text_tools()
+  {
+    Log.i("UKVideo", "text tools: opening");
+    if (_text_tools == null)
+      _text_tools = new TextToolsPane(
+          new ContextThemeWrapper(this, _config.theme),
+          new TextToolsPane.Callback()
+          {
+            public InputConnection input_connection()
+            { return getCurrentInputConnection(); }
+
+            public void close_text_tools()
+            {
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+            }
+          });
+    setInputView(_text_tools.view());
+    _text_tools.refresh();
+  }
+
+  void show_text_edit()
+  {
+    Log.i("UKVideo", "text edit: opening");
+    if (_text_edit == null)
+      _text_edit = new TextEditPane(
+          new ContextThemeWrapper(this, _config.theme),
+          new TextEditPane.Callback()
+          {
+            public InputConnection input_connection()
+            { return getCurrentInputConnection(); }
+
+            public void close_text_edit()
+            {
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+            }
+          });
+    setInputView(_text_edit.view());
+    _text_edit.refresh();
   }
 
   void show_quick_settings()
@@ -342,7 +396,8 @@ public class Keyboard2 extends InputMethodService
     Drawable bg = _keyboard_content_view.getBackground().mutate();
     bg.setAlpha(video ? 0 : _config.keyboardOpacity);
     _keyboard_content_view.setBackground(bg);
-    _keyboard_layout_view.set_video_background(video);
+    _keyboard_layout_view.set_video_background(video,
+        _video_background != null ? _video_background.key_alpha() : 0.25f);
     _keyboard_layout_view.reset();
     refresh_candidates_view();
   }

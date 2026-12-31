@@ -52,6 +52,7 @@ public class ConfigPrefs
   public boolean video_background_enabled;
   public Video_background_sound video_background_sound;
   public int video_background_dim;
+  public int video_background_key_alpha;
 
   protected void load(SharedPreferences prefs)
   {
@@ -102,6 +103,7 @@ public class ConfigPrefs
     video_background_enabled = prefs.getBoolean("video_background_enabled", false);
     video_background_sound = Video_background_sound.of_string(prefs.getString("video_background_sound", "silent"), Video_background_sound.Silent);
     video_background_dim = prefs.getInt("video_background_dim", 30);
+    video_background_key_alpha = prefs.getInt("video_background_key_alpha", 40);
   }
 
   static enum Change_method_key_replacement

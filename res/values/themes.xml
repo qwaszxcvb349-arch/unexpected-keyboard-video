@@ -65,46 +65,76 @@
     <item name="suggestions_background">?attr/colorKeyboard</item>
     <item name="suggestions_border_radius">?attr/keyBorderRadius</item>
   </style>
+  <!--
+    The two themes "system" picks from, restyled as the app's own identity:
+    dark surface, teal accent, rounded keys. No colour is written here, every
+    one comes from colors_look.xml.
+  -->
   <style name="Dark" parent="BaseTheme">
     <item name="android:isLightTheme">false</item>
-    <item name="colorKeyboard">#1b1b1b</item>
-    <item name="colorKey">#333333</item>
-    <item name="colorKeyActivated">#1b1b1b</item>
-    <item name="colorKeyAction">#262626</item>
-    <item name="colorKeySpaceBar">#2b2b2b</item>
-    <item name="keyBorderWidth">1.2dp</item>
+    <item name="android:textColorPrimary">@color/look_dark_label</item>
+    <item name="android:textColorSecondary">@color/look_dark_label_dim</item>
+    <item name="android:textColorPrimaryInverse">@color/look_light_label</item>
+    <item name="android:colorAccent">@color/look_teal</item>
+    <item name="android:colorControlActivated">@color/look_teal</item>
+    <item name="android:colorControlNormal">@color/look_dark_label_dim</item>
+    <item name="android:colorControlHighlight">@color/look_teal_ripple</item>
+    <item name="colorKeyboard">@color/look_dark_bg</item>
+    <item name="colorKey">@color/look_dark_key</item>
+    <item name="colorKeyActivated">@color/look_teal</item>
+    <item name="colorKeyAction">@color/look_dark_key_action</item>
+    <item name="colorKeySpaceBar">@color/look_dark_key_space</item>
+    <item name="keyBorderRadius">10dp</item>
+    <item name="keyBorderWidth">0dp</item>
     <item name="keyBorderWidthActivated">0dp</item>
     <item name="keyBorderWidthAction">0dp</item>
     <item name="keyBorderWidthSpaceBar">0dp</item>
-    <item name="keyBorderColorBottom">#404040</item>
-    <item name="colorLabel">#ffffff</item>
-    <item name="colorLabelActivated">#3399ff</item>
-    <item name="colorLabelLocked">#33cc33</item>
-    <item name="colorSubLabel">#cccccc</item>
-    <item name="emoji_button_bg" type="color">#202020</item>
-    <item name="emoji_color" type="color">#ffffff</item>
+    <item name="keyBorderColorLeft">@color/look_dark_key</item>
+    <item name="keyBorderColorTop">@color/look_dark_key</item>
+    <item name="keyBorderColorRight">@color/look_dark_key</item>
+    <item name="keyBorderColorBottom">@color/look_dark_key</item>
+    <item name="colorLabel">@color/look_dark_label</item>
+    <item name="colorLabelPressed">@color/look_teal_ink</item>
+    <item name="colorLabelActivated">@color/look_teal_ink</item>
+    <item name="colorLabelLocked">@color/look_teal_ink</item>
+    <item name="colorSubLabel">@color/look_dark_label_dim</item>
+    <item name="emoji_button_bg" type="color">@color/look_dark_key_action</item>
+    <item name="emoji_color" type="color">@color/look_dark_label</item>
+    <item name="clipboard_divider_color">@color/look_dark_divider</item>
+    <item name="suggestions_background">@color/look_dark_key</item>
   </style>
   <style name="Light" parent="BaseTheme">
     <item name="android:isLightTheme">true</item>
-    <item name="colorKeyboard">#e3e3e3</item>
-    <item name="colorKey">#cccccc</item>
-    <item name="colorKeyActivated">#e3e3e3</item>
-    <item name="colorKeyAction">#d9d9d9</item>
-    <item name="colorKeySpaceBar">#dedede</item>
-    <item name="keyBorderWidth">0.6dp</item>
+    <item name="android:textColorPrimary">@color/look_light_label</item>
+    <item name="android:textColorSecondary">@color/look_light_label_dim</item>
+    <item name="android:textColorPrimaryInverse">@color/look_dark_label</item>
+    <item name="android:colorAccent">@color/look_teal_deep</item>
+    <item name="android:colorControlActivated">@color/look_teal_deep</item>
+    <item name="android:colorControlNormal">@color/look_light_label_dim</item>
+    <item name="android:colorControlHighlight">@color/look_teal_ripple</item>
+    <item name="colorKeyboard">@color/look_light_bg</item>
+    <item name="colorKey">@color/look_light_key</item>
+    <item name="colorKeyActivated">@color/look_teal</item>
+    <item name="colorKeyAction">@color/look_light_key_action</item>
+    <item name="colorKeySpaceBar">@color/look_light_key_space</item>
+    <item name="keyBorderRadius">10dp</item>
+    <item name="keyBorderWidth">0dp</item>
     <item name="keyBorderWidthActivated">0dp</item>
     <item name="keyBorderWidthAction">0dp</item>
     <item name="keyBorderWidthSpaceBar">0dp</item>
-    <item name="keyBorderColorLeft">#cccccc</item>
-    <item name="keyBorderColorTop">#eeeeee</item>
-    <item name="keyBorderColorRight">#cccccc</item>
-    <item name="keyBorderColorBottom">#aaaaaa</item>
-    <item name="colorLabel">#000000</item>
-    <item name="colorLabelActivated">#0066cc</item>
-    <item name="colorLabelLocked">#33cc33</item>
-    <item name="colorSubLabel">#333333</item>
-    <item name="emoji_button_bg">#dedede</item>
-    <item name="emoji_color">#000000</item>
+    <item name="keyBorderColorLeft">@color/look_light_key</item>
+    <item name="keyBorderColorTop">@color/look_light_key</item>
+    <item name="keyBorderColorRight">@color/look_light_key</item>
+    <item name="keyBorderColorBottom">@color/look_light_key</item>
+    <item name="colorLabel">@color/look_light_label</item>
+    <item name="colorLabelPressed">@color/look_teal_ink</item>
+    <item name="colorLabelActivated">@color/look_teal_ink</item>
+    <item name="colorLabelLocked">@color/look_teal_ink</item>
+    <item name="colorSubLabel">@color/look_light_label_dim</item>
+    <item name="emoji_button_bg">@color/look_light_key_action</item>
+    <item name="emoji_color">@color/look_light_label</item>
+    <item name="clipboard_divider_color">@color/look_light_divider</item>
+    <item name="suggestions_background">@color/look_light_key</item>
   </style>
   <style name="Black" parent="BaseTheme">
     <item name="android:isLightTheme">false</item>

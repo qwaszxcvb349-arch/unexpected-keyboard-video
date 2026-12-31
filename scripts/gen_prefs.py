@@ -208,6 +208,9 @@ def preferences():
       Int("video_background_dim", 30, 0, 80,
           title="pref_video_background_dim_title", summary="%s%%",
           dependency="video_background_enabled"),
+      Int("video_background_key_alpha", 40, 0, 90,
+          title="pref_video_background_key_alpha_title", summary="%s%%",
+          dependency="video_background_enabled"),
     ]),
   ]
 

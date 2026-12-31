@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Arabic side of the look strings. Anything added to values/strings_look.xml
+  has to be repeated here, otherwise it falls back to English.
+-->
+<resources>
+</resources>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the background and of the quick settings panel.
+     Every key starts with bg_. -->
+<resources>
+    <!-- Background picker -->
+    <string name="bg_pref_dialog_title">Keyboard background</string>
+    <string name="bg_pref_choose">Choose a video or an image</string>
+    <string name="bg_pref_clear">Remove the background</string>
+    <string name="bg_pref_empty">No background chosen, tap to pick one</string>
+    <string name="bg_pref_missing">The file can\'t be opened anymore, pick another one</string>
+    <string name="bg_pref_image">Image: %1$s</string>
+    <string name="bg_pref_video">Video: %1$s</string>
+
+    <!-- Quick settings -->
+    <string name="bg_qs_title">Quick settings</string>
+    <string name="bg_close">\u2328</string>
+    <string name="bg_all_settings">All the settings</string>
+    <string name="bg_tab_theme">Theme</string>
+    <string name="bg_tab_size">Size</string>
+    <string name="bg_tab_sound">Sounds</string>
+    <string name="bg_tab_vibration">Vibration</string>
+    <string name="bg_tab_background">Background</string>
+    <string name="bg_tab_decor">Decoration</string>
+    <string name="bg_tab_language">Language</string>
+
+    <!-- Theme -->
+    <string name="bg_theme_title">Keyboard colours</string>
+
+    <!-- Size -->
+    <string name="bg_size_title">Keyboard size</string>
+    <string name="bg_size_height">Keyboard height</string>
+    <string name="bg_size_key">Key size</string>
+    <string name="bg_size_hspace">Horizontal spacing</string>
+    <string name="bg_size_vspace">Vertical spacing</string>
+    <string name="bg_size_side">Side margins</string>
+    <string name="bg_size_bottom">Bottom gap</string>
+    <string name="bg_size_reset">Reset to the default size</string>
+
+    <!-- Sounds -->
+    <string name="bg_sound_key">Key sounds</string>
+    <string name="bg_sound_off">Off</string>
+    <string name="bg_sound_click">Click</string>
+    <string name="bg_sound_tock">Tock</string>
+    <string name="bg_sound_pop">Pop</string>
+    <string name="bg_sound_note">The key sound follows the touch sounds of the system.</string>
+
+    <!-- Vibration -->
+    <string name="bg_vibrate_title">Vibration</string>
+    <string name="bg_vibrate_on">Vibrate on a key press</string>
+    <string name="bg_vibrate_strength">Vibration strength</string>
+    <string name="bg_vibrate_note">A weaker vibration saves the battery, a stronger one is easier to feel.</string>
+
+    <!-- Background -->
+    <string name="bg_bg_title">Background behind the keys</string>
+    <string name="bg_bg_enabled">Show the background</string>
+    <string name="bg_bg_none">No background chosen</string>
+    <string name="bg_bg_is_image">Image: %1$s</string>
+    <string name="bg_bg_is_video">Video: %1$s</string>
+    <string name="bg_bg_choose">Choose a file</string>
+    <string name="bg_bg_choose_note">The file is picked from the settings screen, a video or an image from the gallery.</string>
+    <string name="bg_bg_sound">Video sound</string>
+    <string name="bg_bg_silent">Picture only</string>
+    <string name="bg_bg_sound_on">Picture and sound</string>
+    <string name="bg_bg_dim">Darken the background</string>
+    <string name="bg_bg_key_alpha">Key transparency</string>
+    <string name="bg_bg_floor_note">The keys never become fully see-through, and the background is darkened more when the letters would stop being readable.</string>
+
+    <!-- Decoration -->
+    <string name="bg_decor_title">Decorate the text</string>
+    <string name="bg_decor_open">Open the decoration panel</string>
+    <string name="bg_decor_note">Turns the word you are typing into a decorated one, with 52 styles.</string>
+
+    <!-- Language -->
+    <string name="bg_lang_title">Language</string>
+    <string name="bg_lang_manage">Manage the languages</string>
+    <string name="bg_lang_note">Tap a language to switch to it right away.</string>
+</resources>

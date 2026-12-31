@@ -1,5 +1,6 @@
 package juloo.keyboard2;
 
+import android.content.Context;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,21 +19,32 @@ import java.util.List;
  * A style that cannot be applied to a text (for example a Latin alphabet style
  * on Arabic letters) leaves those characters untouched instead of dropping
  * them.
+ *
+ * The display name of every style is a resource (tt_style_*) so the panel can
+ * follow the phone's language; the ids are stable and are what the settings
+ * and the tests use.
  */
 public final class DecorStyles
 {
+  /** Which family of styles to list. */
+  public static final int FILTER_ALL = 0;
+  public static final int FILTER_LATIN = 1;
+  public static final int FILTER_ARABIC = 2;
+
   /** One decorated variant of a text. */
   public static final class Style
   {
+    public final String id;
     public final String name;
     public final String sample;
-    public final String id;
+    public final boolean arabic;
 
-    Style(String id, String name, String sample)
+    Style(String id, String name, String sample, boolean arabic)
     {
       this.id = id;
       this.name = name;
       this.sample = sample;
+      this.arabic = arabic;
     }
   }
 
@@ -44,14 +56,14 @@ public final class DecorStyles
   private static final class Entry
   {
     final String id;
-    final String name;
-    final Transform transform;
+    final int name_res;
     final boolean arabic;
+    final Transform transform;
 
-    Entry(String id, String name, boolean arabic, Transform transform)
+    Entry(String id, int name_res, boolean arabic, Transform transform)
     {
       this.id = id;
-      this.name = name;
+      this.name_res = name_res;
       this.arabic = arabic;
       this.transform = transform;
     }
@@ -62,165 +74,165 @@ public final class DecorStyles
   static
   {
     // ---------------------------------------------------------------- Latin
-    add("bold", "عريض", false, new Transform() {
+    add("bold", R.string.tt_style_bold, false, new Transform() {
       public String apply(String t) { return map_latin(t, "bold"); }
     });
-    add("italic", "مائل", false, new Transform() {
+    add("italic", R.string.tt_style_italic, false, new Transform() {
       public String apply(String t) { return map_latin(t, "italic"); }
     });
-    add("bolditalic", "عريض مائل", false, new Transform() {
+    add("bolditalic", R.string.tt_style_bolditalic, false, new Transform() {
       public String apply(String t) { return map_latin(t, "bolditalic"); }
     });
-    add("script", "خط اليد", false, new Transform() {
+    add("script", R.string.tt_style_script, false, new Transform() {
       public String apply(String t) { return map_latin(t, "script"); }
     });
-    add("boldscript", "خط اليد عريض", false, new Transform() {
+    add("boldscript", R.string.tt_style_boldscript, false, new Transform() {
       public String apply(String t) { return map_latin(t, "boldscript"); }
     });
-    add("fraktur", "قوطي", false, new Transform() {
+    add("fraktur", R.string.tt_style_fraktur, false, new Transform() {
       public String apply(String t) { return map_latin(t, "fraktur"); }
     });
-    add("boldfraktur", "قوطي عريض", false, new Transform() {
+    add("boldfraktur", R.string.tt_style_boldfraktur, false, new Transform() {
       public String apply(String t) { return map_latin(t, "boldfraktur"); }
     });
-    add("doublestruck", "مزدوج", false, new Transform() {
+    add("doublestruck", R.string.tt_style_doublestruck, false, new Transform() {
       public String apply(String t) { return map_latin(t, "doublestruck"); }
     });
-    add("monospace", "آلة كاتبة", false, new Transform() {
+    add("monospace", R.string.tt_style_monospace, false, new Transform() {
       public String apply(String t) { return map_latin(t, "monospace"); }
     });
-    add("sans", "بسيط", false, new Transform() {
+    add("sans", R.string.tt_style_sans, false, new Transform() {
       public String apply(String t) { return map_latin(t, "sans"); }
     });
-    add("sansbold", "بسيط عريض", false, new Transform() {
+    add("sansbold", R.string.tt_style_sansbold, false, new Transform() {
       public String apply(String t) { return map_latin(t, "sansbold"); }
     });
-    add("sansitalic", "بسيط مائل", false, new Transform() {
+    add("sansitalic", R.string.tt_style_sansitalic, false, new Transform() {
       public String apply(String t) { return map_latin(t, "sansitalic"); }
     });
-    add("sansbolditalic", "بسيط عريض مائل", false, new Transform() {
+    add("sansbolditalic", R.string.tt_style_sansbolditalic, false, new Transform() {
       public String apply(String t) { return map_latin(t, "sansbolditalic"); }
     });
-    add("circled", "دوائر", false, new Transform() {
+    add("circled", R.string.tt_style_circled, false, new Transform() {
       public String apply(String t) { return map_latin(t, "circled"); }
     });
-    add("circledneg", "دوائر معتمة", false, new Transform() {
+    add("circledneg", R.string.tt_style_circledneg, false, new Transform() {
       public String apply(String t) { return map_latin(t, "circledneg"); }
     });
-    add("squared", "مربعات", false, new Transform() {
+    add("squared", R.string.tt_style_squared, false, new Transform() {
       public String apply(String t) { return map_latin(t, "squared"); }
     });
-    add("squaredneg", "مربعات معتمة", false, new Transform() {
+    add("squaredneg", R.string.tt_style_squaredneg, false, new Transform() {
       public String apply(String t) { return map_latin(t, "squaredneg"); }
     });
-    add("fullwidth", "عريض شرقي", false, new Transform() {
+    add("fullwidth", R.string.tt_style_fullwidth, false, new Transform() {
       public String apply(String t) { return map_latin(t, "fullwidth"); }
     });
-    add("smallcaps", "حروف صغيرة", false, new Transform() {
+    add("smallcaps", R.string.tt_style_smallcaps, false, new Transform() {
       public String apply(String t) { return small_caps(t); }
     });
-    add("upsidedown", "مقلوب", false, new Transform() {
+    add("upsidedown", R.string.tt_style_upsidedown, false, new Transform() {
       public String apply(String t) { return upside_down(t); }
     });
-    add("strike", "مشطوب", false, new Transform() {
+    add("strike", R.string.tt_style_strike, false, new Transform() {
       public String apply(String t) { return overlay_each(t, '\u0336'); }
     });
-    add("underline", "مسطّر", false, new Transform() {
+    add("underline", R.string.tt_style_underline, false, new Transform() {
       public String apply(String t) { return overlay_each(t, '\u0332'); }
     });
-    add("doubleunderline", "مسطّر مزدوج", false, new Transform() {
+    add("doubleunderline", R.string.tt_style_doubleunderline, false, new Transform() {
       public String apply(String t) { return overlay_each(t, '\u0333'); }
     });
-    add("wavy", "موجة", false, new Transform() {
+    add("wavy", R.string.tt_style_wavy, false, new Transform() {
       public String apply(String t) { return overlay_each(t, '\u0330'); }
     });
-    add("spaced", "متباعد", false, new Transform() {
+    add("spaced", R.string.tt_style_spaced, false, new Transform() {
       public String apply(String t) { return spaced(t, ' '); }
     });
-    add("hearts", "قلوب", false, new Transform() {
+    add("hearts", R.string.tt_style_hearts, false, new Transform() {
       public String apply(String t) { return wrap(t, "\u2665 ", " \u2665"); }
     });
-    add("stars", "نجوم", false, new Transform() {
+    add("stars", R.string.tt_style_stars, false, new Transform() {
       public String apply(String t) { return wrap(t, "\u2726 ", " \u2726"); }
     });
 
     // --------------------------------------------------------------- Arabic
-    add("ar_tashkeel", "تشكيل", true, new Transform() {
+    add("ar_tashkeel", R.string.tt_style_ar_tashkeel, true, new Transform() {
       public String apply(String t) { return arabic_tashkeel(t); }
     });
-    add("ar_tatweel", "تطويل", true, new Transform() {
+    add("ar_tatweel", R.string.tt_style_ar_tatweel, true, new Transform() {
       public String apply(String t) { return arabic_join(t, '\u0640', 1); }
     });
-    add("ar_tatweel_long", "تطويل طويل", true, new Transform() {
+    add("ar_tatweel_long", R.string.tt_style_ar_tatweel_long, true, new Transform() {
       public String apply(String t) { return arabic_join(t, '\u0640', 2); }
     });
-    add("ar_tashkeel_tatweel", "تشكيل وتطويل", true, new Transform() {
+    add("ar_tashkeel_tatweel", R.string.tt_style_ar_tashkeel_tatweel, true, new Transform() {
       public String apply(String t) { return arabic_join(arabic_tashkeel(t), '\u0640', 1); }
     });
-    add("ar_line_above", "خط فوق", true, new Transform() {
+    add("ar_line_above", R.string.tt_style_ar_line_above, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u0304'); }
     });
-    add("ar_line_below", "خط تحت", true, new Transform() {
+    add("ar_line_below", R.string.tt_style_ar_line_below, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u0332'); }
     });
-    add("ar_double_below", "خطين تحت", true, new Transform() {
+    add("ar_double_below", R.string.tt_style_ar_double_below, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u0333'); }
     });
-    add("ar_wave", "موجة", true, new Transform() {
+    add("ar_wave", R.string.tt_style_ar_wave, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u0303'); }
     });
-    add("ar_dot_above", "نقطة فوق", true, new Transform() {
+    add("ar_dot_above", R.string.tt_style_ar_dot_above, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u0307'); }
     });
-    add("ar_dots_above", "نقطتين فوق", true, new Transform() {
+    add("ar_dots_above", R.string.tt_style_ar_dots_above, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u0308'); }
     });
-    add("ar_ring", "دائرة فوق", true, new Transform() {
+    add("ar_ring", R.string.tt_style_ar_ring, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u030a'); }
     });
-    add("ar_grave", "مائل", true, new Transform() {
+    add("ar_grave", R.string.tt_style_ar_grave, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u0301'); }
     });
-    add("ar_sukun", "سكون", true, new Transform() {
+    add("ar_sukun", R.string.tt_style_ar_sukun, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u0652'); }
     });
-    add("ar_fathatan", "فتحتين", true, new Transform() {
+    add("ar_fathatan", R.string.tt_style_ar_fathatan, true, new Transform() {
       public String apply(String t) { return arabic_overlay(t, '\u064b'); }
     });
-    add("ar_hearts", "قلوب", true, new Transform() {
+    add("ar_hearts", R.string.tt_style_ar_hearts, true, new Transform() {
       public String apply(String t) { return wrap(t, "\u2665 ", " \u2665"); }
     });
-    add("ar_hearts_between", "قلوب بين الحروف", true, new Transform() {
+    add("ar_hearts_between", R.string.tt_style_ar_hearts_between, true, new Transform() {
       public String apply(String t) { return arabic_between(t, " \u2764 "); }
     });
-    add("ar_stars", "نجوم", true, new Transform() {
+    add("ar_stars", R.string.tt_style_ar_stars, true, new Transform() {
       public String apply(String t) { return wrap(t, "\u2726 ", " \u2726"); }
     });
-    add("ar_brackets", "أقواس", true, new Transform() {
+    add("ar_brackets", R.string.tt_style_ar_brackets, true, new Transform() {
       public String apply(String t) { return wrap(t, "\u300e", "\u300f"); }
     });
-    add("ar_brackets_lent", "أقواس مزخرفة", true, new Transform() {
+    add("ar_brackets_lent", R.string.tt_style_ar_brackets_lent, true, new Transform() {
       public String apply(String t) { return wrap(t, "\u3010", "\u3011"); }
     });
-    add("ar_quran", "أقواس قرآنية", true, new Transform() {
+    add("ar_quran", R.string.tt_style_ar_quran, true, new Transform() {
       public String apply(String t) { return wrap(t, "\uFD3F", "\uFD3E"); }
     });
-    add("ar_flower", "ورد", true, new Transform() {
+    add("ar_flower", R.string.tt_style_ar_flower, true, new Transform() {
       public String apply(String t) { return wrap(t, "\u2740 ", " \u2740"); }
     });
-    add("ar_spaced", "متباعد", true, new Transform() {
+    add("ar_spaced", R.string.tt_style_ar_spaced, true, new Transform() {
       public String apply(String t) { return spaced(t, ' '); }
     });
-    add("ar_dots_between", "نقاط بين الحروف", true, new Transform() {
+    add("ar_dots_between", R.string.tt_style_ar_dots_between, true, new Transform() {
       public String apply(String t) { return arabic_between(t, " \u2022 "); }
     });
-    add("ar_ornate", "زخرفة كاملة", true, new Transform() {
+    add("ar_ornate", R.string.tt_style_ar_ornate, true, new Transform() {
       public String apply(String t) {
         return wrap(arabic_join(arabic_tashkeel(t), '\u0640', 1),
             "\u273F ", " \u273F");
       }
     });
-    add("ar_ornate_heavy", "زخرفة ثقيلة", true, new Transform() {
+    add("ar_ornate_heavy", R.string.tt_style_ar_ornate_heavy, true, new Transform() {
       public String apply(String t) {
         return wrap(arabic_overlay(arabic_tashkeel(t), '\u0303'),
             "\u2748 ", " \u2748");
@@ -228,20 +240,48 @@ public final class DecorStyles
     });
   }
 
-  static void add(String id, String name, boolean arabic, Transform t)
+  static void add(String id, int name_res, boolean arabic, Transform t)
   {
-    ENTRIES.add(new Entry(id, name, arabic, t));
+    ENTRIES.add(new Entry(id, name_res, arabic, t));
   }
 
   private DecorStyles() {}
 
-  /** All the styles, in display order. */
-  public static List<Style> styles(String text)
+  /** Every style, in display order. */
+  public static List<Style> styles(Context context, String text)
+  {
+    return styles(context, text, FILTER_ALL);
+  }
+
+  /** The styles of one family, in display order. */
+  public static List<Style> styles(Context context, String text, int filter)
   {
     List<Style> out = new ArrayList<Style>(ENTRIES.size());
     for (Entry e : ENTRIES)
-      out.add(new Style(e.id, e.name, apply(e.id, text)));
+    {
+      if (filter == FILTER_LATIN && e.arabic)
+        continue;
+      if (filter == FILTER_ARABIC && !e.arabic)
+        continue;
+      String name = context == null ? e.id : context.getString(e.name_res);
+      out.add(new Style(e.id, name, apply(e.id, text), e.arabic));
+    }
     return out;
+  }
+
+  /** How many styles one family has. */
+  public static int count(int filter)
+  {
+    int n = 0;
+    for (Entry e : ENTRIES)
+    {
+      if (filter == FILTER_LATIN && e.arabic)
+        continue;
+      if (filter == FILTER_ARABIC && !e.arabic)
+        continue;
+      n++;
+    }
+    return n;
   }
 
   public static String[] ids()
@@ -250,6 +290,16 @@ public final class DecorStyles
     for (int i = 0; i < ENTRIES.size(); i++)
       out[i] = ENTRIES.get(i).id;
     return out;
+  }
+
+  /** The style with this id, or null. */
+  public static Style find(Context context, String id, String text)
+  {
+    for (Entry e : ENTRIES)
+      if (e.id.equals(id))
+        return new Style(e.id, context == null ? e.id : context.getString(e.name_res),
+            apply(e.id, text), e.arabic);
+    return null;
   }
 
   /** Apply one style by its id. Unknown ids return the text unchanged. */
@@ -342,12 +392,11 @@ public final class DecorStyles
         || name.equals("squared") || name.equals("squaredneg")
         || name.equals("fullwidth"))
       return map_symbols(text, name);
-    int[] lower = alphabet(name);
-    if (lower == null)
+    // Every alphabet starts with the 26 capitals and holds the small letters
+    // 26 code points further on.
+    int[] capitals = alphabet(name);
+    if (capitals == null)
       return text;
-    int[] upper = new int[26];
-    for (int i = 0; i < 26; i++)
-      upper[i] = lower[i] + 26;
     StringBuilder b = new StringBuilder(text.length());
     for (int i = 0; i < text.length(); i++)
     {
@@ -355,12 +404,12 @@ public final class DecorStyles
       if (c >= 'a' && c <= 'z')
       {
         int hole = holes(name, c);
-        b.appendCodePoint(hole != 0 ? hole : lower[c - 'a']);
+        b.appendCodePoint(hole != 0 ? hole : capitals[c - 'a'] + 26);
       }
       else if (c >= 'A' && c <= 'Z')
       {
         int hole = holes(name, c);
-        b.appendCodePoint(hole != 0 ? hole : upper[c - 'A']);
+        b.appendCodePoint(hole != 0 ? hole : capitals[c - 'A']);
       }
       else
         b.append(c);
@@ -371,47 +420,64 @@ public final class DecorStyles
   private static String map_symbols(String text, String name)
   {
     StringBuilder b = new StringBuilder(text.length());
+    // The wide style is a plain shift of the printable ASCII block, letters
+    // and digits included.
+    if (name.equals("fullwidth"))
+    {
+      for (int i = 0; i < text.length(); i++)
+      {
+        char c = text.charAt(i);
+        if (c >= '!' && c <= '~')
+          b.append((char)(c + 0xFEE0));
+        else
+          b.append(c);
+      }
+      return b.toString();
+    }
     for (int i = 0; i < text.length(); i++)
     {
       char c = text.charAt(i);
       if (c >= 'a' && c <= 'z')
-        b.appendCodePoint(symbol_for(name, c - 'a', false));
+        b.appendCodePoint(letter_symbol(name, c - 'a', false));
       else if (c >= 'A' && c <= 'Z')
-        b.appendCodePoint(symbol_for(name, c - 'A', true));
-      else if (c >= '0' && c <= '9' && !name.equals("fullwidth"))
-        b.appendCodePoint(symbol_for(name, c - '0', true));
-      else if (name.equals("fullwidth") && c >= '!' && c <= '~')
-        b.append((char)(c + 0xFEE0));
+        b.appendCodePoint(letter_symbol(name, c - 'A', true));
+      else if (c >= '0' && c <= '9')
+      {
+        int digit = digit_symbol(name, c - '0');
+        if (digit != 0)
+          b.appendCodePoint(digit);
+        else
+          b.append(c);
+      }
       else
         b.append(c);
     }
     return b.toString();
   }
 
-  private static int symbol_for(String name, int index, boolean upper)
+  /** The circled and squared letters. There are no lowercase negative ones. */
+  private static int letter_symbol(String name, int index, boolean upper)
   {
     if (name.equals("circled"))
-    {
-      if (upper && index < 26)
-        return 0x24B6 + index;
-      return 0x24D0 + index;
-    }
+      return upper ? 0x24B6 + index : 0x24D0 + index;
     if (name.equals("circledneg"))
-    {
-      if (upper && index < 26)
-        return 0x1F150 + index;
       return 0x1F150 + index;
-    }
     if (name.equals("squared"))
-    {
-      if (upper && index < 26)
-        return 0x1F130 + index;
       return 0x1F130 + index;
-    }
-    // squaredneg
-    if (upper && index < 26)
-      return 0x1F170 + index;
-    return 0x1F170 + index;
+    return 0x1F170 + index; // squaredneg
+  }
+
+  /**
+   * The digits of the circled styles. The squared styles have no digits, so 0
+   * means "leave the digit alone" instead of replacing it with a letter.
+   */
+  private static int digit_symbol(String name, int digit)
+  {
+    if (name.equals("circled"))
+      return digit == 0 ? 0x24EA : 0x245F + digit;
+    if (name.equals("circledneg"))
+      return digit == 0 ? 0x24FF : 0x2775 + digit;
+    return 0;
   }
 
   static String small_caps(String text)
@@ -463,7 +529,8 @@ public final class DecorStyles
     {
       char c = text.charAt(i);
       b.append(c);
-      if (c != ' ' && c != '\n')
+      boolean already = (i + 1 < text.length()) && text.charAt(i + 1) == mark;
+      if (!is_combining(c) && c != ' ' && c != '\n' && !already)
         b.append(mark);
     }
     return b.toString();
@@ -474,7 +541,7 @@ public final class DecorStyles
     StringBuilder b = new StringBuilder(text.length() * 2);
     for (int i = 0; i < text.length(); i++)
     {
-      if (i > 0)
+      if (i > 0 && !is_combining(text.charAt(i)))
         b.append(sep);
       b.append(text.charAt(i));
     }
@@ -488,13 +555,34 @@ public final class DecorStyles
 
   // ----------------------------------------------------------------- Arabic
 
-  /** Arabic letters that connect to the following letter. */
+  /**
+   * Arabic letters that connect to the following letter. The letters that
+   * never join forward are hamza, the four alef forms, waw with hamza, teh
+   * marbuta, dal, thal, ra, zay, waw and alef maqsura; everything else in the
+   * block does, tatweel included.
+   */
   static boolean arabic_joins(char c)
   {
-    return (c >= '\u0620' && c <= '\u064A' && c != '\u0621' && c != '\u0627'
-        && c != '\u062F' && c != '\u0630' && c != '\u0631' && c != '\u0632'
-        && c != '\u0648' && c != '\u0629' && c != '\u0649')
-        || c == '\u0629';
+    if (c < '\u0620' || c > '\u064A')
+      return false;
+    switch (c)
+    {
+      case '\u0621': // hamza
+      case '\u0622': // alef with madda
+      case '\u0623': // alef with hamza above
+      case '\u0624': // waw with hamza
+      case '\u0625': // alef with hamza below
+      case '\u0627': // alef
+      case '\u0629': // teh marbuta
+      case '\u062F': // dal
+      case '\u0630': // thal
+      case '\u0631': // ra
+      case '\u0632': // zay
+      case '\u0648': // waw
+      case '\u0649': // alef maqsura
+        return false;
+    }
+    return true;
   }
 
   static boolean is_arabic(char c)
@@ -502,22 +590,44 @@ public final class DecorStyles
     return c >= '\u0600' && c <= '\u06FF';
   }
 
+  /** A mark that sits on another character instead of taking a slot. */
+  static boolean is_combining(char c)
+  {
+    int type = Character.getType(c);
+    return type == Character.NON_SPACING_MARK
+      || type == Character.ENCLOSING_MARK
+      || type == Character.COMBINING_SPACING_MARK;
+  }
+
   static String arabic_join(String text, char fill, int count)
   {
     StringBuilder b = new StringBuilder(text.length() * 2);
+    char base = 0;
     for (int i = 0; i < text.length(); i++)
     {
       char c = text.charAt(i);
       b.append(c);
-      boolean next_is_arabic = (i + 1 < text.length()) && is_arabic(text.charAt(i + 1));
-      if (is_arabic(c) && arabic_joins(c) && next_is_arabic)
+      if (!is_combining(c))
+        base = c;
+      // A letter and the marks on it are one cluster: the fill only goes
+      // after the whole cluster, otherwise a mark would sit on the fill.
+      boolean cluster_ends = (i + 1 >= text.length())
+        || !is_combining(text.charAt(i + 1));
+      if (!cluster_ends)
+        continue;
+      boolean next_is_letter = (i + 1 < text.length())
+        && is_arabic(text.charAt(i + 1)) && !is_combining(text.charAt(i + 1));
+      if (base != 0 && is_arabic(base) && arabic_joins(base) && next_is_letter)
         for (int k = 0; k < count; k++)
           b.append(fill);
     }
     return b.toString();
   }
 
-  /** Adds a haraka after every Arabic letter. */
+  /**
+   * Adds a haraka after every Arabic letter. Existing marks are left alone, so
+   * a text that is already vocalised does not get a second layer.
+   */
   static String arabic_tashkeel(String text)
   {
     char[] harakat = { '\u064E', '\u0650', '\u064F' }; // fatha, kasra, damma
@@ -527,7 +637,11 @@ public final class DecorStyles
     {
       char c = text.charAt(i);
       b.append(c);
-      if (is_arabic(c))
+      if (!is_arabic(c) || is_combining(c) || c == '\u0640')
+        continue;
+      // Already vocalised: leave the existing mark alone.
+      boolean has_mark = (i + 1 < text.length()) && is_combining(text.charAt(i + 1));
+      if (!has_mark)
         b.append(harakat[n++ % harakat.length]);
     }
     return b.toString();
@@ -540,7 +654,10 @@ public final class DecorStyles
     {
       char c = text.charAt(i);
       b.append(c);
-      if (is_arabic(c))
+      if (!is_arabic(c) || is_combining(c) || c == '\u0640')
+        continue;
+      boolean has_mark = (i + 1 < text.length()) && is_combining(text.charAt(i + 1));
+      if (!has_mark)
         b.append(mark);
     }
     return b.toString();
@@ -549,11 +666,17 @@ public final class DecorStyles
   static String arabic_between(String text, String between)
   {
     StringBuilder b = new StringBuilder(text.length() * 2);
+    boolean first = true;
     for (int i = 0; i < text.length(); i++)
     {
-      if (i > 0)
-        b.append(between);
-      b.append(text.charAt(i));
+      char c = text.charAt(i);
+      if (!is_combining(c))
+      {
+        if (!first)
+          b.append(between);
+        first = false;
+      }
+      b.append(c);
     }
     return b.toString();
   }

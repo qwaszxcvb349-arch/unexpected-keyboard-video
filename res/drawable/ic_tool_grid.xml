@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded squares, to match the rounded keys. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-  <path android:fillColor="#FFFFFFFF" android:pathData="M4,4h6v6H4zM14,4h6v6h-6zM4,14h6v6H4zM14,14h6v6h-6z"/>
+  <path android:fillColor="#FFFFFFFF" android:pathData="M5.8,4h2.4a1.8,1.8 0 0 1 1.8,1.8v2.4a1.8,1.8 0 0 1 -1.8,1.8h-2.4a1.8,1.8 0 0 1 -1.8,-1.8v-2.4a1.8,1.8 0 0 1 1.8,-1.8z"/>
+  <path android:fillColor="#FFFFFFFF" android:pathData="M15.8,4h2.4a1.8,1.8 0 0 1 1.8,1.8v2.4a1.8,1.8 0 0 1 -1.8,1.8h-2.4a1.8,1.8 0 0 1 -1.8,-1.8v-2.4a1.8,1.8 0 0 1 1.8,-1.8z"/>
+  <path android:fillColor="#FFFFFFFF" android:pathData="M5.8,14h2.4a1.8,1.8 0 0 1 1.8,1.8v2.4a1.8,1.8 0 0 1 -1.8,1.8h-2.4a1.8,1.8 0 0 1 -1.8,-1.8v-2.4a1.8,1.8 0 0 1 1.8,-1.8z"/>
+  <path android:fillColor="#FFFFFFFF" android:pathData="M15.8,14h2.4a1.8,1.8 0 0 1 1.8,1.8v2.4a1.8,1.8 0 0 1 -1.8,1.8h-2.4a1.8,1.8 0 0 1 -1.8,-1.8v-2.4a1.8,1.8 0 0 1 1.8,-1.8z"/>
 </vector>

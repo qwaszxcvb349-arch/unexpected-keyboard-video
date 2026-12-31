@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The app palette. Every colour the keyboard and its panels draw comes from
+  here; themes.xml only references these names, so no screen invents a colour
+  of its own.
+-->
+<resources>
+  <!-- Accent: the teal from the reference -->
+  <color name="look_teal">#FF3EC6B0</color>
+  <!-- Teal for text on light surfaces (5.1:1 on white) -->
+  <color name="look_teal_deep">#FF0A7C6A</color>
+  <!-- Label drawn on top of a teal key: pressed, and modifier held -->
+  <color name="look_teal_ink">#FF062420</color>
+  <!-- Press ripple -->
+  <color name="look_teal_ripple">#333EC6B0</color>
+
+  <!-- Dark -->
+  <color name="look_dark_bg">#FF0E1116</color>
+  <color name="look_dark_key">#FF232B36</color>
+  <color name="look_dark_key_action">#FF171E26</color>
+  <color name="look_dark_key_space">#FF1A222B</color>
+  <color name="look_dark_divider">#FF1F2731</color>
+  <color name="look_dark_label">#FFE6EAF1</color>
+  <color name="look_dark_label_dim">#FF98A2B0</color>
+
+  <!-- Light -->
+  <color name="look_light_bg">#FFF1F3F6</color>
+  <color name="look_light_key">#FFFFFFFF</color>
+  <color name="look_light_key_action">#FFE6EAEF</color>
+  <color name="look_light_key_space">#FFE9EDF2</color>
+  <color name="look_light_divider">#FFDFE4EA</color>
+  <color name="look_light_label">#FF12171E</color>
+  <color name="look_light_label_dim">#FF5B6673</color>
+</resources>

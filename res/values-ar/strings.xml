@@ -213,4 +213,13 @@
     <string name="tr_insert">إدراج في الحقل</string>
     <string name="tr_franco">فرانكو</string>
     <string name="tr_hint">اكتب أو الصق النص اللي عايز تترجمه</string>
+    <string name="pref_video_background_key_alpha_title">شفافية المفاتيح فوق الخلفية</string>
+    <string name="tool_text_tools">أدوات النص</string>
+    <string name="dictionaries_installed">القواميس المثبتة</string>
+    <string name="dictionaries_available">قواميس متاحة للتنزيل</string>
+    <string name="dictionaries_import_button">استيراد قاموس</string>
+    <string name="dictionaries_import_success">تم استيراد القاموس</string>
+    <string name="dictionaries_import_failed">تعذر استيراد القاموس</string>
+    <string name="tile_show_keyboard">إظهار الكيبورد</string>
+    <string name="tile_keyboard_not_selected">زخرف مش مفعّل ككيبورد افتراضي</string>
 </resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Strings of the look. Every new user-facing string goes here with a look_
+  prefix, and in the matching values-ar file, or it will show up in English
+  in the Arabic UI. The keyboard's existing strings (tool names, decor,
+  translate) already live in strings.xml and are translated, so nothing is
+  duplicated here.
+-->
+<resources>
+</resources>
