@@ -147,38 +147,42 @@ jobs:
             adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
             adb shell mkdir -p /data/user_de/0/juloo.keyboard2.video/shared_prefs
             adb shell "cat /data/local/tmp/prefs.xml > /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
-            adb shell chown -R $UID_APP:$UID_APP /data/user_de/0/juloo.keyboard2.video
-            adb shell restorecon -R /data/user_de/0/juloo.keyboard2.video
-            adb shell "cat /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
             adb shell am start -n com.android.settings/.Settings
             sleep 4
             adb shell uiautomator dump /sdcard/ui2.xml > /dev/null 2>&1
             adb shell cat /sdcard/ui2.xml > shots/02-settings-ui.xml || true
-            BOX=$(tr '>' '\n' < shots/02-settings-ui.xml | grep 'EditText' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | tr -dc '0-9,' | tr ',' ' ')
+            SEARCH=$(tr '>' '\n' < shots/02-settings-ui.xml | grep -i 'Search settings' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | tr -dc '0-9,' | tr ',' ' ')
+            echo "search bar: $SEARCH"
+            adb shell input tap $SEARCH || true
+            sleep 3
+            adb shell uiautomator dump /sdcard/ui3.xml > /dev/null 2>&1
+            adb shell cat /sdcard/ui3.xml > shots/02b-search-ui.xml || true
+            BOX=$(tr '>' '\n' < shots/02b-search-ui.xml | grep 'EditText' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | tr -dc '0-9,' | tr ',' ' ')
             echo "text field: $BOX"
-            if [ -n "$BOX" ]; then adb shell input tap $BOX; fi
+            adb shell input tap $BOX || true
             sleep 5
             adb exec-out screencap -p > shots/03-keyboard-video-silent.png
             adb logcat -d > shots/logcat-silent.txt
-            grep -i -E 'FATAL|AndroidRuntime|Video background' shots/logcat-silent.txt | head -40 || true
+            grep -i -E 'FATAL|AndroidRuntime|Video background|AndroidXMedia3' shots/logcat-silent.txt | head -40 || true
 
             # 3. Sound mode: the player must take the audio focus.
             adb shell "sed -i 's|>silent<|>sound<|' /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
             adb shell am force-stop juloo.keyboard2.video
             adb shell am start -n com.android.settings/.Settings
             sleep 3
-            if [ -n "$BOX" ]; then adb shell input tap $BOX; fi
+            adb shell input tap $SEARCH || true
+            sleep 2
+            adb shell input tap $BOX || true
             sleep 6
             adb exec-out screencap -p > shots/04-keyboard-video-sound.png
             adb shell dumpsys audio > shots/05-dumpsys-audio.txt
             grep -n -A8 'Audio Focus stack' shots/05-dumpsys-audio.txt | head -40 || true
             grep -n 'juloo.keyboard2.video' shots/05-dumpsys-audio.txt | head -20 || true
             adb logcat -d > shots/logcat-sound.txt
-            grep -i -E 'FATAL|AndroidRuntime|Video background' shots/logcat-sound.txt | head -40 || true
-            if grep -q 'FATAL EXCEPTION' shots/logcat-silent.txt shots/logcat-sound.txt; then
-              echo "The app crashed"
-              exit 1
-            fi
+            grep -i -E 'FATAL|AndroidRuntime|Video background|AndroidXMedia3' shots/logcat-sound.txt | head -40 || true
+            grep -c 'AndroidXMedia3' shots/logcat-silent.txt || true
+            grep -i -E 'FATAL EXCEPTION|BadToken' shots/logcat-silent.txt shots/logcat-sound.txt | head -10 || true
+            if grep -q 'FATAL EXCEPTION' shots/logcat-silent.txt shots/logcat-sound.txt; then echo "The app crashed"; exit 1; fi
             ls -l shots
 
       - name: Upload the evidence
