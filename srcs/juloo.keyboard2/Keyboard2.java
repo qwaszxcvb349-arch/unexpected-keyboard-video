@@ -45,6 +45,10 @@ public class Keyboard2 extends InputMethodService
   private TranslationPane _translation_pane;
   private TextToolsPane _text_tools;
   private TextEditPane _text_edit;
+  private SoundPane _sound_pane;
+  private PhraseLibrary _phrases;
+  private EmojiSearch _emoji_search;
+  private Stickers _stickers;
   /** The part of the keyboard that is drawn over the video background. */
   private ViewGroup _keyboard_content_view;
   private Keyboard2View _keyboard_layout_view;
@@ -198,6 +202,14 @@ public class Keyboard2 extends InputMethodService
           }
           else if (id.equals("text_tools"))
             show_text_tools();
+          else if (id.equals("sound"))
+            show_sound_pane();
+          else if (id.equals("phrases"))
+            show_phrases();
+          else if (id.equals("emoji_search"))
+            show_emoji_search();
+          else if (id.equals("stickers") || id.equals("gif"))
+            show_stickers();
           else if (id.equals("edit_text"))
             show_text_edit();
           else if (id.equals("translate"))
@@ -309,6 +321,88 @@ public class Keyboard2 extends InputMethodService
     _text_edit.refresh();
   }
 
+  void show_sound_pane()
+  {
+    if (_sound_pane == null)
+      _sound_pane = new SoundPane(new ContextThemeWrapper(this, _config.theme),
+          new SoundPane.Callback()
+          {
+            public void close_sound_pane()
+            {
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+            }
+
+            public void sound_settings_changed()
+            { _keyboard_layout_view.reload_sound(); }
+          });
+    setInputView(_sound_pane.view());
+  }
+
+  void show_phrases()
+  {
+    if (_phrases == null)
+      _phrases = new PhraseLibrary(new ContextThemeWrapper(this, _config.theme),
+          new PhraseLibrary.Callback()
+          {
+            public void insert_phrase(String text)
+            {
+              InputConnection conn = getCurrentInputConnection();
+              if (conn != null && text != null)
+                conn.commitText(text, 1);
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+            }
+
+            public void close_phrases()
+            {
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+            }
+          });
+    setInputView(_phrases.view());
+  }
+
+  void show_emoji_search()
+  {
+    if (_emoji_search == null)
+      _emoji_search = new EmojiSearch(new ContextThemeWrapper(this, _config.theme),
+          new EmojiSearch.Callback()
+          {
+            public void insert_emoji(String emoji)
+            {
+              InputConnection conn = getCurrentInputConnection();
+              if (conn != null && emoji != null)
+                conn.commitText(emoji, 1);
+            }
+
+            public void close_emoji_search()
+            {
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+            }
+          });
+    setInputView(_emoji_search.view());
+  }
+
+  void show_stickers()
+  {
+    if (_stickers == null)
+      _stickers = new Stickers(new ContextThemeWrapper(this, _config.theme),
+          new Stickers.Callback()
+          {
+            public void sticker_chosen(String name)
+            { Stickers.share_sticker(Keyboard2.this, name); }
+
+            public void close_stickers()
+            {
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+            }
+          });
+    setInputView(_stickers.view());
+  }
+
   void show_quick_settings()
   {
     Log.i("UKVideo", "quick settings: opening");
@@ -396,6 +490,7 @@ public class Keyboard2 extends InputMethodService
     Drawable bg = _keyboard_content_view.getBackground().mutate();
     bg.setAlpha(video ? 0 : _config.keyboardOpacity);
     _keyboard_content_view.setBackground(bg);
+    _keyboard_layout_view.reload_sound();
     _keyboard_layout_view.set_video_background(video,
         _video_background != null ? _video_background.key_alpha() : 0.25f);
     _keyboard_layout_view.reset();

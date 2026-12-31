@@ -212,6 +212,20 @@ def preferences():
           title="pref_video_background_key_alpha_title", summary="%s%%",
           dependency="video_background_enabled"),
     ]),
+    Category("pref_category_sound_haptics", [
+      Enum("key_sound", [
+        ("off", "in_sound_off"),
+        ("click", "in_sound_click"),
+        ("tock", "in_sound_tock"),
+        ("type", "in_sound_type"),
+        ("pop", "in_sound_pop"),
+      ], title="in_pref_key_sound_title"),
+      Bool("arabic_digits", False, title="in_pref_arabic_digits_title",
+           summary="@string/in_pref_arabic_digits_summary"),
+      Bool("auto_arabic_punct", True, title="in_pref_arabic_punct_title",
+           summary="@string/in_pref_arabic_punct_summary"),
+      Bool("shortcuts_enabled", True, title="in_shortcuts_title"),
+    ]),
   ]
 
 def bool_value(v): return "true" if v else "false"

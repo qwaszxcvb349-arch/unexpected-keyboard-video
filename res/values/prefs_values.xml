@@ -165,4 +165,18 @@
     <item>silent</item>
     <item>sound</item>
   </string-array>
+  <string-array name="pref_key_sound_entries">
+    <item>@string/in_sound_off</item>
+    <item>@string/in_sound_click</item>
+    <item>@string/in_sound_tock</item>
+    <item>@string/in_sound_type</item>
+    <item>@string/in_sound_pop</item>
+  </string-array>
+  <string-array name="pref_key_sound_values">
+    <item>off</item>
+    <item>click</item>
+    <item>tock</item>
+    <item>type</item>
+    <item>pop</item>
+  </string-array>
 </resources>

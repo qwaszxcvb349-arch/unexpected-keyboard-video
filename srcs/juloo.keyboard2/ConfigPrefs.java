@@ -53,6 +53,10 @@ public class ConfigPrefs
   public Video_background_sound video_background_sound;
   public int video_background_dim;
   public int video_background_key_alpha;
+  public Key_sound key_sound;
+  public boolean arabic_digits;
+  public boolean auto_arabic_punct;
+  public boolean shortcuts_enabled;
 
   protected void load(SharedPreferences prefs)
   {
@@ -104,6 +108,10 @@ public class ConfigPrefs
     video_background_sound = Video_background_sound.of_string(prefs.getString("video_background_sound", "silent"), Video_background_sound.Silent);
     video_background_dim = prefs.getInt("video_background_dim", 30);
     video_background_key_alpha = prefs.getInt("video_background_key_alpha", 40);
+    key_sound = Key_sound.of_string(prefs.getString("key_sound", "off"), Key_sound.Off);
+    arabic_digits = prefs.getBoolean("arabic_digits", false);
+    auto_arabic_punct = prefs.getBoolean("auto_arabic_punct", true);
+    shortcuts_enabled = prefs.getBoolean("shortcuts_enabled", true);
   }
 
   static enum Change_method_key_replacement
@@ -119,6 +127,28 @@ public class ConfigPrefs
         case "picker": return Picker;
         case "prev": return Prev;
         case "next": return Next;
+        default: return def;
+      }
+    }
+  }
+
+  static enum Key_sound
+  {
+    Off,
+    Click,
+    Tock,
+    Type,
+    Pop;
+
+    static Key_sound of_string(String s, Key_sound def)
+    {
+      switch (s)
+      {
+        case "off": return Off;
+        case "click": return Click;
+        case "tock": return Tock;
+        case "type": return Type;
+        case "pop": return Pop;
         default: return def;
       }
     }

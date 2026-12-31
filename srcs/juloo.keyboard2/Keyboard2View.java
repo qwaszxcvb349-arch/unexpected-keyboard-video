@@ -55,6 +55,7 @@ public class Keyboard2View extends View
   /** Whether a video is playing behind the keys. */
   private boolean _video_background = false;
   private float _key_alpha = 0.25f;
+  private final KeySound _key_sound;
 
   private static RectF _tmpRect = new RectF();
 
@@ -70,6 +71,8 @@ public class Keyboard2View extends View
     super(context, attrs);
     _theme = new Theme(getContext(), attrs);
     _config = Config.globalConfig();
+    _key_sound = new KeySound(getContext());
+    _key_sound.reload();
     _pointers = new Pointers(this, _config);
     refresh_navigation_bar(context);
     setOnTouchListener(this);
@@ -105,6 +108,13 @@ public class Keyboard2View extends View
     else
       uiFlags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
     setSystemUiVisibility(uiFlags);
+  }
+
+  /** Re-read the key sound setting. */
+  public void reload_sound()
+  {
+    if (_key_sound != null)
+      _key_sound.reload();
   }
 
   public void setKeyboard(KeyboardData kw)
@@ -263,6 +273,8 @@ public class Keyboard2View extends View
 
   private void vibrate()
   {
+    if (_key_sound != null)
+      _key_sound.play();
     VibratorCompat.vibrate(this, _config, VibratorCompat.Mode.TAP);
   }
 
@@ -415,6 +427,8 @@ public class Keyboard2View extends View
   public void onDetachedFromWindow()
   {
     super.onDetachedFromWindow();
+    if (_key_sound != null)
+      _key_sound.release();
   }
 
   /** Draw borders and background of the key. */
