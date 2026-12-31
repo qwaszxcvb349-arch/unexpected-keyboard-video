@@ -89,6 +89,9 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm
 
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Download the APK
         uses: actions/download-artifact@v4
         with:
@@ -106,6 +109,7 @@ jobs:
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
           script: |
             set -x
+            set +e
             mkdir -p shots
             adb install -r out/unexpected-keyboard-video.apk
             adb shell pm list packages | grep keyboard2
@@ -171,6 +175,11 @@ jobs:
             grep -n 'juloo.keyboard2.video' shots/05-dumpsys-audio.txt | head -20 || true
             adb logcat -d > shots/logcat-sound.txt
             grep -i -E 'FATAL|AndroidRuntime|Video background' shots/logcat-sound.txt | head -40 || true
+            if grep -q 'FATAL EXCEPTION' shots/logcat-silent.txt shots/logcat-sound.txt; then
+              echo "The app crashed"
+              exit 1
+            fi
+            ls -l shots
 
       - name: Upload the evidence
         if: always()
