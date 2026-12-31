@@ -201,4 +201,12 @@
     <string name="tool_size">تغيير الحجم</string>
     <string name="tool_general">عام</string>
     <string name="tool_coming">قريبًا</string>
+    <string name="qs_title">إعدادات سريعة</string>
+    <string name="qs_height">ارتفاع الكيبورد</string>
+    <string name="qs_key_height">ارتفاع المفتاح</string>
+    <string name="qs_key_space">المسافة بين المفاتيح</string>
+    <string name="qs_side_margin">الهوامش الجانبية</string>
+    <string name="qs_bottom_gap">الفراغ السفلي</string>
+    <string name="qs_dim">تعتيم الخلفية</string>
+    <string name="qs_reset">استرجاع الافتراضي</string>
 </resources>

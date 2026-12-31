@@ -41,6 +41,7 @@ public class Keyboard2 extends InputMethodService
   private ViewGroup _keyboard_container_view;
   private Receiver _recvr;
   private ToolsPane _tools_pane;
+  private QuickSettingsPane _quick_settings;
   /** The part of the keyboard that is drawn over the video background. */
   private ViewGroup _keyboard_content_view;
   private Keyboard2View _keyboard_layout_view;
@@ -143,10 +144,16 @@ public class Keyboard2 extends InputMethodService
   private void setup_toolbar()
   {
     set_tool(R.id.tool_mic, KeyValue.Event.SWITCH_VOICE_TYPING);
-    set_tool(R.id.tool_settings, KeyValue.Event.CONFIG);
+
     set_tool(R.id.tool_clipboard, KeyValue.Event.SWITCH_CLIPBOARD);
     set_tool(R.id.tool_emoji, KeyValue.Event.SWITCH_EMOJI);
     set_tool(R.id.tool_decor, KeyValue.Event.SWITCH_DECOR);
+    View gear = _keyboard_container_view.findViewById(R.id.tool_settings);
+    if (gear != null)
+      gear.setOnClickListener(new View.OnClickListener()
+      {
+        public void onClick(View v) { show_quick_settings(); }
+      });
     View grid = _keyboard_container_view.findViewById(R.id.tool_grid);
     if (grid != null)
       grid.setOnClickListener(new View.OnClickListener()
@@ -178,12 +185,14 @@ public class Keyboard2 extends InputMethodService
           Log.i("UKVideo", "tools pane: " + id);
           if (id.equals("mic"))
             _recvr.handle_event_key(KeyValue.Event.SWITCH_VOICE_TYPING);
-          else if (id.equals("settings") || id.equals("general"))
+          else if (id.equals("settings") || id.equals("size"))
+            show_quick_settings();
+          else if (id.equals("general"))
             _recvr.handle_event_key(KeyValue.Event.CONFIG);
-          else if (id.equals("clipboard"))
-            _recvr.handle_event_key(KeyValue.Event.SWITCH_CLIPBOARD);
           else if (id.equals("decor"))
             show_decor_pane();
+          else if (id.equals("clipboard"))
+            _recvr.handle_event_key(KeyValue.Event.SWITCH_CLIPBOARD);
         }
 
         public void close_tools()
@@ -193,6 +202,26 @@ public class Keyboard2 extends InputMethodService
         }
       });
     setInputView(_tools_pane.view());
+  }
+
+  void show_quick_settings()
+  {
+    Log.i("UKVideo", "quick settings: opening");
+    if (_quick_settings == null)
+      _quick_settings = new QuickSettingsPane(
+          new ContextThemeWrapper(this, _config.theme),
+          new QuickSettingsPane.Callback()
+          {
+            public void open_settings()
+            { start_activity(SettingsActivity.class); }
+
+            public void close()
+            {
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+            }
+          });
+    setInputView(_quick_settings.view());
   }
 
   InputMethodManager get_imm()

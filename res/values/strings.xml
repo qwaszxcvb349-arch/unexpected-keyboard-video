@@ -208,4 +208,12 @@
     <string name="tool_size">Change size</string>
     <string name="tool_general">General</string>
     <string name="tool_coming">Soon</string>
+    <string name="qs_title">Quick settings</string>
+    <string name="qs_height">Keyboard height</string>
+    <string name="qs_key_height">Key height</string>
+    <string name="qs_key_space">Key spacing</string>
+    <string name="qs_side_margin">Side margin</string>
+    <string name="qs_bottom_gap">Bottom gap</string>
+    <string name="qs_dim">Background dim</string>
+    <string name="qs_reset">Reset to default</string>
 </resources>

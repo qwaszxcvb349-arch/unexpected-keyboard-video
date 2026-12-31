@@ -30,11 +30,12 @@ public final class ToolsPane
     new Tool("mic", R.drawable.ic_tool_mic, R.string.tool_mic, true),
     new Tool("settings", R.drawable.ic_tool_settings, R.string.tool_settings, true),
     new Tool("clipboard", R.drawable.ic_tool_clipboard, R.string.tool_clipboard, true),
+    new Tool("decor", R.drawable.ic_tool_decor, R.string.tool_decor, true),
     new Tool("gif", R.drawable.ic_tool_grid, R.string.tool_gif, false),
     new Tool("edit_text", R.drawable.ic_tool_decor, R.string.tool_edit_text, false),
     new Tool("translate", R.drawable.ic_tool_emoji, R.string.tool_translate, false),
     new Tool("share", R.drawable.ic_tool_grid, R.string.tool_share, false),
-    new Tool("size", R.drawable.ic_tool_settings, R.string.tool_size, false),
+    new Tool("size", R.drawable.ic_tool_settings, R.string.tool_size, true),
     new Tool("general", R.drawable.ic_tool_grid, R.string.tool_general, true),
   };
 
