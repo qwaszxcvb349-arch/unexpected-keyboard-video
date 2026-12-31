@@ -14,14 +14,13 @@
       <TextView android:id="@+id/candidates_lang_name" style="@style/candidates_lang_name"/>
       <Button android:id="@+id/dictionary_switch" style="@style/change_dictionary"/>
     </juloo.keyboard2.suggestions.CandidatesView>
-    <LinearLayout android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="36dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="4dp">
-      <ImageButton android:id="@+id/tool_mic" style="@style/toolbar_button" android:src="@drawable/ic_tool_mic" android:contentDescription="@string/tool_mic"/>
-      <ImageButton android:id="@+id/tool_settings" style="@style/toolbar_button" android:src="@drawable/ic_tool_settings" android:contentDescription="@string/tool_settings"/>
-      <ImageButton android:id="@+id/tool_clipboard" style="@style/toolbar_button" android:src="@drawable/ic_tool_clipboard" android:contentDescription="@string/tool_clipboard"/>
+    <LinearLayout android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="4dp">
+      <ImageButton android:id="@+id/tool_grid" style="@style/toolbar_button" android:src="@drawable/ic_tool_grid" android:contentDescription="@string/tool_grid"/>
       <ImageButton android:id="@+id/tool_emoji" style="@style/toolbar_button" android:src="@drawable/ic_tool_emoji" android:contentDescription="@string/tool_emoji"/>
       <ImageButton android:id="@+id/tool_decor" style="@style/toolbar_button" android:src="@drawable/ic_tool_decor" android:contentDescription="@string/tool_decor"/>
-      <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
-      <ImageButton android:id="@+id/tool_grid" style="@style/toolbar_button" android:src="@drawable/ic_tool_grid" android:contentDescription="@string/tool_grid"/>
+      <ImageButton android:id="@+id/tool_clipboard" style="@style/toolbar_button" android:src="@drawable/ic_tool_clipboard" android:contentDescription="@string/tool_clipboard"/>
+      <ImageButton android:id="@+id/tool_settings" style="@style/toolbar_button" android:src="@drawable/ic_tool_settings" android:contentDescription="@string/tool_settings"/>
+      <ImageButton android:id="@+id/tool_mic" style="@style/toolbar_button" android:src="@drawable/ic_tool_mic" android:contentDescription="@string/tool_mic"/>
     </LinearLayout>
     <juloo.keyboard2.Keyboard2View android:id="@+id/keyboard_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
   </LinearLayout>
