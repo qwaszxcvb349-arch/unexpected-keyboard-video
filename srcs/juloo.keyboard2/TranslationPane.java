@@ -227,7 +227,7 @@ public final class TranslationPane
   }
 
   /** Free Google endpoint, no key. Returns a message on failure. */
-  private String online(String text, String source_lang, String target_lang)
+  public static String online(String text, String source_lang, String target_lang)
   {
     HttpURLConnection c = null;
     try
@@ -262,7 +262,7 @@ public final class TranslationPane
     catch (Exception e)
     {
       Log.i("UKVideo", "translation failed: " + e);
-      return _context.getString(R.string.tr_failed);
+      return "مش قادر أوصل لخدمة الترجمة. النص لسه موجود، جرّب تاني.";
     }
     finally
     {
