@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
+import android.util.Log;
 import android.view.TextureView;
 import android.view.View;
 import androidx.media3.common.AudioAttributes;
@@ -33,6 +34,8 @@ public final class VideoBackground
   public static final String KEY_DIM = "video_background_dim";
   /** Value of [KEY_SOUND] that plays the sound of the video. */
   public static final String SOUND_ON = "sound";
+
+  static final String TAG = "UKVideo";
 
   private final Context _context;
   private final View _layer;
@@ -70,6 +73,8 @@ public final class VideoBackground
     String uri_str = prefs.getString(KEY_URI, null);
     boolean sound = SOUND_ON.equals(prefs.getString(KEY_SOUND, "silent"));
     int dim = prefs.getInt(KEY_DIM, 30);
+    Log.i(TAG, "refresh: enabled=" + enabled + " uri=" + uri_str + " sound="
+        + sound + " dim=" + dim);
     if (!enabled || uri_str == null || uri_str.isEmpty()
         || uri_str.equals(_failed_uri))
     {
@@ -94,7 +99,7 @@ public final class VideoBackground
     }
     catch (Exception e)
     {
-      Logs.debug("Video background: can't play " + uri_str);
+      Log.e(TAG, "can't play " + uri_str, e);
       _failed_uri = uri_str;
       stop();
     }
@@ -102,6 +107,7 @@ public final class VideoBackground
 
   private ExoPlayer create_player(Uri uri, boolean sound)
   {
+    Log.i(TAG, "creating the player for " + uri);
     ExoPlayer player = new ExoPlayer.Builder(_context).build();
     player.setRepeatMode(Player.REPEAT_MODE_ONE);
     AudioAttributes attrs = new AudioAttributes.Builder()
@@ -119,7 +125,7 @@ public final class VideoBackground
       @Override
       public void onPlayerError(PlaybackException e)
       {
-        Logs.debug("Video background: playback error");
+        Log.e(TAG, "playback error " + e.getMessage());
         _failed_uri = _loaded_uri;
         stop();
       }
