@@ -3,6 +3,7 @@ package juloo.keyboard2;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -77,6 +78,7 @@ public final class DecorPane
         ? _context.getString(R.string.decor_hint) : text);
     _list.removeAllViews();
     List<DecorStyles.Style> styles = DecorStyles.styles(text);
+    Log.i("UKVideo", "decor pane: source='" + text + "' styles=" + styles.size());
     for (final DecorStyles.Style style : styles)
     {
       TextView row = new TextView(_context);

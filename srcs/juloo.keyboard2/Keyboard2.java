@@ -410,6 +410,7 @@ public class Keyboard2 extends InputMethodService
   /** Show the "decorate the text" panel, filled with the word being typed. */
   void show_decor_pane()
   {
+    Log.i("UKVideo", "decor pane: opening");
     if (_decor_pane == null)
       _decor_pane = new DecorPane(this, _decor_callback);
     _decor_pane.refresh();
