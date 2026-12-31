@@ -772,7 +772,7 @@ public class Keyboard2 extends InputMethodService
   /** Give a panel the keyboard theme colours so it stays readable. */
   private View style_pane(View view)
   {
-    view.setBackgroundColor(PanelColors.background(this));
+    view.setBackgroundColor(PanelColors.BACKGROUND);
     return view;
   }
 

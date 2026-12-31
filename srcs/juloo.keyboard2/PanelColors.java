@@ -1,59 +1,39 @@
 package juloo.keyboard2;
 
 import android.content.Context;
-import android.view.ContextThemeWrapper;
 
 /**
- * Colours for the panels, taken from the keyboard theme in use so a panel is
- * always readable whatever theme is selected.
+ * The panels always use the app's own dark card style: dark background, light
+ * text. It stays readable whatever keyboard theme is selected, and it is the
+ * identity of the app.
  */
 public final class PanelColors
 {
+  public static final int BACKGROUND = 0xff11151b;
+  public static final int CARD = 0xff232b36;
+  public static final int CARD_SELECTED = 0xff3ec6b0;
+  public static final int TEXT = 0xffeef1f5;
+  public static final int TEXT_ON_ACCENT = 0xff0d1116;
+
   private PanelColors() {}
 
-  private static Theme theme(Context context)
-  {
-    Context themed = new ContextThemeWrapper(context,
-        Config.globalConfig().theme);
-    return new Theme(themed, null);
-  }
-
-  /** Whether [color] is a light colour, judged on its brightness. */
-  private static boolean is_light(int color)
-  {
-    double l = 0.2126 * android.graphics.Color.red(color)
-      + 0.7152 * android.graphics.Color.green(color)
-      + 0.0722 * android.graphics.Color.blue(color);
-    return l > 140;
-  }
-
-  /**
-   * Colour of the text in a panel. It is chosen from the panel background so
-   * the text stays readable whatever the theme does.
-   */
   public static int label(Context context)
   {
-    return is_light(background(context)) ? 0xff12161c : 0xffeef1f5;
+    return TEXT;
   }
 
-  /** Colour of the cards behind the panel rows. */
   public static int card(Context context)
   {
-    return theme(context).colorKey;
+    return CARD;
   }
 
-  /** Colour of the panel background. */
   public static int background(Context context)
   {
-    return theme(context).keyboardGradientEnd;
+    return BACKGROUND;
   }
 
-  /** A dimmed label, for hints and disabled entries. */
   public static int dim(Context context)
   {
-    int c = label(context);
-    return android.graphics.Color.argb(150,
-        android.graphics.Color.red(c), android.graphics.Color.green(c),
-        android.graphics.Color.blue(c));
+    return 0xff9aa3ae;
   }
 }
