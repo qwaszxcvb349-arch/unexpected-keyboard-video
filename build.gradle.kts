@@ -84,6 +84,9 @@ android {
       isShrinkResources = false
       isDebuggable = false
       resValue("string", "app_name", "@string/app_name_release")
+      // Keep the log lines: they are the only way to see what the video
+      // background does on a device without a debugger.
+      resValue("bool", "debug_logs", "true")
       signingConfig = signingConfigs["release"]
       isCrunchPngs = false // Reproducibility
     }
