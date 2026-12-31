@@ -139,8 +139,14 @@ jobs:
             adb shell cat /sdcard/ui.xml > shots/01-ui.xml || true
 
             # 2. Turn the video background on and show the keyboard.
-            adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2
-            adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2
+            adb shell ime list -a -s > shots/00-ime-list.txt 2>&1 || true
+            cat shots/00-ime-list.txt
+            adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 > shots/00-ime-enable.txt 2>&1 || true
+            cat shots/00-ime-enable.txt
+            adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 > shots/00-ime-set.txt 2>&1 || true
+            cat shots/00-ime-set.txt
+            adb shell settings put secure default_input_method juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
+            adb shell settings get secure default_input_method
             adb shell am force-stop juloo.keyboard2.video
             printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" "<map>" "<boolean name=\"video_background_enabled\" value=\"true\" />" "<string name=\"video_background_uri\">file:///data/data/juloo.keyboard2.video/files/bg.mp4</string>" "<string name=\"video_background_sound\">silent</string>" "<int name=\"video_background_dim\" value=\"30\" />" "<boolean name=\"need_migration\" value=\"false\" />" "</map>" > /tmp/prefs.xml
             cat /tmp/prefs.xml
@@ -150,11 +156,14 @@ jobs:
             adb shell settings get secure default_input_method
             adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
             sleep 6
+            adb shell input keyevent 4 || true
+            adb shell am force-stop com.google.android.apps.nexuslauncher || true
             adb shell dumpsys input_method > shots/02-ime-state.txt || true
             grep -E 'mCurMethodId|mInputShown|mCurId=' shots/02-ime-state.txt | head -6 || true
             adb exec-out screencap -p > shots/03-keyboard-video-silent.png
             adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact -e phone 01000000000 || true
             sleep 6
+            adb shell input keyevent 4 || true
             adb exec-out screencap -p > shots/03b-keyboard-video-contact.png
             adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
             adb logcat -d > shots/logcat-silent.txt
@@ -166,6 +175,7 @@ jobs:
             adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
             sleep 8
             adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
+            adb shell input keyevent 4 || true
             adb exec-out screencap -p > shots/04-keyboard-video-sound.png
             adb shell dumpsys audio > shots/05-dumpsys-audio.txt
             grep -n -A8 'Audio Focus stack' shots/05-dumpsys-audio.txt | head -40 || true
