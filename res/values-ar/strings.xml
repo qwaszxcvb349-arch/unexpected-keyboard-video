@@ -222,4 +222,5 @@
     <string name="dictionaries_import_failed">تعذر استيراد القاموس</string>
     <string name="tile_show_keyboard">إظهار الكيبورد</string>
     <string name="tile_keyboard_not_selected">زخرف مش مفعّل ككيبورد افتراضي</string>
+    <string name="pref_category_sound_haptics">الصوت والاهتزاز</string>
 </resources>

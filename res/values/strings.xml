@@ -222,4 +222,5 @@
     <string name="tr_hint">Type or paste the text to translate</string>
     <string name="pref_video_background_key_alpha_title">Key transparency over the background</string>
     <string name="tool_text_tools">Text tools</string>
+    <string name="pref_category_sound_haptics">Sound and haptics</string>
 </resources>
