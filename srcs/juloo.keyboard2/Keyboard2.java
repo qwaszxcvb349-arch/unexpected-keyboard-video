@@ -116,6 +116,55 @@ public class Keyboard2 extends InputMethodService
     create_keyboard_view();
     ClipboardHistoryService.on_startup(this, _keyeventhandler);
     _foldStateTracker.setChangedCallback(() -> { refresh_config(); });
+    register_debug_receiver();
+  }
+
+  /**
+   * Test hook: the emulator test opens a panel with
+   *   adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel decor
+   * Only active in builds that keep debug logs on.
+   */
+  private void register_debug_receiver()
+  {
+    if (!getResources().getBoolean(R.bool.debug_logs))
+      return;
+    android.content.BroadcastReceiver receiver =
+      new android.content.BroadcastReceiver()
+      {
+        @Override
+        public void onReceive(android.content.Context context,
+            android.content.Intent intent)
+        {
+          String panel = intent.getStringExtra("panel");
+          Log.i("UKVideo", "debug panel: " + panel);
+          if (panel == null)
+            return;
+          switch (panel)
+          {
+            case "decor": show_decor_pane(); break;
+            case "tools": show_tools_pane(); break;
+            case "quick": show_quick_settings(); break;
+            case "translate": show_translation_pane(); break;
+            case "text_tools": show_text_tools(); break;
+            case "text_edit": show_text_edit(); break;
+            case "sound": show_sound_pane(); break;
+            case "phrases": show_phrases(); break;
+            case "emoji_search": show_emoji_search(); break;
+            case "stickers": show_stickers(); break;
+            case "keyboard":
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+              break;
+          }
+        }
+      };
+    if (android.os.Build.VERSION.SDK_INT >= 33)
+      registerReceiver(receiver,
+          new android.content.IntentFilter("juloo.keyboard2.DEBUG"),
+          android.content.Context.RECEIVER_EXPORTED);
+    else
+      registerReceiver(receiver,
+          new android.content.IntentFilter("juloo.keyboard2.DEBUG"));
   }
 
   @Override

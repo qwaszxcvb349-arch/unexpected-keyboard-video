@@ -212,6 +212,11 @@ def preferences():
           title="pref_video_background_key_alpha_title", summary="%s%%",
           dependency="video_background_enabled"),
     ]),
+    Category("pref_translation_title", [
+      Bool("translation_enabled", True,
+           title="pref_translation_enabled_title",
+           summary="@string/pref_translation_enabled_summary"),
+    ]),
     Category("pref_category_sound_haptics", [
       Enum("key_sound", [
         ("off", "in_sound_off"),

@@ -116,6 +116,10 @@ public final class TranslationPane
     body.setPadding(dp(12), dp(4), dp(12), dp(8));
     body.addView(_source_view);
     body.addView(_result_view);
+    TextView privacy = text_view(11);
+    privacy.setText(R.string.tr_privacy);
+    privacy.setAlpha(0.7f);
+    body.addView(privacy);
     scroll.addView(body);
     _root.addView(scroll);
 
@@ -196,6 +200,11 @@ public final class TranslationPane
       _result_view.setText(Franco.to_arabic(_source_text));
       return;
     }
+    if (!_prefs.getBoolean("translation_enabled", true))
+    {
+      _result_view.setText(R.string.tr_disabled);
+      return;
+    }
     final String source = _source_text;
     final String sl = LANGS[_source_index][0];
     final String tl = LANGS[_target_index][0];
@@ -217,7 +226,7 @@ public final class TranslationPane
   }
 
   /** Free Google endpoint, no key. Returns a message on failure. */
-  static String online(String text, String source_lang, String target_lang)
+  private String online(String text, String source_lang, String target_lang)
   {
     HttpURLConnection c = null;
     try
@@ -251,7 +260,8 @@ public final class TranslationPane
     }
     catch (Exception e)
     {
-      return "تعذر الاتصال بالترجمة: " + e.getMessage();
+      Log.i("UKVideo", "translation failed: " + e);
+      return _context.getString(R.string.tr_failed);
     }
     finally
     {

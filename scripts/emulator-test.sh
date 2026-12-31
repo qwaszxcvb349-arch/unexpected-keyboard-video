@@ -62,27 +62,41 @@ adb shell am force-stop com.google.android.apps.nexuslauncher || true
 adb shell dumpsys input_method > shots/02-ime-state.txt || true
 grep -E 'mCurMethodId|mInputShown|mCurId=' shots/02-ime-state.txt | head -6 || true
 adb exec-out screencap -p > shots/03-keyboard-video-silent.png
-# Decorated text panel: swipe left on the Ctrl key (key5 = "decor").
-# Done right after the keyboard screenshot, while the keyboard is known to be up.
-adb shell input text "hello" || true
-sleep 3
-adb exec-out screencap -p > shots/07a-typed.png
-adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
-adb logcat -c || true
-for y in 2015 2060 1960 2115; do
-  adb shell input swipe 130 $y 5 $y 400 || true
+# Every panel is opened through the debug broadcast, so the test does not
+# depend on where the keys happen to be.
+open_panel() {
+  adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel "$1" > /dev/null || true
   sleep 4
-  if adb logcat -d -s UKVideo | grep -q 'decor pane: opening'; then
-    echo "decor pane opened with a left swipe at y=$y"
-    break
-  fi
-done
+  adb logcat -d -s UKVideo | grep "debug panel: $1" | tail -1 || true
+}
+
+adb shell input text "hello" || true
+sleep 2
+adb logcat -c || true
+
+open_panel decor
 adb exec-out screencap -p > shots/07-decor-panel.png
-adb logcat -d -s UKVideo | grep 'decor pane' | head -5 || true
-adb shell uiautomator dump /sdcard/ui4.xml > /dev/null 2>&1
-adb shell cat /sdcard/ui4.xml > shots/07-decor-ui.xml || true
-adb shell input keyevent 4 || true
-sleep 3
+open_panel tools
+adb exec-out screencap -p > shots/08-tools-panel.png
+open_panel quick
+adb exec-out screencap -p > shots/09-quick-settings.png
+open_panel translate
+adb exec-out screencap -p > shots/10-translation.png
+open_panel text_tools
+adb exec-out screencap -p > shots/11-text-tools.png
+open_panel text_edit
+adb exec-out screencap -p > shots/12-text-edit.png
+open_panel sound
+adb exec-out screencap -p > shots/13-sound.png
+open_panel phrases
+adb exec-out screencap -p > shots/14-phrases.png
+open_panel emoji_search
+adb exec-out screencap -p > shots/15-emoji-search.png
+open_panel stickers
+adb exec-out screencap -p > shots/16-stickers.png
+open_panel keyboard
+adb exec-out screencap -p > shots/17-keyboard-again.png
+adb logcat -d -s UKVideo | grep 'debug panel' | tail -12 || true
 adb logcat -d > shots/logcat-silent.txt
 
 adb shell ls -la /data/user_de/0/juloo.keyboard2.video/shared_prefs > shots/06-prefs-dir.txt 2>&1 || true

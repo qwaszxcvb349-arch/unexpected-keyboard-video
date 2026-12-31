@@ -53,6 +53,7 @@ public class ConfigPrefs
   public Video_background_sound video_background_sound;
   public int video_background_dim;
   public int video_background_key_alpha;
+  public boolean translation_enabled;
   public Key_sound key_sound;
   public boolean arabic_digits;
   public boolean auto_arabic_punct;
@@ -108,6 +109,7 @@ public class ConfigPrefs
     video_background_sound = Video_background_sound.of_string(prefs.getString("video_background_sound", "silent"), Video_background_sound.Silent);
     video_background_dim = prefs.getInt("video_background_dim", 30);
     video_background_key_alpha = prefs.getInt("video_background_key_alpha", 40);
+    translation_enabled = prefs.getBoolean("translation_enabled", true);
     key_sound = Key_sound.of_string(prefs.getString("key_sound", "off"), Key_sound.Off);
     arabic_digits = prefs.getBoolean("arabic_digits", false);
     auto_arabic_punct = prefs.getBoolean("auto_arabic_punct", true);

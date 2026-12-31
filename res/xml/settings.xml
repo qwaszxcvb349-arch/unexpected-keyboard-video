@@ -79,6 +79,9 @@
     <juloo.keyboard2.prefs.IntSlideBarPreference android:key="video_background_dim" android:defaultValue="30" min="0" max="80" android:title="@string/pref_video_background_dim_title" android:summary="%s%%" android:dependency="video_background_enabled" />
     <juloo.keyboard2.prefs.IntSlideBarPreference android:key="video_background_key_alpha" android:defaultValue="40" min="0" max="90" android:title="@string/pref_video_background_key_alpha_title" android:summary="%s%%" android:dependency="video_background_enabled" />
   </PreferenceCategory>
+  <PreferenceCategory android:title="@string/pref_translation_title">
+    <CheckBoxPreference android:key="translation_enabled" android:defaultValue="true" android:title="@string/pref_translation_enabled_title" android:summary="@string/pref_translation_enabled_summary" />
+  </PreferenceCategory>
   <PreferenceCategory android:title="@string/pref_category_sound_haptics">
     <ListPreference android:key="key_sound" android:defaultValue="off" android:entries="@array/pref_key_sound_entries" android:entryValues="@array/pref_key_sound_values" android:title="@string/in_pref_key_sound_title" android:summary="%s" />
     <CheckBoxPreference android:key="arabic_digits" android:defaultValue="false" android:title="@string/in_pref_arabic_digits_title" android:summary="@string/in_pref_arabic_digits_summary" />

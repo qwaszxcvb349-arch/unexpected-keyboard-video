@@ -223,4 +223,10 @@
     <string name="tile_show_keyboard">إظهار الكيبورد</string>
     <string name="tile_keyboard_not_selected">زخرف مش مفعّل ككيبورد افتراضي</string>
     <string name="pref_category_sound_haptics">الصوت والاهتزاز</string>
+    <string name="tr_disabled">الترجمة الأونلاين مقفولة من الإعدادات</string>
+    <string name="tr_failed">مش قادر أوصل لخدمة الترجمة. النص لسه موجود، جرّب تاني.</string>
+    <string name="tr_privacy">النص بيتبعت لجوجل وقت الترجمة الأونلاين. تحويل الفرانكو بيحصل على الموبايل ومفيش حاجة بتطلع منه.</string>
+    <string name="pref_translation_title">الترجمة</string>
+    <string name="pref_translation_enabled_title">الترجمة الأونلاين</string>
+    <string name="pref_translation_enabled_summary">اقفلها لو عايز كل كلمة تفضل على الموبايل. الفرانكو بيفضل شغال.</string>
 </resources>
