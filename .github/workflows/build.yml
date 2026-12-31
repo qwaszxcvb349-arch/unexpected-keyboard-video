@@ -144,6 +144,8 @@ jobs:
             cat shots/00-ime-list.txt
             adb shell ime disable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME > shots/00-ime-disable-gboard.txt 2>&1 || true
             cat shots/00-ime-disable-gboard.txt
+            adb shell ime disable com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService > shots/00-ime-disable-voice.txt 2>&1 || true
+            cat shots/00-ime-disable-voice.txt
             adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 > shots/00-ime-enable.txt 2>&1 || true
             cat shots/00-ime-enable.txt
             adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 > shots/00-ime-set.txt 2>&1 || true
