@@ -73,12 +73,39 @@ sleep 20
 adb exec-out screencap -p > shots/03b-keyboard-video-contact.png
 adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
 # Decorated text panel: swipe left on the Ctrl key (key5 = "decor").
+# The keyboard must be showing first: the earlier steps can leave it hidden.
+ensure_our_keyboard() {
+  for i in 1 2 3 4; do
+    cur=$(adb shell settings get secure default_input_method | tr -d '\r')
+    echo "IME now: $cur"
+    case "$cur" in
+      *juloo.keyboard2.video*)
+        if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then
+          echo "our keyboard is showing"
+          return 0
+        fi
+        adb shell input tap 540 1240 || true
+        sleep 4
+        ;;
+      *)
+        adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
+        adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
+        sleep 3
+        adb shell input tap 540 1240 || true
+        sleep 4
+        ;;
+    esac
+  done
+  return 1
+}
 adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
 sleep 6
 adb shell input tap 540 1240 || true
-sleep 6
+sleep 4
+ensure_our_keyboard || true
 adb shell input text "hello" || true
 sleep 3
+ensure_our_keyboard || true
 adb exec-out screencap -p > shots/07a-typed.png
 adb logcat -c || true
 for y in 2115 2160 2075; do
