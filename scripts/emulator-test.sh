@@ -120,6 +120,22 @@ adb exec-out screencap -p > shots/07-decor-panel.png
 adb logcat -d -s UKVideo | grep 'decor pane' | head -5 || true
 adb shell uiautomator dump /sdcard/ui4.xml > /dev/null 2>&1
 adb shell cat /sdcard/ui4.xml > shots/07-decor-ui.xml || true
+
+# Toolbar: the grid button at the right end opens the tools panel.
+adb shell input keyevent 4 || true
+sleep 2
+ensure_our_keyboard || true
+adb logcat -c || true
+for y in 1360 1400 1440 1300; do
+  adb shell input tap 1000 $y || true
+  sleep 4
+  if adb logcat -d -s UKVideo | grep -q 'tools pane: opening'; then
+    echo "tools pane opened with a tap at y=$y"
+    break
+  fi
+done
+adb exec-out screencap -p > shots/08-tools-panel.png
+adb logcat -d -s UKVideo | grep 'tools pane' | head -5 || true
 adb logcat -d > shots/logcat-silent.txt
 grep -i -E 'FATAL|AndroidRuntime|Video background|AndroidXMedia3' shots/logcat-silent.txt | head -40 || true
 

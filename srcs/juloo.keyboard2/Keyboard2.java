@@ -38,6 +38,8 @@ public class Keyboard2 extends InputMethodService
 {
   /** The view containing the keyboard and candidates view. */
   private ViewGroup _keyboard_container_view;
+  private Receiver _recvr;
+  private ToolsPane _tools_pane;
   /** The part of the keyboard that is drawn over the video background. */
   private ViewGroup _keyboard_content_view;
   private Keyboard2View _keyboard_layout_view;
@@ -94,10 +96,10 @@ public class Keyboard2 extends InputMethodService
     Config.initGlobalConfig(prefs, getResources(),
         _foldStateTracker.isUnfolded(), _dictionaries);
     _config = Config.globalConfig();
-    Receiver recvr = this.new Receiver();
-    _suggestions = new Suggestions(recvr, _config);
-    _keyeventhandler = new KeyEventHandler(_config, recvr, _suggestions);
-    KeyValue.Stateful._handler = recvr;
+    _recvr = this.new Receiver();
+    _suggestions = new Suggestions(_recvr, _config);
+    _keyeventhandler = new KeyEventHandler(_config, _recvr, _suggestions);
+    KeyValue.Stateful._handler = _recvr;
     _config.handler = _keyeventhandler;
     prefs.registerOnSharedPreferenceChangeListener(this);
     Logs.set_debug_logs(getResources().getBoolean(R.bool.debug_logs));
@@ -132,6 +134,62 @@ public class Keyboard2 extends InputMethodService
         _keyboard_container_view.findViewById(R.id.video_layer),
         _keyboard_container_view.findViewById(R.id.video_scrim),
         (TextureView)_keyboard_container_view.findViewById(R.id.video_background));
+    _tools_pane = null;
+    setup_toolbar();
+  }
+
+  private void setup_toolbar()
+  {
+    set_tool(R.id.tool_mic, KeyValue.Event.SWITCH_VOICE_TYPING);
+    set_tool(R.id.tool_settings, KeyValue.Event.CONFIG);
+    set_tool(R.id.tool_clipboard, KeyValue.Event.SWITCH_CLIPBOARD);
+    set_tool(R.id.tool_emoji, KeyValue.Event.SWITCH_EMOJI);
+    set_tool(R.id.tool_decor, KeyValue.Event.SWITCH_DECOR);
+    View grid = _keyboard_container_view.findViewById(R.id.tool_grid);
+    if (grid != null)
+      grid.setOnClickListener(new View.OnClickListener()
+      {
+        public void onClick(View v) { show_tools_pane(); }
+      });
+  }
+
+  private void set_tool(int id, final KeyValue.Event ev)
+  {
+    View v = _keyboard_container_view.findViewById(id);
+    if (v == null)
+      return;
+    v.setOnClickListener(new View.OnClickListener()
+    {
+      public void onClick(View _) { _recvr.handle_event_key(ev); }
+    });
+  }
+
+  void show_tools_pane()
+  {
+    Log.i("UKVideo", "tools pane: opening");
+    if (_tools_pane == null)
+      _tools_pane = new ToolsPane(this, new ToolsPane.Callback()
+      {
+        public void tool_clicked(String id)
+        {
+          Log.i("UKVideo", "tools pane: " + id);
+          if (id.equals("mic"))
+            _recvr.handle_event_key(KeyValue.Event.SWITCH_VOICE_TYPING);
+          else if (id.equals("settings") || id.equals("general"))
+            _recvr.handle_event_key(KeyValue.Event.CONFIG);
+          else if (id.equals("clipboard"))
+            _recvr.handle_event_key(KeyValue.Event.SWITCH_CLIPBOARD);
+          else if (id.equals("decor"))
+            show_decor_pane();
+        }
+
+        public void close_tools()
+        {
+          setInputView(_keyboard_container_view);
+          _keyboard_layout_view.reset();
+        }
+      });
+    setInputView(_tools_pane.view());
   }
 
   InputMethodManager get_imm()

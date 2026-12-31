@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="tool_text">#ffeceff4</color>
+  <color name="tool_text_dim">#ff9aa0aa</color>
+  <color name="tool_cell">#ff232733</color>
+</resources>

@@ -187,4 +187,18 @@
     <string name="decor_hint">اكتب النص اللي عايز تزخرفه</string>
     <string name="decor_copy">نسخ</string>
     <string name="decor_back">\u2328</string>
+    <string name="tool_mic">الكتابة بالصوت</string>
+    <string name="tool_settings">الإعدادات</string>
+    <string name="tool_clipboard">الحافظة</string>
+    <string name="tool_emoji">الإيموجي</string>
+    <string name="tool_decor">الزخرفة</string>
+    <string name="tool_grid">كل الأدوات</string>
+    <string name="tools_title">الأدوات</string>
+    <string name="tool_gif">GIF</string>
+    <string name="tool_edit_text">تعديل النص</string>
+    <string name="tool_translate">ترجمة</string>
+    <string name="tool_share">مشاركة</string>
+    <string name="tool_size">تغيير الحجم</string>
+    <string name="tool_general">عام</string>
+    <string name="tool_coming">قريبًا</string>
 </resources>

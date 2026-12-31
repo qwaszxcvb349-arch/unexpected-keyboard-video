@@ -175,4 +175,13 @@
          preference screens. -->
     <item name="android:fitsSystemWindows">true</item>
   </style>
+  <style name="toolbar_button">
+    <item name="android:layout_width">36dp</item>
+    <item name="android:layout_height">36dp</item>
+    <item name="android:padding">7dp</item>
+    <item name="android:layout_marginEnd">2dp</item>
+    <item name="android:scaleType">fitCenter</item>
+    <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+    <item name="android:tint">?attr/colorLabel</item>
+  </style>
 </resources>
