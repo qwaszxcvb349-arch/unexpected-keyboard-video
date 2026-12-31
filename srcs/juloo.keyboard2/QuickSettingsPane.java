@@ -146,6 +146,12 @@ public final class QuickSettingsPane
 
   private void build()
   {
+    // The tab strip and the scroll view are reused: detach them from the
+    // previous build before adding them again.
+    if (_tabs.getParent() instanceof ViewGroup)
+      ((ViewGroup)_tabs.getParent()).removeView(_tabs);
+    if (_scroll.getParent() instanceof ViewGroup)
+      ((ViewGroup)_scroll.getParent()).removeView(_scroll);
     _root.removeAllViews();
     _root.addView(header());
     HorizontalScrollView tab_strip = new HorizontalScrollView(_context);
