@@ -9,19 +9,25 @@ dependencies {
   // Following versions of androidx.window require sdk version 23
   implementation("androidx.window:window-java:1.4.0")
   implementation("androidx.core:core:1.16.0") // Version 1.17.0 available with sdk 36
+  // Video background: handles the aspect-fit scaling, the rotation metadata of
+  // phone videos, looping and the audio focus.
+  implementation("androidx.media3:media3-exoplayer:1.4.1")
   testImplementation("junit:junit:4.13.2")
 }
 
 android {
   namespace = "juloo.keyboard2"
   compileSdkVersion = "android-36"
+  ndkVersion = "27.0.12077973"
 
   defaultConfig {
-    applicationId = "juloo.keyboard2"
+    // Separate application id so that this build can be installed next to the
+    // official Unexpected Keyboard instead of replacing it.
+    applicationId = "juloo.keyboard2.video"
     minSdk = 21
     targetSdk { version = release(36) }
-    versionCode = 59
-    versionName = "2.3.0"
+    versionCode = 1
+    versionName = "2.3.0-video1"
     vectorDrawables.generatedDensities() // Reproducibility
   }
 
@@ -69,11 +75,13 @@ android {
 
   buildTypes {
     named("release") {
-      isMinifyEnabled = true
+      // Not minified: the custom preferences are referenced from XML and the
+      // video player is only reachable at runtime.
+      isMinifyEnabled = false
       proguardFiles(
         getDefaultProguardFile("proguard-android-optimize.txt"),
         "proguard-rules.pro")
-      isShrinkResources = true
+      isShrinkResources = false
       isDebuggable = false
       resValue("string", "app_name", "@string/app_name_release")
       signingConfig = signingConfigs["release"]

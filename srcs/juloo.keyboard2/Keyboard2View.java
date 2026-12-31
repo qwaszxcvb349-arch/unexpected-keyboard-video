@@ -52,6 +52,8 @@ public class Keyboard2View extends View
 
   private Theme _theme;
   private Theme.Computed _tc;
+  /** Whether a video is playing behind the keys. */
+  private boolean _video_background = false;
 
   private static RectF _tmpRect = new RectF();
 
@@ -340,10 +342,19 @@ public class Keyboard2View extends View
     Vertical.BOTTOM
   };
 
+  /** Called by [Keyboard2] when a video background is shown or hidden. */
+  public void set_video_background(boolean on)
+  {
+    if (_video_background == on)
+      return;
+    _video_background = on;
+    invalidate();
+  }
+
   @Override
   protected void onDraw(Canvas canvas)
   {
-    if (_tc.keyboard_background_paint != null)
+    if (!_video_background && _tc.keyboard_background_paint != null)
     {
       canvas.drawRect(
               0,

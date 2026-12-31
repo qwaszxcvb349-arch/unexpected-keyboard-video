@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:hardwareAccelerated="false" android:orientation="vertical" android:background="?attr/colorKeyboard">
-  <juloo.keyboard2.suggestions.CandidatesView android:id="@+id/candidates_view" style="@style/candidates_view">
-    <TextView android:id="@+id/candidates_emoji" style="@style/candidates_emoji"/>
-    <TextView android:id="@+id/candidates_left" style="@style/candidates_item"/>
-    <TextView android:id="@+id/candidates_middle" style="@style/candidates_item"/>
-    <TextView android:id="@+id/candidates_right" style="@style/candidates_item"/>
-    <TextView android:id="@+id/candidates_lang_name" style="@style/candidates_lang_name"/>
-    <Button android:id="@+id/dictionary_switch" style="@style/change_dictionary"/>
-  </juloo.keyboard2.suggestions.CandidatesView>
-  <juloo.keyboard2.Keyboard2View android:id="@+id/keyboard_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-</LinearLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/keyboard_root" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/colorKeyboard">
+  <FrameLayout android:id="@+id/video_layer" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#ff000000" android:visibility="gone">
+    <TextureView android:id="@+id/video_background" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <View android:id="@+id/video_scrim" android:layout_width="match_parent" android:layout_height="match_parent"/>
+  </FrameLayout>
+  <LinearLayout android:id="@+id/keyboard_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="?attr/colorKeyboard">
+    <juloo.keyboard2.suggestions.CandidatesView android:id="@+id/candidates_view" style="@style/candidates_view">
+      <TextView android:id="@+id/candidates_emoji" style="@style/candidates_emoji"/>
+      <TextView android:id="@+id/candidates_left" style="@style/candidates_item"/>
+      <TextView android:id="@+id/candidates_middle" style="@style/candidates_item"/>
+      <TextView android:id="@+id/candidates_right" style="@style/candidates_item"/>
+      <TextView android:id="@+id/candidates_lang_name" style="@style/candidates_lang_name"/>
+      <Button android:id="@+id/dictionary_switch" style="@style/change_dictionary"/>
+    </juloo.keyboard2.suggestions.CandidatesView>
+    <juloo.keyboard2.Keyboard2View android:id="@+id/keyboard_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+</FrameLayout>

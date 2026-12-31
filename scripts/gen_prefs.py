@@ -191,6 +191,24 @@ def preferences():
       ], default="5", type_=TYPE.int_of_string,
          title="pref_clipboard_history_duration"),
     ]),
+
+    Category("pref_category_video_background", [
+      Bool("video_background_enabled", False,
+           title="pref_video_background_enabled_title",
+           summary="@string/pref_video_background_enabled_summary"),
+      Custom("juloo.keyboard2.prefs.VideoBackgroundPreference",
+             { "android:key": "video_background_picker",
+               "android:persistent": "false" },
+             title="pref_video_background_picker_title"),
+      Enum("video_background_sound", [
+        ("silent", "pref_video_background_sound_e_silent"),
+        ("sound", "pref_video_background_sound_e_sound"),
+      ], title="pref_video_background_sound_title",
+         dependency="video_background_enabled"),
+      Int("video_background_dim", 30, 0, 80,
+          title="pref_video_background_dim_title", summary="%s%%",
+          dependency="video_background_enabled"),
+    ]),
   ]
 
 def bool_value(v): return "true" if v else "false"

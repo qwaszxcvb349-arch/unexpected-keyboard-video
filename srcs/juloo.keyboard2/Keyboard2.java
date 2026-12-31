@@ -38,8 +38,12 @@ public class Keyboard2 extends InputMethodService
 {
   /** The view containing the keyboard and candidates view. */
   private ViewGroup _keyboard_container_view;
+  /** The part of the keyboard that is drawn over the video background. */
+  private ViewGroup _keyboard_content_view;
   private Keyboard2View _keyboard_layout_view;
   private CandidatesView _candidates_view;
+  /** Plays the video behind the keys, 'null' when the view is not created. */
+  private VideoBackground _video_background;
   private Suggestions _suggestions;
   private KeyEventHandler _keyeventhandler;
 
@@ -106,6 +110,11 @@ public class Keyboard2 extends InputMethodService
   public void onDestroy() {
     super.onDestroy();
 
+    if (_video_background != null)
+    {
+      _video_background.release();
+      _video_background = null;
+    }
     _foldStateTracker.close();
   }
 
@@ -114,6 +123,13 @@ public class Keyboard2 extends InputMethodService
     _keyboard_container_view = (ViewGroup)inflate_view(R.layout.keyboard);
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
+    _keyboard_content_view = (ViewGroup)_keyboard_container_view.findViewById(R.id.keyboard_content);
+    if (_video_background != null)
+      _video_background.release();
+    _video_background = new VideoBackground(this,
+        _keyboard_container_view.findViewById(R.id.video_layer),
+        _keyboard_container_view.findViewById(R.id.video_scrim),
+        (TextureView)_keyboard_container_view.findViewById(R.id.video_background));
   }
 
   InputMethodManager get_imm()
@@ -175,10 +191,15 @@ public class Keyboard2 extends InputMethodService
       _clipboard_pane = null;
       setInputView(_keyboard_container_view);
     }
-    // Set keyboard background opacity
-    Drawable bg = _keyboard_container_view.getBackground().mutate();
-    bg.setAlpha(_config.keyboardOpacity);
-    _keyboard_container_view.setBackground(bg);
+    // Set keyboard background opacity. It is fully transparent while a video
+    // is playing behind the keys.
+    if (_video_background != null)
+      _video_background.refresh();
+    boolean video = _video_background != null && _video_background.is_active();
+    Drawable bg = _keyboard_content_view.getBackground().mutate();
+    bg.setAlpha(video ? 0 : _config.keyboardOpacity);
+    _keyboard_content_view.setBackground(bg);
+    _keyboard_layout_view.set_video_background(video);
     _keyboard_layout_view.reset();
     refresh_candidates_view();
   }
@@ -243,6 +264,15 @@ public class Keyboard2 extends InputMethodService
     super.setInputView(v);
     updateSoftInputWindowLayoutParams();
     v.requestApplyInsets();
+    if (_video_background != null)
+    {
+      // Only the keyboard itself has a video background, not the emoji and
+      // clipboard panes.
+      if (v == _keyboard_container_view)
+        _video_background.resume();
+      else
+        _video_background.pause();
+    }
   }
 
   @Override
@@ -332,6 +362,16 @@ public class Keyboard2 extends InputMethodService
   {
     super.onFinishInputView(finishingInput);
     _keyboard_layout_view.reset();
+    if (_video_background != null)
+      _video_background.pause();
+  }
+
+  @Override
+  public void onWindowHidden()
+  {
+    super.onWindowHidden();
+    if (_video_background != null)
+      _video_background.pause();
   }
 
   @Override

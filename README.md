@@ -1,3 +1,45 @@
+# Unexpected Keyboard with video backgrounds
+
+This is a fork of [Unexpected Keyboard](https://github.com/Julow/Unexpected-Keyboard)
+(GPLv3) that adds a **video background** behind the keys.
+
+## What is added
+
+- A new settings section, **Video backgrounds** (`res/xml/settings.xml`):
+  - pick any video from the phone with the system file picker,
+  - enable or disable the background,
+  - choose **Picture only (muted)** or **Picture and sound**,
+  - darken the video so the keys stay readable.
+- The whole video frame is always visible: it is scaled to fit inside the
+  keyboard area and letterboxed, never cropped. Any duration works and the
+  video loops.
+- In *Picture and sound* mode the player takes the audio focus, which pauses
+  whatever else was playing. In *Picture only* mode the player stays muted and
+  never asks for the audio focus.
+- The keys, their layout and their look are unchanged: the video is only drawn
+  behind them.
+
+## Technical notes
+
+- The video is rendered by a `TextureView` (`res/layout/keyboard.xml`) driven by
+  `srcs/juloo.keyboard2/VideoBackground.java` with AndroidX Media3 ExoPlayer,
+  which handles the aspect-fit scaling, the rotation metadata of phone videos,
+  looping and the audio focus.
+- `srcs/juloo.keyboard2/prefs/VideoBackgroundPreference.java` holds the picker
+  preference. The chosen URI is persisted with
+  `takePersistableUriPermission` and stored in the shared preferences, which are
+  copied to the device-protected storage like the other keyboard settings.
+- The keyboard window is hardware accelerated so that the `TextureView` can
+  render; the keyboard background is made transparent while a video plays.
+- The application id is `juloo.keyboard2.video` so this build can be installed
+  next to the official keyboard.
+- The APK is built by `.github/workflows/build.yml` and published as a release
+  asset, signed with the same key on every build so that updates install over
+  the previous one.
+
+Source code of this fork: https://github.com/qwaszxcvb349-arch/unexpected-keyboard-video
+It stays under the GPLv3, like the original project.
+
 # Unexpected Keyboard [<img src="https://hosted.weblate.org/widget/unexpected-keyboard/svg-badge.svg" alt="État de la traduction" />](https://hosted.weblate.org/engage/unexpected-keyboard/)
 
 ---

@@ -178,4 +178,16 @@
     <string name="pref_split_layout_wide">On wide screens</string>
     <string name="tile_show_keyboard">Show keyboard</string>
     <string name="tile_keyboard_not_selected">Please choose Unexpected Keyboard as your system keyboard</string>
+    <string name="pref_category_video_background">Video backgrounds</string>
+    <string name="pref_video_background_enabled_title">Video background</string>
+    <string name="pref_video_background_enabled_summary">Play a video behind the keys</string>
+    <string name="pref_video_background_picker_title">Video</string>
+    <string name="pref_video_background_summary_empty">No video chosen, tap to pick one</string>
+    <string name="pref_video_background_pick_title">Video background</string>
+    <string name="pref_video_background_choose">Choose a video</string>
+    <string name="pref_video_background_clear">Remove the video</string>
+    <string name="pref_video_background_sound_title">Sound</string>
+    <string name="pref_video_background_sound_e_silent">Picture only (muted)</string>
+    <string name="pref_video_background_sound_e_sound">Picture and sound</string>
+    <string name="pref_video_background_dim_title">Darken the video</string>
 </resources>

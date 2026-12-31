@@ -49,6 +49,9 @@ public class ConfigPrefs
   public int custom_border_radius;
   public float custom_border_line_width;
   public int clipboard_history_duration;
+  public boolean video_background_enabled;
+  public Video_background_sound video_background_sound;
+  public int video_background_dim;
 
   protected void load(SharedPreferences prefs)
   {
@@ -96,6 +99,9 @@ public class ConfigPrefs
     custom_border_radius = prefs.getInt("custom_border_radius", 0);
     custom_border_line_width = prefs.getFloat("custom_border_line_width", 0.0f);
     clipboard_history_duration = int_of_string(prefs.getString("clipboard_history_duration", "5"), 5);
+    video_background_enabled = prefs.getBoolean("video_background_enabled", false);
+    video_background_sound = Video_background_sound.of_string(prefs.getString("video_background_sound", "silent"), Video_background_sound.Silent);
+    video_background_dim = prefs.getInt("video_background_dim", 30);
   }
 
   static enum Change_method_key_replacement
@@ -215,6 +221,22 @@ public class ConfigPrefs
         case "wide": return Wide;
         case "landscape": return Landscape;
         case "never": return Never;
+        default: return def;
+      }
+    }
+  }
+
+  static enum Video_background_sound
+  {
+    Silent,
+    Sound;
+
+    static Video_background_sound of_string(String s, Video_background_sound def)
+    {
+      switch (s)
+      {
+        case "silent": return Silent;
+        case "sound": return Sound;
         default: return def;
       }
     }
