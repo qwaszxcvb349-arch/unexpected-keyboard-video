@@ -20,8 +20,9 @@ import org.json.JSONObject;
 public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Layout>
 {
   static final String KEY = "layouts";
+  /** The keyboard speaks Arabic by default: our own Arabic layout. */
   static final List<Layout> DEFAULT =
-    Collections.singletonList((Layout)new SystemLayout());
+    Collections.singletonList((Layout)new NamedLayout("arab_zakhraf"));
   static final ListGroupPreference.Serializer<Layout> SERIALIZER =
     new Serializer();
 

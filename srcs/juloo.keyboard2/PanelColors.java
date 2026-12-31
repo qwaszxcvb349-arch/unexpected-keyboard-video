@@ -18,10 +18,22 @@ public final class PanelColors
     return new Theme(themed, null);
   }
 
-  /** Colour of the text in a panel. */
+  /** Whether [color] is a light colour, judged on its brightness. */
+  private static boolean is_light(int color)
+  {
+    double l = 0.2126 * android.graphics.Color.red(color)
+      + 0.7152 * android.graphics.Color.green(color)
+      + 0.0722 * android.graphics.Color.blue(color);
+    return l > 140;
+  }
+
+  /**
+   * Colour of the text in a panel. It is chosen from the panel background so
+   * the text stays readable whatever the theme does.
+   */
   public static int label(Context context)
   {
-    return theme(context).labelColor;
+    return is_light(background(context)) ? 0xff12161c : 0xffeef1f5;
   }
 
   /** Colour of the cards behind the panel rows. */
@@ -39,6 +51,9 @@ public final class PanelColors
   /** A dimmed label, for hints and disabled entries. */
   public static int dim(Context context)
   {
-    return theme(context).secondaryLabelColor;
+    int c = label(context);
+    return android.graphics.Color.argb(150,
+        android.graphics.Color.red(c), android.graphics.Color.green(c),
+        android.graphics.Color.blue(c));
   }
 }
