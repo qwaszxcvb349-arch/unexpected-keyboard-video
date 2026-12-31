@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <keyboard name="زخرف عربي" script="arabic">
   <row>
-    <key key0="ض" key1="&#1648;" key2="&#1633;" key3="loc esc"/>
-    <key key0="ص" key1="&#1614;" key2="&#1634;"/>
-    <key key0="ث" key1="&#1611;" key2="&#1635;"/>
-    <key key0="ق" key1="&#1612;" key2="&#1636;"/>
-    <key key0="ف" key1="&#1615;" key2="&#1637;"/>
-    <key key0="غ" key1="&#1613;" key2="&#1638;"/>
-    <key key0="ع" key1="&#1616;" key2="&#1639;"/>
-    <key key0="ه" key1="&#1617;" key2="&#1640;"/>
-    <key key0="خ" key1="&#1618;" key2="&#1641;"/>
-    <key key0="ح" key1="&#1649;" key2="loc £"/>
-    <key key0="ج" key1="&#1648;" key2="loc €"/>
+    <key key0="ض" key1="&#1633;" key2="&#1648;" key3="loc esc"/>
+    <key key0="ص" key1="&#1634;" key2="&#1614;"/>
+    <key key0="ث" key1="&#1635;" key2="&#1611;"/>
+    <key key0="ق" key1="&#1636;" key2="&#1612;"/>
+    <key key0="ف" key1="&#1637;" key2="&#1615;"/>
+    <key key0="غ" key1="&#1638;" key2="&#1613;"/>
+    <key key0="ع" key1="&#1639;" key2="&#1616;"/>
+    <key key0="ه" key1="&#1640;" key2="&#1617;"/>
+    <key key0="خ" key1="&#1641;" key2="&#1618;"/>
+    <key key0="ح" key1="&#1642;" key2="&#1649;"/>
+    <key key0="ج" key1="&#1632;"/>
   </row>
   <row>
-    <key key0="ش" key1="&#1614;" key2="loc tab"/>
-    <key key0="س" key1="&#1611;"/>
-    <key key0="ي" key1="&#1612;"/>
-    <key key0="ب" key1="&#1615;"/>
-    <key key0="ل" key1="&#1613;"/>
-    <key key0="ا" key1="&#1616;"/>
-    <key key0="ت" key1="&#1617;"/>
-    <key key0="ن" key1="&#1618;"/>
-    <key key0="م" key1="&#1649;"/>
-    <key key0="ك" key1="&#1614;"/>
-    <key key0="ط" key1="&#1611;"/>
+    <key key0="ش" key1="&#1642;" key2="&#1614;"/>
+    <key key0="س" key1="&#1633;" key2="&#1611;"/>
+    <key key0="ي" key1="&#1634;" key2="&#1612;"/>
+    <key key0="ب" key1="&#1635;" key2="&#1615;"/>
+    <key key0="ل" key1="&#1636;" key2="&#1613;"/>
+    <key key0="ا" key1="&#1637;" key2="&#1616;"/>
+    <key key0="ت" key1="&#1638;" key2="&#1617;"/>
+    <key key0="ن" key1="&#1639;" key2="&#1618;"/>
+    <key key0="م" key1="&#1640;" key2="&#1649;"/>
+    <key key0="ك" key1="&#1641;" key2="&#1614;"/>
+    <key key0="ط" key1="&#1642;" key2="&#1611;"/>
   </row>
   <row>
-    <key key0="ذ" key1="&#1612;"/>
-    <key key0="ع" key1="&#1615;"/>
-    <key key0="ف" key1="&#1613;"/>
-    <key key0="ر" key1="&#1616;"/>
-    <key key0="ى" key1="&#1617;"/>
-    <key key0="ة" key1="&#1618;"/>
-    <key key0="و" key1="&#1649;"/>
-    <key key0="ز" key1="&#1614;"/>
-    <key key0="ظ" key1="&#1611;"/>
-    <key key0="د" key1="&#1612;"/>
-    <key width="1.5" key0="loc backspace"/>
+    <key key0="ذ" key1="&#1632;" key2="&#1612;"/>
+    <key key0="ع" key1="&#1633;" key2="&#1615;"/>
+    <key key0="ف" key1="&#1634;" key2="&#1613;"/>
+    <key key0="ر" key1="&#1635;" key2="&#1616;"/>
+    <key key0="ى" key1="&#1636;" key2="&#1617;"/>
+    <key key0="ة" key1="&#1637;" key2="&#1618;"/>
+    <key key0="و" key1="&#1638;" key2="&#1649;"/>
+    <key key0="ز" key1="&#1639;" key2="&#1614;"/>
+    <key key0="ظ" key1="&#1640;" key2="&#1611;"/>
+    <key key0="د" key1="&#1641;" key2="&#1612;"/>
+    <key width="1.5" role="action" key0="backspace" key2="delete"/>
   </row>
 </keyboard>
