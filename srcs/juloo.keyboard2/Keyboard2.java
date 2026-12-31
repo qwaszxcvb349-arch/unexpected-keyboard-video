@@ -231,6 +231,7 @@ public class Keyboard2 extends InputMethodService
 
   void show_tools_pane()
   {
+    ensure_visible();
     Log.i("UKVideo", "tools pane: opening");
     if (_tools_pane == null)
       _tools_pane = new ToolsPane(new ContextThemeWrapper(this, _config.theme),
@@ -282,6 +283,7 @@ public class Keyboard2 extends InputMethodService
 
   void show_translation_pane()
   {
+    ensure_visible();
     Log.i("UKVideo", "translation pane: opening");
     if (_translation_pane == null)
       _translation_pane = new TranslationPane(
@@ -330,6 +332,7 @@ public class Keyboard2 extends InputMethodService
 
   void show_text_tools()
   {
+    ensure_visible();
     Log.i("UKVideo", "text tools: opening");
     if (_text_tools == null)
       _text_tools = new TextToolsPane(
@@ -351,6 +354,7 @@ public class Keyboard2 extends InputMethodService
 
   void show_text_edit()
   {
+    ensure_visible();
     Log.i("UKVideo", "text edit: opening");
     if (_text_edit == null)
       _text_edit = new TextEditPane(
@@ -372,6 +376,7 @@ public class Keyboard2 extends InputMethodService
 
   void show_sound_pane()
   {
+    ensure_visible();
     if (_sound_pane == null)
       _sound_pane = new SoundPane(new ContextThemeWrapper(this, _config.theme),
           new SoundPane.Callback()
@@ -390,6 +395,7 @@ public class Keyboard2 extends InputMethodService
 
   void show_phrases()
   {
+    ensure_visible();
     if (_phrases == null)
       _phrases = new PhraseLibrary(new ContextThemeWrapper(this, _config.theme),
           new PhraseLibrary.Callback()
@@ -414,6 +420,7 @@ public class Keyboard2 extends InputMethodService
 
   void show_emoji_search()
   {
+    ensure_visible();
     if (_emoji_search == null)
       _emoji_search = new EmojiSearch(new ContextThemeWrapper(this, _config.theme),
           new EmojiSearch.Callback()
@@ -436,6 +443,7 @@ public class Keyboard2 extends InputMethodService
 
   void show_stickers()
   {
+    ensure_visible();
     if (_stickers == null)
       _stickers = new Stickers(new ContextThemeWrapper(this, _config.theme),
           new Stickers.Callback()
@@ -454,6 +462,7 @@ public class Keyboard2 extends InputMethodService
 
   void show_quick_settings()
   {
+    ensure_visible();
     Log.i("UKVideo", "quick settings: opening");
     if (_quick_settings == null)
       _quick_settings = new QuickSettingsPane(
@@ -748,8 +757,15 @@ public class Keyboard2 extends InputMethodService
   }
 
   /** Show the "decorate the text" panel, filled with the word being typed. */
+  /** The keyboard window must be up for a pane to be visible at all. */
+  private void ensure_visible()
+  {
+    requestShowSelf(0);
+  }
+
   void show_decor_pane()
   {
+    ensure_visible();
     Log.i("UKVideo", "decor pane: opening");
     if (_decor_pane == null)
       _decor_pane = new DecorPane(new ContextThemeWrapper(this, _config.theme),
