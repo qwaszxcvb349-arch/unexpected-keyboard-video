@@ -156,13 +156,17 @@ jobs:
             adb shell settings get secure default_input_method
             adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
             sleep 6
+            adb shell input tap 540 2170 || true
+            sleep 3
             adb shell input keyevent 4 || true
             adb shell am force-stop com.google.android.apps.nexuslauncher || true
             adb shell dumpsys input_method > shots/02-ime-state.txt || true
             grep -E 'mCurMethodId|mInputShown|mCurId=' shots/02-ime-state.txt | head -6 || true
             adb exec-out screencap -p > shots/03-keyboard-video-silent.png
             adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact -e phone 01000000000 || true
-            sleep 6
+            sleep 5
+            adb shell input tap 540 600 || true
+            sleep 3
             adb shell input keyevent 4 || true
             adb exec-out screencap -p > shots/03b-keyboard-video-contact.png
             adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
@@ -174,6 +178,8 @@ jobs:
             adb shell am force-stop juloo.keyboard2.video
             adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
             sleep 8
+            adb shell input tap 540 2170 || true
+            sleep 4
             adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
             adb shell input keyevent 4 || true
             adb exec-out screencap -p > shots/04-keyboard-video-sound.png
