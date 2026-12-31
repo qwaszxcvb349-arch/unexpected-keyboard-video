@@ -62,6 +62,28 @@ adb shell am force-stop com.google.android.apps.nexuslauncher || true
 adb shell dumpsys input_method > shots/02-ime-state.txt || true
 grep -E 'mCurMethodId|mInputShown|mCurId=' shots/02-ime-state.txt | head -6 || true
 adb exec-out screencap -p > shots/03-keyboard-video-silent.png
+# Decorated text panel: swipe left on the Ctrl key (key5 = "decor").
+# Done right after the keyboard screenshot, while the keyboard is known to be up.
+adb shell input text "hello" || true
+sleep 3
+adb exec-out screencap -p > shots/07a-typed.png
+adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
+adb logcat -c || true
+for y in 2015 2060 1960 2115; do
+  adb shell input swipe 130 $y 5 $y 400 || true
+  sleep 4
+  if adb logcat -d -s UKVideo | grep -q 'decor pane: opening'; then
+    echo "decor pane opened with a left swipe at y=$y"
+    break
+  fi
+done
+adb exec-out screencap -p > shots/07-decor-panel.png
+adb logcat -d -s UKVideo | grep 'decor pane' | head -5 || true
+adb shell uiautomator dump /sdcard/ui4.xml > /dev/null 2>&1
+adb shell cat /sdcard/ui4.xml > shots/07-decor-ui.xml || true
+adb shell input keyevent 4 || true
+sleep 3
+
 adb shell ls -la /data/user_de/0/juloo.keyboard2.video/shared_prefs > shots/06-prefs-dir.txt 2>&1 || true
 adb shell cat /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml > shots/06-prefs.txt 2>&1 || true
 cat shots/06-prefs-dir.txt shots/06-prefs.txt
@@ -72,73 +94,6 @@ adb shell input tap 540 600 || true
 sleep 20
 adb exec-out screencap -p > shots/03b-keyboard-video-contact.png
 adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
-# Decorated text panel: swipe left on the Ctrl key (key5 = "decor").
-# The keyboard must be showing first: the earlier steps can leave it hidden.
-ensure_our_keyboard() {
-  for i in 1 2 3 4; do
-    cur=$(adb shell settings get secure default_input_method | tr -d '\r')
-    echo "IME now: $cur"
-    case "$cur" in
-      *juloo.keyboard2.video*)
-        if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then
-          echo "our keyboard is showing"
-          return 0
-        fi
-        adb shell input tap 540 1240 || true
-        sleep 4
-        ;;
-      *)
-        adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
-        adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
-        sleep 3
-        adb shell input tap 540 1240 || true
-        sleep 4
-        ;;
-    esac
-  done
-  return 1
-}
-adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
-sleep 6
-adb shell input tap 540 1240 || true
-sleep 4
-ensure_our_keyboard || true
-adb shell input text "hello" || true
-sleep 3
-ensure_our_keyboard || true
-adb exec-out screencap -p > shots/07a-typed.png
-adb logcat -c || true
-for y in 2115 2160 2075; do
-  adb shell input swipe 130 $y 5 $y 400 || true
-  sleep 5
-  if adb logcat -d -s UKVideo | grep -q 'decor pane: opening'; then
-    echo "decor pane opened with a left swipe at y=$y"
-    break
-  fi
-done
-adb exec-out screencap -p > shots/07-decor-panel.png
-adb logcat -d -s UKVideo | grep 'decor pane' | head -5 || true
-adb shell uiautomator dump /sdcard/ui4.xml > /dev/null 2>&1
-adb shell cat /sdcard/ui4.xml > shots/07-decor-ui.xml || true
-
-# Toolbar: the grid button at the right end opens the tools panel.
-adb shell input keyevent 4 || true
-sleep 2
-ensure_our_keyboard || true
-adb logcat -c || true
-for y in 1360 1400 1440 1300; do
-  adb shell input tap 1000 $y || true
-  sleep 4
-  if adb logcat -d -s UKVideo | grep -q 'tools pane: opening'; then
-    echo "tools pane opened with a tap at y=$y"
-    break
-  fi
-done
-adb exec-out screencap -p > shots/08-tools-panel.png
-adb logcat -d -s UKVideo | grep 'tools pane' | head -5 || true
-adb logcat -d > shots/logcat-silent.txt
-grep -i -E 'FATAL|AndroidRuntime|Video background|AndroidXMedia3' shots/logcat-silent.txt | head -40 || true
-
 # 3. Sound mode: the player must take the audio focus.
 adb shell "sed -i 's|>silent<|>sound<|' /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
 adb shell am force-stop juloo.keyboard2.video
