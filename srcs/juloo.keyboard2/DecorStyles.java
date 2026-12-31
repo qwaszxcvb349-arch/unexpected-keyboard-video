@@ -430,19 +430,26 @@ public final class DecorStyles
 
   static String upside_down(String text)
   {
-    String from = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?'\"()[]{}<>";
-    String to = "\u0250q\u0254p\u01DD\u025F\u0183\uɥ\u1D09\uɾ\u029E\u05DF\u026Fuodb\u0279s\u0287n\u028C\u028Dx\u028Ez"
-        + "\u2200\u15FA\u0186\u15E1\u018E\u2132\u0500\u13B7I\u05DF\u029E\u2C62WNO\u0500\u2118S\u22A5\u2229\u028C\u028DX\u2144Z"
-        + "0\u0196\u223F\uA4F8\uA4F5\u0198\uA4F2\uA4F3\uA4F0";
+    String from = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    int[] to = new int[] {
+      0x0250, 0x0071, 0x0254, 0x0070, 0x01DD, 0x025F, 0x0183, 0x0265,
+      0x1D09, 0x027E, 0x029E, 0x05DF, 0x026F, 0x0075, 0x006F, 0x0064,
+      0x0062, 0x0279, 0x0073, 0x0287, 0x006E, 0x028C, 0x028D, 0x0078,
+      0x028E, 0x007A,
+      0x2200, 0x0042, 0x0186, 0x15E1, 0x018E, 0x2132, 0x0500, 0x0048,
+      0x0049, 0x05DF, 0x029E, 0x2C62, 0x0057, 0x004E, 0x004F, 0x0500,
+      0x2118, 0x0053, 0x22A5, 0x2229, 0x028C, 0x028D, 0x0058, 0x2144,
+      0x005A,
+      0x0030, 0x0196, 0x223F, 0x01B7, 0x01B8, 0x01B5, 0x0039, 0x01B4,
+      0x0038, 0x0036
+    };
     StringBuilder b = new StringBuilder(text.length());
     for (int i = text.length() - 1; i >= 0; i--)
     {
       char c = text.charAt(i);
       int idx = from.indexOf(c);
-      if (idx >= 0 && idx < to.length())
-        b.append(to.charAt(idx));
-      else if (c == ' ')
-        b.append(' ');
+      if (idx >= 0 && idx < to.length)
+        b.appendCodePoint(to[idx]);
       else
         b.append(c);
     }
