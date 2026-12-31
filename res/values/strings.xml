@@ -190,4 +190,8 @@
     <string name="pref_video_background_sound_e_silent">Picture only (muted)</string>
     <string name="pref_video_background_sound_e_sound">Picture and sound</string>
     <string name="pref_video_background_dim_title">Darken the video</string>
+    <string name="decor_title">Decorate the text</string>
+    <string name="decor_hint">Type the text to decorate</string>
+    <string name="decor_copy">Copy</string>
+    <string name="decor_back">\u2328</string>
 </resources>

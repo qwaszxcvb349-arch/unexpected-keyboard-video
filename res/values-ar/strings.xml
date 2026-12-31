@@ -183,4 +183,8 @@
     <string name="pref_video_background_sound_e_silent">صورة بس (من غير صوت)</string>
     <string name="pref_video_background_sound_e_sound">صورة وصوت</string>
     <string name="pref_video_background_dim_title">تعتيم الفيديو</string>
+    <string name="decor_title">زخرفة النص</string>
+    <string name="decor_hint">اكتب النص اللي عايز تزخرفه</string>
+    <string name="decor_copy">نسخ</string>
+    <string name="decor_back">\u2328</string>
 </resources>

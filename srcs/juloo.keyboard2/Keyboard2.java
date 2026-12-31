@@ -51,6 +51,7 @@ public class Keyboard2 extends InputMethodService
   private Dictionaries _dictionaries;
   private ViewGroup _emojiPane = null;
   private ViewGroup _clipboard_pane = null;
+  private DecorPane _decor_pane = null;
   private Handler _handler;
 
   private Config _config;
@@ -124,6 +125,7 @@ public class Keyboard2 extends InputMethodService
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
     _keyboard_content_view = (ViewGroup)_keyboard_container_view.findViewById(R.id.keyboard_content);
+    _decor_pane = null;
     if (_video_background != null)
       _video_background.release();
     _video_background = new VideoBackground(this,
@@ -405,6 +407,55 @@ public class Keyboard2 extends InputMethodService
     return true;
   }
 
+  /** Show the "decorate the text" panel, filled with the word being typed. */
+  void show_decor_pane()
+  {
+    if (_decor_pane == null)
+      _decor_pane = new DecorPane(this, _decor_callback);
+    _decor_pane.refresh();
+    setInputView(_decor_pane.view());
+  }
+
+  private final DecorPane.Callback _decor_callback = new DecorPane.Callback()
+  {
+    public String decor_source_text()
+    {
+      InputConnection conn = getCurrentInputConnection();
+      if (conn == null)
+        return "";
+      CharSequence before = conn.getTextBeforeCursor(64, 0);
+      if (before == null)
+        return "";
+      String text = before.toString();
+      // Keep the last word only, spaces and line breaks end it.
+      int start = text.length();
+      while (start > 0)
+      {
+        char c = text.charAt(start - 1);
+        if (c == ' ' || c == '\n' || c == '\t')
+          break;
+        start--;
+      }
+      return text.substring(start);
+    }
+
+    public void decor_apply(String source, String decorated)
+    {
+      InputConnection conn = getCurrentInputConnection();
+      if (conn == null || decorated == null || decorated.isEmpty())
+        return;
+      if (source != null && !source.isEmpty())
+        conn.deleteSurroundingText(source.length(), 0);
+      conn.commitText(decorated, 1);
+    }
+
+    public void close_decor_pane()
+    {
+      setInputView(_keyboard_container_view);
+      _keyboard_layout_view.reset();
+    }
+  };
+
   public void launch_dictionaries_activity()
   {
     start_activity(DictionariesActivity.class);
@@ -442,6 +493,10 @@ public class Keyboard2 extends InputMethodService
 
         case SWITCH_NUMERIC:
           setSpecialLayout(_config.load_numeric_layout(getResources()));
+          break;
+
+        case SWITCH_DECOR:
+          show_decor_pane();
           break;
 
         case SWITCH_EMOJI:
