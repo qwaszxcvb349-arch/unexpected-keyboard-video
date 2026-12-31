@@ -147,33 +147,25 @@ jobs:
             adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
             adb shell mkdir -p /data/user_de/0/juloo.keyboard2.video/shared_prefs
             adb shell "cat /data/local/tmp/prefs.xml > /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
-            adb shell am start -n com.android.settings/.Settings
-            sleep 4
-            adb shell uiautomator dump /sdcard/ui2.xml > /dev/null 2>&1
-            adb shell cat /sdcard/ui2.xml > shots/02-settings-ui.xml || true
-            SEARCH=$(tr '>' '\n' < shots/02-settings-ui.xml | grep -i 'Search settings' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | tr -dc '0-9,' | tr ',' ' ')
-            echo "search bar: $SEARCH"
-            adb shell input tap $SEARCH || true
-            sleep 3
-            adb shell uiautomator dump /sdcard/ui3.xml > /dev/null 2>&1
-            adb shell cat /sdcard/ui3.xml > shots/02b-search-ui.xml || true
-            BOX=$(tr '>' '\n' < shots/02b-search-ui.xml | grep 'EditText' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | tr -dc '0-9,' | tr ',' ' ')
-            echo "text field: $BOX"
-            adb shell input tap $BOX || true
-            sleep 5
+            adb shell settings get secure default_input_method
+            adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
+            sleep 6
+            adb shell dumpsys input_method > shots/02-ime-state.txt || true
+            grep -E 'mCurMethodId|mInputShown|mCurId=' shots/02-ime-state.txt | head -6 || true
             adb exec-out screencap -p > shots/03-keyboard-video-silent.png
+            adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact -e phone 01000000000 || true
+            sleep 6
+            adb exec-out screencap -p > shots/03b-keyboard-video-contact.png
+            adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
             adb logcat -d > shots/logcat-silent.txt
             grep -i -E 'FATAL|AndroidRuntime|Video background|AndroidXMedia3' shots/logcat-silent.txt | head -40 || true
 
             # 3. Sound mode: the player must take the audio focus.
             adb shell "sed -i 's|>silent<|>sound<|' /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
             adb shell am force-stop juloo.keyboard2.video
-            adb shell am start -n com.android.settings/.Settings
-            sleep 3
-            adb shell input tap $SEARCH || true
-            sleep 2
-            adb shell input tap $BOX || true
-            sleep 6
+            adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
+            sleep 8
+            adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' | head -4 || true
             adb exec-out screencap -p > shots/04-keyboard-video-sound.png
             adb shell dumpsys audio > shots/05-dumpsys-audio.txt
             grep -n -A8 'Audio Focus stack' shots/05-dumpsys-audio.txt | head -40 || true
