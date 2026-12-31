@@ -140,6 +140,13 @@ jobs:
 
             # 2. Turn the video background on and show the keyboard.
             adb shell am force-stop juloo.keyboard2.video
+            printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" "<map>" "<boolean name=\"video_background_enabled\" value=\"true\" />" "<string name=\"video_background_uri\">file:///data/data/juloo.keyboard2.video/files/bg.mp4</string>" "<string name=\"video_background_sound\">silent</string>" "<int name=\"video_background_dim\" value=\"30\" />" "<string name=\"physical_keyboard_behavior\">show</string>" "<boolean name=\"need_migration\" value=\"false\" />" "</map>" > /tmp/prefs.xml
+            cat /tmp/prefs.xml
+            adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
+            adb shell mkdir -p /data/user_de/0/juloo.keyboard2.video/shared_prefs
+            adb shell "cat /data/local/tmp/prefs.xml > /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
+            adb shell chown -R $(adb shell dumpsys package juloo.keyboard2.video | grep -m1 userId= | tr -dc 0-9):$(adb shell dumpsys package juloo.keyboard2.video | grep -m1 userId= | tr -dc 0-9) /data/user_de/0/juloo.keyboard2.video
+            adb shell restorecon -R /data/user_de/0/juloo.keyboard2.video
             adb shell ime list -a -s > shots/00-ime-list.txt 2>&1 || true
             cat shots/00-ime-list.txt
             adb shell ime disable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME > shots/00-ime-disable-gboard.txt 2>&1 || true
@@ -153,11 +160,6 @@ jobs:
             adb shell settings put secure default_input_method juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
             adb shell settings get secure default_input_method
             adb shell settings put secure show_ime_with_hard_keyboard 1 || true
-            printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" "<map>" "<boolean name=\"video_background_enabled\" value=\"true\" />" "<string name=\"video_background_uri\">file:///data/data/juloo.keyboard2.video/files/bg.mp4</string>" "<string name=\"video_background_sound\">silent</string>" "<int name=\"video_background_dim\" value=\"30\" />" "<string name=\"physical_keyboard_behavior\">show</string>" "<boolean name=\"need_migration\" value=\"false\" />" "</map>" > /tmp/prefs.xml
-            cat /tmp/prefs.xml
-            adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
-            adb shell mkdir -p /data/user_de/0/juloo.keyboard2.video/shared_prefs
-            adb shell "cat /data/local/tmp/prefs.xml > /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
             adb shell settings get secure default_input_method
             adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
             sleep 6
