@@ -96,6 +96,7 @@ jobs:
           export PATH="$CMDLINE:$PATH"
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
           sdkmanager --install "platform-tools" "emulator" "system-images;android-34;google_apis;x86_64"
+          echo "$CMDLINE" >> "$GITHUB_PATH"
           echo "$SDK/emulator" >> "$GITHUB_PATH"
           echo "$SDK/platform-tools" >> "$GITHUB_PATH"
 
@@ -200,6 +201,13 @@ jobs:
           grep -i -E 'FATAL|AndroidRuntime|Video background' shots/logcat-sound.txt | head -40 || true
 
       - name: Keep the evidence
+        if: always()
+        run: |
+          cp /tmp/emulator.log shots/emulator.log || true
+          adb logcat -d > shots/logcat-final.txt || true
+        continue-on-error: true
+
+      - name: Upload the evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
