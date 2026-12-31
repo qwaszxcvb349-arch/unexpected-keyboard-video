@@ -53,6 +53,12 @@ public class ConfigPrefs
   public Video_background_sound video_background_sound;
   public int video_background_dim;
   public int video_background_key_alpha;
+  public boolean autocorrect_arabic;
+  public boolean franco_arabic;
+  public boolean space_cursor_drag;
+  public boolean text_counter;
+  public boolean quick_calc;
+  public boolean date_insert;
   public boolean translation_enabled;
   public Key_sound key_sound;
   public boolean arabic_digits;
@@ -109,6 +115,12 @@ public class ConfigPrefs
     video_background_sound = Video_background_sound.of_string(prefs.getString("video_background_sound", "silent"), Video_background_sound.Silent);
     video_background_dim = prefs.getInt("video_background_dim", 30);
     video_background_key_alpha = prefs.getInt("video_background_key_alpha", 40);
+    autocorrect_arabic = prefs.getBoolean("autocorrect_arabic", true);
+    franco_arabic = prefs.getBoolean("franco_arabic", false);
+    space_cursor_drag = prefs.getBoolean("space_cursor_drag", true);
+    text_counter = prefs.getBoolean("text_counter", true);
+    quick_calc = prefs.getBoolean("quick_calc", true);
+    date_insert = prefs.getBoolean("date_insert", true);
     translation_enabled = prefs.getBoolean("translation_enabled", true);
     key_sound = Key_sound.of_string(prefs.getString("key_sound", "off"), Key_sound.Off);
     arabic_digits = prefs.getBoolean("arabic_digits", false);

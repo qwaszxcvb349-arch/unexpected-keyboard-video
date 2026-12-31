@@ -79,6 +79,14 @@
     <juloo.keyboard2.prefs.IntSlideBarPreference android:key="video_background_dim" android:defaultValue="30" min="0" max="80" android:title="@string/pref_video_background_dim_title" android:summary="%s%%" android:dependency="video_background_enabled" />
     <juloo.keyboard2.prefs.IntSlideBarPreference android:key="video_background_key_alpha" android:defaultValue="40" min="0" max="90" android:title="@string/pref_video_background_key_alpha_title" android:summary="%s%%" android:dependency="video_background_enabled" />
   </PreferenceCategory>
+  <PreferenceCategory android:title="@string/pref_typing_smart">
+    <CheckBoxPreference android:key="autocorrect_arabic" android:defaultValue="true" android:title="@string/in_autocorrect_title" />
+    <CheckBoxPreference android:key="franco_arabic" android:defaultValue="false" android:title="@string/in_franco_title" />
+    <CheckBoxPreference android:key="space_cursor_drag" android:defaultValue="true" android:title="@string/in_space_cursor_title" />
+    <CheckBoxPreference android:key="text_counter" android:defaultValue="true" android:title="@string/in_counter_title" />
+    <CheckBoxPreference android:key="quick_calc" android:defaultValue="true" android:title="@string/in_calc_title" />
+    <CheckBoxPreference android:key="date_insert" android:defaultValue="true" android:title="@string/in_date_title" />
+  </PreferenceCategory>
   <PreferenceCategory android:title="@string/pref_translation_title">
     <CheckBoxPreference android:key="translation_enabled" android:defaultValue="true" android:title="@string/pref_translation_enabled_title" android:summary="@string/pref_translation_enabled_summary" />
   </PreferenceCategory>

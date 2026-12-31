@@ -73,4 +73,37 @@
     <string name="bg_lang_title">اللغة</string>
     <string name="bg_lang_manage">إدارة اللغات</string>
     <string name="bg_lang_note">دوس على لغة عشان تحوّل لها على طول.</string>
+
+    <!-- ترجمة اللي بيتنسخ -->
+    <string name="bg_tp_to_arabic">ترجمة للعربي</string>
+    <string name="bg_tp_to_english">ترجمة للإنجليزي</string>
+    <string name="bg_tp_franco">فرانكو → عربي</string>
+    <string name="bg_tp_busy">بيترجم…</string>
+    <string name="bg_tp_failed">الترجمة مش متاحة</string>
+    <string name="bg_tp_no_field">مفيش حقل مفتوح</string>
+    <string name="bg_tp_close">\u00d7</string>
+
+    <!-- نسخة احتياطية للإعدادات -->
+    <string name="bg_tab_backup">احتياطي</string>
+    <string name="bg_bk_title">نسخة احتياطية للإعدادات</string>
+    <string name="bg_bk_save">احفظ نسخة</string>
+    <string name="bg_bk_restore_last">استرجع آخر نسخة</string>
+    <string name="bg_bk_restore_clip">استرجع من الحافظة</string>
+    <string name="bg_bk_saved">اتحفظت: %1$s (%2$d إعداد)</string>
+    <string name="bg_bk_restored">اترجعت %2$d إعداد من %1$s</string>
+    <string name="bg_bk_none">مفيش نسخة احتياطية</string>
+    <string name="bg_bk_none_yet">لسه محفظتش نسخة.</string>
+    <string name="bg_bk_failed">الملف مش اتكتب</string>
+    <string name="bg_bk_bad">دي مش نسخة إعدادات</string>
+    <string name="bg_bk_empty">مفيش حاجة في الحافظة</string>
+    <string name="bg_bk_from_clipboard">الحافظة</string>
+    <string name="bg_bk_note">ملف JSON فيه إعدادات الكيبورد بس: مفيش باسوردات ولا نص كتبته ولا حاجة من الحافظة، ومسار ملف الخلفية مش جواه.</string>
+
+    <!-- وضع الخصوصية -->
+    <string name="bg_tab_privacy">الخصوصية</string>
+    <string name="bg_pv_title">وضع الخصوصية</string>
+    <string name="bg_pv_on">وضع الخصوصية</string>
+    <string name="bg_pv_why">بيوقف سجل الحافظة، والقاموس الشخصي، وأي نص بيتحفظ من كتابتك.</string>
+    <string name="bg_pv_state_on">شغال: الكيبورد مش بيحفظ حاجة.</string>
+    <string name="bg_pv_state_off">مقفول: سجل الحافظة ماشي على إعداده.</string>
 </resources>

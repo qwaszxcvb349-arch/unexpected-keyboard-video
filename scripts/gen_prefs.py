@@ -212,6 +212,14 @@ def preferences():
           title="pref_video_background_key_alpha_title", summary="%s%%",
           dependency="video_background_enabled"),
     ]),
+    Category("pref_typing_smart", [
+      Bool("autocorrect_arabic", True, title="in_autocorrect_title"),
+      Bool("franco_arabic", False, title="in_franco_title"),
+      Bool("space_cursor_drag", True, title="in_space_cursor_title"),
+      Bool("text_counter", True, title="in_counter_title"),
+      Bool("quick_calc", True, title="in_calc_title"),
+      Bool("date_insert", True, title="in_date_title"),
+    ]),
     Category("pref_translation_title", [
       Bool("translation_enabled", True,
            title="pref_translation_enabled_title",

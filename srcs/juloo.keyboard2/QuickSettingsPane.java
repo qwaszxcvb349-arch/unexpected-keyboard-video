@@ -62,6 +62,8 @@ public final class QuickSettingsPane
   private static final int TAB_BACKGROUND = 4;
   private static final int TAB_DECOR = 5;
   private static final int TAB_LANGUAGE = 6;
+  private static final int TAB_BACKUP = 7;
+  private static final int TAB_PRIVACY = 8;
 
   private static final int[] TAB_LABELS = new int[]{
     R.string.bg_tab_theme,
@@ -71,6 +73,8 @@ public final class QuickSettingsPane
     R.string.bg_tab_background,
     R.string.bg_tab_decor,
     R.string.bg_tab_language,
+    R.string.bg_tab_backup,
+    R.string.bg_tab_privacy,
   };
 
   /** Key sound identifiers, the first one is off. */
@@ -88,6 +92,7 @@ public final class QuickSettingsPane
   private final LinearLayout _content;
   private final ScrollView _scroll;
   private SizeControls _size;
+  private TextView _backup_status;
   private int _tab = TAB_THEME;
 
   public QuickSettingsPane(Context context, Callback callback)
@@ -140,6 +145,10 @@ public final class QuickSettingsPane
       tab = TAB_DECOR;
     else if ("language".equals(name))
       tab = TAB_LANGUAGE;
+    else if ("backup".equals(name))
+      tab = TAB_BACKUP;
+    else if ("privacy".equals(name))
+      tab = TAB_PRIVACY;
     build();
     show_tab(tab);
   }
@@ -228,6 +237,8 @@ public final class QuickSettingsPane
       case TAB_BACKGROUND: build_background(); break;
       case TAB_DECOR: build_decor(); break;
       case TAB_LANGUAGE: build_language(); break;
+      case TAB_BACKUP: build_backup(); break;
+      case TAB_PRIVACY: build_privacy(); break;
       case TAB_THEME:
       default: build_theme(); break;
     }
@@ -407,6 +418,119 @@ public final class QuickSettingsPane
           ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     manage_row.addView(manage);
     _content.addView(note(R.string.bg_lang_note));
+  }
+
+  /* Backup and privacy */
+
+  private void build_backup()
+  {
+    _content.addView(label(R.string.bg_bk_title));
+    _backup_status = note_text(_context.getString(R.string.bg_bk_none_yet));
+    LinearLayout save_row = new_row();
+    add_action(save_row, R.string.bg_bk_save, new View.OnClickListener()
+    {
+      public void onClick(View v) { do_backup(); }
+    });
+    LinearLayout last_row = new_row();
+    add_action(last_row, R.string.bg_bk_restore_last, new View.OnClickListener()
+    {
+      public void onClick(View v) { do_restore_latest(); }
+    });
+    LinearLayout clip_row = new_row();
+    add_action(clip_row, R.string.bg_bk_restore_clip, new View.OnClickListener()
+    {
+      public void onClick(View v) { do_restore_clipboard(); }
+    });
+    _content.addView(_backup_status);
+    _content.addView(note(R.string.bg_bk_note));
+  }
+
+  private void do_backup()
+  {
+    SettingsBackup.Result r = SettingsBackup.write(_context);
+    if (r.error != null || r.path == null)
+      set_backup_status(_context.getString(R.string.bg_bk_failed));
+    else
+      set_backup_status(_context.getString(R.string.bg_bk_saved, r.path,
+            r.applied));
+  }
+
+  private void do_restore_latest()
+  {
+    SettingsBackup.Found found = SettingsBackup.latest(_context);
+    if (found == null)
+    {
+      set_backup_status(_context.getString(R.string.bg_bk_none));
+      return;
+    }
+    restore(found.json, found.path);
+  }
+
+  private void do_restore_clipboard()
+  {
+    String text = SettingsBackup.clipboard_text(_context);
+    if (text == null || text.trim().isEmpty())
+    {
+      set_backup_status(_context.getString(R.string.bg_bk_empty));
+      return;
+    }
+    restore(text, _context.getString(R.string.bg_bk_from_clipboard));
+  }
+
+  private void restore(String json, String from)
+  {
+    SettingsBackup.Result r = SettingsBackup.apply(_context, json);
+    if (r.error != null)
+      set_backup_status(_context.getString(R.string.bg_bk_bad));
+    else
+      set_backup_status(_context.getString(R.string.bg_bk_restored, from,
+            r.applied));
+  }
+
+  private void set_backup_status(String text)
+  {
+    if (_backup_status != null)
+      _backup_status.setText(text);
+    Log.i(TAG, "quick settings: backup: " + text);
+  }
+
+  private void build_privacy()
+  {
+    _content.addView(label(R.string.bg_pv_title));
+    boolean on = PrivacyMode.is_on(_context);
+    LinearLayout row = new LinearLayout(_context);
+    row.setOrientation(LinearLayout.HORIZONTAL);
+    row.setGravity(Gravity.CENTER_VERTICAL);
+    row.setPadding(dp(14), dp(6), dp(14), dp(6));
+    TextView name = new TextView(_context);
+    name.setText(R.string.bg_pv_on);
+    name.setTextSize(15);
+    name.setTextColor(color(R.color.tool_text));
+    name.setLayoutParams(new LinearLayout.LayoutParams(0,
+          ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+    row.addView(name);
+    Switch button = new Switch(_context);
+    button.setChecked(on);
+    button.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener()
+    {
+      public void onCheckedChanged(CompoundButton b, boolean checked)
+      {
+        PrivacyMode.set_on(_context, checked);
+        show_tab(TAB_PRIVACY);
+      }
+    });
+    row.addView(button);
+    _content.addView(row);
+    _content.addView(note(R.string.bg_pv_why));
+    _content.addView(note(on ? R.string.bg_pv_state_on : R.string.bg_pv_state_off));
+  }
+
+  private void add_action(LinearLayout row, int text, View.OnClickListener click)
+  {
+    TextView action = chip(_context.getString(text), true, click);
+    action.setLayoutParams(new LinearLayout.LayoutParams(0,
+          ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+    row.addView(action);
   }
 
   /* Language */

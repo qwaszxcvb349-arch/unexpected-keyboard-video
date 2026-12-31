@@ -180,6 +180,10 @@ public final class VideoBackground
   /** Read the preferences and apply them. */
   public void refresh()
   {
+    // The translate-on-paste chip has no hook of its own in the keyboard, it
+    // installs itself in the view this background lives in. Cheap when it is
+    // already there.
+    PasteTranslate.install(_layer);
     SharedPreferences prefs =
       DirectBootAwarePreferences.get_shared_preferences(_context);
     boolean enabled = prefs.getBoolean(KEY_ENABLED, false);
@@ -557,6 +561,8 @@ public final class VideoBackground
   {
     _resumed = false;
     stop();
+    // The keyboard view is going away with the chip that lives in it.
+    PasteTranslate.release();
   }
 
   private void stop()
