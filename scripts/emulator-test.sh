@@ -65,6 +65,10 @@ adb exec-out screencap -p > shots/03-keyboard-video-silent.png
 # Every panel is opened through the debug broadcast, so the test does not
 # depend on where the keys happen to be.
 open_panel() {
+  # The keyboard window can be hidden after a crash or a BACK: tap the field
+  # first so the panel is actually on screen when the screenshot is taken.
+  adb shell input tap 540 1240 || true
+  sleep 2
   adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel "$1" > /dev/null || true
   sleep 4
   adb logcat -d -s UKVideo | grep "debug panel: $1" | tail -1 || true
