@@ -26,6 +26,12 @@ import juloo.keyboard2.R;
 
 public class LauncherActivity extends Activity implements Handler.Callback
 {
+  @Override
+  protected void attachBaseContext(android.content.Context base)
+  {
+    super.attachBaseContext(AppLocale.wrap(base));
+  }
+
   /** Text is replaced when receiving key events. */
   TextView _tryhere_text;
   EditText _tryhere_area;

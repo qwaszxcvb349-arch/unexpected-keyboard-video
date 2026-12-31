@@ -95,6 +95,12 @@ public class Keyboard2 extends InputMethodService
   }
 
   @Override
+  protected void attachBaseContext(android.content.Context base)
+  {
+    super.attachBaseContext(AppLocale.wrap(base));
+  }
+
+  @Override
   public void onCreate()
   {
     super.onCreate();

@@ -13,6 +13,12 @@ import juloo.keyboard2.prefs.VideoBackgroundPreference;
 public class SettingsActivity extends PreferenceActivity
   implements VideoBackgroundPreference.PickerHost
 {
+  @Override
+  protected void attachBaseContext(android.content.Context base)
+  {
+    super.attachBaseContext(AppLocale.wrap(base));
+  }
+
   private VideoBackgroundPreference _video_background_pref = null;
 
   @Override
