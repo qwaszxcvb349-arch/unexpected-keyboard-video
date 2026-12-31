@@ -42,6 +42,7 @@ public class Keyboard2 extends InputMethodService
   private Receiver _recvr;
   private ToolsPane _tools_pane;
   private QuickSettingsPane _quick_settings;
+  private TranslationPane _translation_pane;
   /** The part of the keyboard that is drawn over the video background. */
   private ViewGroup _keyboard_content_view;
   private Keyboard2View _keyboard_layout_view;
@@ -187,6 +188,8 @@ public class Keyboard2 extends InputMethodService
             _recvr.handle_event_key(KeyValue.Event.SWITCH_VOICE_TYPING);
           else if (id.equals("settings") || id.equals("size"))
             show_quick_settings();
+          else if (id.equals("translate"))
+            show_translation_pane();
           else if (id.equals("general"))
             _recvr.handle_event_key(KeyValue.Event.CONFIG);
           else if (id.equals("decor"))
@@ -202,6 +205,54 @@ public class Keyboard2 extends InputMethodService
         }
       });
     setInputView(_tools_pane.view());
+  }
+
+  void show_translation_pane()
+  {
+    Log.i("UKVideo", "translation pane: opening");
+    if (_translation_pane == null)
+      _translation_pane = new TranslationPane(
+          new ContextThemeWrapper(this, _config.theme),
+          new TranslationPane.Callback()
+          {
+            public String source_text()
+            {
+              InputConnection conn = getCurrentInputConnection();
+              if (conn == null)
+                return "";
+              CharSequence before = conn.getTextBeforeCursor(200, 0);
+              if (before == null)
+                return "";
+              String text = before.toString();
+              int start = text.length();
+              while (start > 0)
+              {
+                char c = text.charAt(start - 1);
+                if (c == ' ' || c == '\n' || c == '\t')
+                  break;
+                start--;
+              }
+              return text.substring(start);
+            }
+
+            public void apply_translation(String source, String translated)
+            {
+              InputConnection conn = getCurrentInputConnection();
+              if (conn == null || translated == null || translated.isEmpty())
+                return;
+              if (source != null && !source.isEmpty())
+                conn.deleteSurroundingText(source.length(), 0);
+              conn.commitText(translated, 1);
+            }
+
+            public void close_translation()
+            {
+              setInputView(_keyboard_container_view);
+              _keyboard_layout_view.reset();
+            }
+          });
+    setInputView(_translation_pane.view());
+    _translation_pane.start();
   }
 
   void show_quick_settings()

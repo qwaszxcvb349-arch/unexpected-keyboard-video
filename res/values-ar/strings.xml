@@ -209,4 +209,8 @@
     <string name="qs_bottom_gap">الفراغ السفلي</string>
     <string name="qs_dim">تعتيم الخلفية</string>
     <string name="qs_reset">استرجاع الافتراضي</string>
+    <string name="tr_translate">ترجم</string>
+    <string name="tr_insert">إدراج في الحقل</string>
+    <string name="tr_franco">فرانكو</string>
+    <string name="tr_hint">اكتب أو الصق النص اللي عايز تترجمه</string>
 </resources>

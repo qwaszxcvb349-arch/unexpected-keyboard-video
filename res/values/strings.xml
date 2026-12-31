@@ -216,4 +216,8 @@
     <string name="qs_bottom_gap">Bottom gap</string>
     <string name="qs_dim">Background dim</string>
     <string name="qs_reset">Reset to default</string>
+    <string name="tr_translate">Translate</string>
+    <string name="tr_insert">Insert</string>
+    <string name="tr_franco">Franco</string>
+    <string name="tr_hint">Type or paste the text to translate</string>
 </resources>

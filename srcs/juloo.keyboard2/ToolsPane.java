@@ -33,7 +33,7 @@ public final class ToolsPane
     new Tool("decor", R.drawable.ic_tool_decor, R.string.tool_decor, true),
     new Tool("gif", R.drawable.ic_tool_grid, R.string.tool_gif, false),
     new Tool("edit_text", R.drawable.ic_tool_decor, R.string.tool_edit_text, false),
-    new Tool("translate", R.drawable.ic_tool_emoji, R.string.tool_translate, false),
+    new Tool("translate", R.drawable.ic_tool_emoji, R.string.tool_translate, true),
     new Tool("share", R.drawable.ic_tool_grid, R.string.tool_share, false),
     new Tool("size", R.drawable.ic_tool_settings, R.string.tool_size, true),
     new Tool("general", R.drawable.ic_tool_grid, R.string.tool_general, true),
