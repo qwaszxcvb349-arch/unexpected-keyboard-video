@@ -67,7 +67,7 @@ public final class ToolsPane
     TextView title = new TextView(_context);
     title.setText(R.string.tools_title);
     title.setTextSize(16);
-    title.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    title.setTextColor(PanelColors.label(_context));
     title.setLayoutParams(new LinearLayout.LayoutParams(0,
           ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     header.addView(title);
@@ -75,7 +75,7 @@ public final class ToolsPane
     back.setText(R.string.decor_back);
     back.setTextSize(16);
     back.setPadding(dp(12), dp(6), dp(12), dp(6));
-    back.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    back.setTextColor(PanelColors.label(_context));
     back.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v) { _callback.close_tools(); }
@@ -115,12 +115,12 @@ public final class ToolsPane
     lp.setMargins(dp(4), dp(3), dp(4), dp(3));
     cell.setLayoutParams(lp);
     GradientDrawable bg = new GradientDrawable();
-    bg.setColor(_context.getResources().getColor(R.color.tool_cell));
+    bg.setColor(PanelColors.card(_context));
     bg.setCornerRadius(dp(18));
     cell.setBackground(bg);
     ImageView icon = new ImageView(_context);
     icon.setImageResource(tool.icon);
-    icon.setColorFilter(_context.getResources().getColor(R.color.tool_text));
+    icon.setColorFilter(PanelColors.label(_context));
     LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(20), dp(20));
     ilp.setMarginEnd(dp(8));
     icon.setLayoutParams(ilp);

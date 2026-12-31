@@ -500,7 +500,7 @@ public final class EmojiSearch
     _root.addView(header());
     _query_view.setTextSize(16);
     _query_view.setPadding(dp(16), dp(2), dp(16), dp(6));
-    _query_view.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    _query_view.setTextColor(PanelColors.label(_context));
     _root.addView(_query_view);
 
     HorizontalScrollView results_scroll = new HorizontalScrollView(_context);
@@ -528,7 +528,7 @@ public final class EmojiSearch
     TextView title = new TextView(_context);
     title.setText(R.string.in_emoji_search_title);
     title.setTextSize(16);
-    title.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    title.setTextColor(PanelColors.label(_context));
     title.setLayoutParams(new LinearLayout.LayoutParams(0,
           ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     header.addView(title);
@@ -536,7 +536,7 @@ public final class EmojiSearch
     clear.setText(R.string.in_clear);
     clear.setTextSize(15);
     clear.setPadding(dp(10), dp(6), dp(10), dp(6));
-    clear.setTextColor(_context.getResources().getColor(R.color.tool_text_dim));
+    clear.setTextColor(PanelColors.dim(_context));
     clear.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v)
@@ -550,7 +550,7 @@ public final class EmojiSearch
     back.setText(R.string.in_back);
     back.setTextSize(16);
     back.setPadding(dp(12), dp(6), dp(12), dp(6));
-    back.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    back.setTextColor(PanelColors.label(_context));
     back.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v) { _callback.close_emoji_search(); }
@@ -576,9 +576,9 @@ public final class EmojiSearch
       chip.setLayoutParams(lp);
       GradientDrawable bg = new GradientDrawable();
       bg.setCornerRadius(dp(16));
-      bg.setColor(_context.getResources().getColor(R.color.tool_cell));
+      bg.setColor(PanelColors.card(_context));
       chip.setBackground(bg);
-      chip.setTextColor(_context.getResources().getColor(R.color.tool_text));
+      chip.setTextColor(PanelColors.label(_context));
       chip.setOnClickListener(new View.OnClickListener()
       {
         public void onClick(View v)
@@ -624,9 +624,9 @@ public final class EmojiSearch
     key.setLayoutParams(lp);
     GradientDrawable bg = new GradientDrawable();
     bg.setCornerRadius(dp(10));
-    bg.setColor(_context.getResources().getColor(R.color.tool_cell));
+    bg.setColor(PanelColors.card(_context));
     key.setBackground(bg);
-    key.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    key.setTextColor(PanelColors.label(_context));
     key.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v)

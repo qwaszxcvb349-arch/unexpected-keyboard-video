@@ -277,9 +277,9 @@ public final class TranslationPane
     v.setText(label);
     v.setTextSize(14);
     v.setPadding(dp(12), dp(8), dp(12), dp(8));
-    v.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    v.setTextColor(PanelColors.label(_context));
     GradientDrawable bg = new GradientDrawable();
-    bg.setColor(_context.getResources().getColor(R.color.tool_cell));
+    bg.setColor(PanelColors.card(_context));
     bg.setCornerRadius(dp(16));
     v.setBackground(bg);
     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -306,7 +306,7 @@ public final class TranslationPane
     TextView v = new TextView(_context);
     v.setTextSize(size);
     v.setPadding(dp(4), dp(8), dp(4), dp(8));
-    v.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    v.setTextColor(PanelColors.label(_context));
     return v;
   }
 

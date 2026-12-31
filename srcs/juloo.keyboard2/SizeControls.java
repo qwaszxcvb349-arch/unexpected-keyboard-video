@@ -97,7 +97,7 @@ public final class SizeControls
     reset.setText(R.string.bg_size_reset);
     reset.setTextSize(15);
     reset.setPadding(dp(16), dp(10), dp(16), dp(12));
-    reset.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    reset.setTextColor(PanelColors.label(_context));
     reset.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v) { reset_defaults(); }
@@ -112,7 +112,7 @@ public final class SizeControls
     row.setPadding(dp(14), dp(5), dp(14), dp(1));
     final TextView label = new TextView(_context);
     label.setTextSize(14);
-    label.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    label.setTextColor(PanelColors.label(_context));
     final int min = min(s);
     final int max = max(s);
     final int value = clamp(read(s), min, max);

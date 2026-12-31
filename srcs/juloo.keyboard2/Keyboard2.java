@@ -278,7 +278,7 @@ public class Keyboard2 extends InputMethodService
           _keyboard_layout_view.reset();
         }
       });
-    setInputView(_tools_pane.view());
+    setInputView(style_pane(_tools_pane.view()));
   }
 
   void show_translation_pane()
@@ -326,7 +326,7 @@ public class Keyboard2 extends InputMethodService
               _keyboard_layout_view.reset();
             }
           });
-    setInputView(_translation_pane.view());
+    setInputView(style_pane(_translation_pane.view()));
     _translation_pane.start();
   }
 
@@ -348,7 +348,7 @@ public class Keyboard2 extends InputMethodService
               _keyboard_layout_view.reset();
             }
           });
-    setInputView(_text_tools.view());
+    setInputView(style_pane(_text_tools.view()));
     _text_tools.refresh();
   }
 
@@ -370,7 +370,7 @@ public class Keyboard2 extends InputMethodService
               _keyboard_layout_view.reset();
             }
           });
-    setInputView(_text_edit.view());
+    setInputView(style_pane(_text_edit.view()));
     _text_edit.refresh();
   }
 
@@ -390,7 +390,7 @@ public class Keyboard2 extends InputMethodService
             public void sound_settings_changed()
             { _keyboard_layout_view.reload_sound(); }
           });
-    setInputView(_sound_pane.view());
+    setInputView(style_pane(_sound_pane.view()));
   }
 
   void show_phrases()
@@ -415,7 +415,7 @@ public class Keyboard2 extends InputMethodService
               _keyboard_layout_view.reset();
             }
           });
-    setInputView(_phrases.view());
+    setInputView(style_pane(_phrases.view()));
   }
 
   void show_emoji_search()
@@ -438,7 +438,7 @@ public class Keyboard2 extends InputMethodService
               _keyboard_layout_view.reset();
             }
           });
-    setInputView(_emoji_search.view());
+    setInputView(style_pane(_emoji_search.view()));
   }
 
   void show_stickers()
@@ -457,7 +457,7 @@ public class Keyboard2 extends InputMethodService
               _keyboard_layout_view.reset();
             }
           });
-    setInputView(_stickers.view());
+    setInputView(style_pane(_stickers.view()));
   }
 
   void show_quick_settings()
@@ -478,7 +478,7 @@ public class Keyboard2 extends InputMethodService
               _keyboard_layout_view.reset();
             }
           });
-    setInputView(_quick_settings.view());
+    setInputView(style_pane(_quick_settings.view()));
   }
 
   InputMethodManager get_imm()
@@ -763,6 +763,13 @@ public class Keyboard2 extends InputMethodService
     requestShowSelf(0);
   }
 
+  /** Give a panel the keyboard theme colours so it stays readable. */
+  private View style_pane(View view)
+  {
+    view.setBackgroundColor(PanelColors.background(this));
+    return view;
+  }
+
   void show_decor_pane()
   {
     ensure_visible();
@@ -771,7 +778,7 @@ public class Keyboard2 extends InputMethodService
       _decor_pane = new DecorPane(new ContextThemeWrapper(this, _config.theme),
           _decor_callback);
     _decor_pane.refresh();
-    setInputView(_decor_pane.view());
+    setInputView(style_pane(_decor_pane.view()));
   }
 
   private final DecorPane.Callback _decor_callback = new DecorPane.Callback()

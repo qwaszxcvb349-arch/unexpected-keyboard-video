@@ -153,7 +153,7 @@ public final class Stickers
     hint.setText(R.string.in_stickers_hint);
     hint.setTextSize(12);
     hint.setPadding(dp(16), dp(2), dp(16), dp(8));
-    hint.setTextColor(_context.getResources().getColor(R.color.tool_text_dim));
+    hint.setTextColor(PanelColors.dim(_context));
     _root.addView(hint);
     ScrollView scroll = new ScrollView(_context);
     scroll.addView(_grid);
@@ -170,7 +170,7 @@ public final class Stickers
     TextView title = new TextView(_context);
     title.setText(R.string.in_stickers_title);
     title.setTextSize(16);
-    title.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    title.setTextColor(PanelColors.label(_context));
     title.setLayoutParams(new LinearLayout.LayoutParams(0,
           ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     header.addView(title);
@@ -178,7 +178,7 @@ public final class Stickers
     back.setText(R.string.in_back);
     back.setTextSize(16);
     back.setPadding(dp(12), dp(6), dp(12), dp(6));
-    back.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    back.setTextColor(PanelColors.label(_context));
     back.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v) { _callback.close_stickers(); }

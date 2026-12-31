@@ -394,6 +394,12 @@ public final class TextEditPane
 
   private int color(int res)
   {
+    if (res == R.color.tool_text)
+      return PanelColors.label(_context);
+    if (res == R.color.tool_text_dim)
+      return PanelColors.dim(_context);
+    if (res == R.color.tool_cell)
+      return PanelColors.card(_context);
     return _context.getResources().getColor(res);
   }
 

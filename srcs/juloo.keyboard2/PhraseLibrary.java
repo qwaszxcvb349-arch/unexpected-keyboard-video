@@ -142,7 +142,7 @@ public final class PhraseLibrary
     TextView title = new TextView(_context);
     title.setText(R.string.in_phrases_title);
     title.setTextSize(16);
-    title.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    title.setTextColor(PanelColors.label(_context));
     title.setLayoutParams(new LinearLayout.LayoutParams(0,
           ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     header.addView(title);
@@ -150,7 +150,7 @@ public final class PhraseLibrary
     back.setText(R.string.in_back);
     back.setTextSize(16);
     back.setPadding(dp(12), dp(6), dp(12), dp(6));
-    back.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    back.setTextColor(PanelColors.label(_context));
     back.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v) { _callback.close_phrases(); }
@@ -183,9 +183,9 @@ public final class PhraseLibrary
     chip.setLayoutParams(lp);
     GradientDrawable bg = new GradientDrawable();
     bg.setCornerRadius(dp(18));
-    bg.setColor(_context.getResources().getColor(R.color.tool_cell));
+    bg.setColor(PanelColors.card(_context));
     if (category == _category)
-      bg.setStroke(dp(2), _context.getResources().getColor(R.color.tool_text));
+      bg.setStroke(dp(2), PanelColors.label(_context));
     chip.setBackground(bg);
     chip.setTextColor(_context.getResources().getColor(
           category == _category ? R.color.tool_text : R.color.tool_text_dim));
@@ -206,7 +206,7 @@ public final class PhraseLibrary
     row.setText(phrase);
     row.setTextSize(15);
     row.setPadding(dp(16), dp(12), dp(16), dp(12));
-    row.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    row.setTextColor(PanelColors.label(_context));
     row.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v) { _callback.insert_phrase(phrase); }

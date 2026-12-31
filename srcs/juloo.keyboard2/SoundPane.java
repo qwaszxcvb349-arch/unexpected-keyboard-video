@@ -132,7 +132,7 @@ public final class SoundPane
     test.setText(R.string.in_vibrate_test);
     test.setTextSize(15);
     test.setPadding(dp(16), dp(8), dp(16), dp(12));
-    test.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    test.setTextColor(PanelColors.label(_context));
     test.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v) { vibrate(vibrate_duration()); }
@@ -152,7 +152,7 @@ public final class SoundPane
     TextView title = new TextView(_context);
     title.setText(R.string.in_sound_title);
     title.setTextSize(16);
-    title.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    title.setTextColor(PanelColors.label(_context));
     title.setLayoutParams(new LinearLayout.LayoutParams(0,
           ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     header.addView(title);
@@ -160,7 +160,7 @@ public final class SoundPane
     back.setText(R.string.in_back);
     back.setTextSize(16);
     back.setPadding(dp(12), dp(6), dp(12), dp(6));
-    back.setTextColor(_context.getResources().getColor(R.color.tool_text));
+    back.setTextColor(PanelColors.label(_context));
     back.setOnClickListener(new View.OnClickListener()
     {
       public void onClick(View v) { _callback.close_sound_pane(); }
@@ -175,7 +175,7 @@ public final class SoundPane
     view.setText(title);
     view.setTextSize(13);
     view.setPadding(dp(16), dp(10), dp(16), dp(4));
-    view.setTextColor(_context.getResources().getColor(R.color.tool_text_dim));
+    view.setTextColor(PanelColors.dim(_context));
     return view;
   }
 
@@ -185,7 +185,7 @@ public final class SoundPane
     view.setText(text);
     view.setTextSize(12);
     view.setPadding(dp(16), dp(4), dp(16), dp(8));
-    view.setTextColor(_context.getResources().getColor(R.color.tool_text_dim));
+    view.setTextColor(PanelColors.dim(_context));
     return view;
   }
 
@@ -245,12 +245,12 @@ public final class SoundPane
     bg.setCornerRadius(dp(18));
     if (selected)
     {
-      bg.setColor(_context.getResources().getColor(R.color.tool_cell));
-      bg.setStroke(dp(2), _context.getResources().getColor(R.color.tool_text));
+      bg.setColor(PanelColors.card(_context));
+      bg.setStroke(dp(2), PanelColors.label(_context));
     }
     else
     {
-      bg.setColor(_context.getResources().getColor(R.color.tool_cell));
+      bg.setColor(PanelColors.card(_context));
     }
     chip.setBackground(bg);
     ((TextView)chip).setTextColor(_context.getResources().getColor(
