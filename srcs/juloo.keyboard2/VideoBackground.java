@@ -2,10 +2,14 @@ package juloo.keyboard2;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.net.Uri;
 import android.util.Log;
 import android.view.TextureView;
+import android.widget.ImageView;
+import java.io.InputStream;
 import android.view.View;
 import androidx.media3.common.AudioAttributes;
 import androidx.media3.common.C;
@@ -41,6 +45,8 @@ public final class VideoBackground
   private final View _layer;
   private final View _scrim;
   private final TextureView _view;
+  private final ImageView _image_view;
+  private boolean _image_shown = false;
 
   private ExoPlayer _player;
   private String _loaded_uri = null;
@@ -50,18 +56,71 @@ public final class VideoBackground
   private String _failed_uri = null;
 
   public VideoBackground(Context context, View layer, View scrim,
-      TextureView view)
+      TextureView view, ImageView image_view)
   {
     _context = context.getApplicationContext();
     _layer = layer;
     _scrim = scrim;
     _view = view;
+    _image_view = image_view;
   }
 
   /** Whether a video is currently set up behind the keys. */
   public boolean is_active()
   {
-    return _player != null;
+    return _player != null || _image_shown;
+  }
+
+  /** A still image picked from the gallery is shown instead of a video. */
+  private boolean is_image(Uri uri)
+  {
+    String type = null;
+    try
+    {
+      type = _context.getContentResolver().getType(uri);
+    }
+    catch (Exception e) { /* Fall back on the extension. */ }
+    if (type == null)
+      type = uri.toString().toLowerCase();
+    return type != null && type.contains("image");
+  }
+
+  private void show_image(Uri uri)
+  {
+    stop();
+    try
+    {
+      BitmapFactory.Options opts = new BitmapFactory.Options();
+      opts.inJustDecodeBounds = true;
+      try (InputStream in = _context.getContentResolver().openInputStream(uri))
+      {
+        BitmapFactory.decodeStream(in, null, opts);
+      }
+      int sample = 1;
+      while (opts.outWidth / (sample * 2) > 2048)
+        sample *= 2;
+      opts.inJustDecodeBounds = false;
+      opts.inSampleSize = sample;
+      Bitmap bmp;
+      try (InputStream in = _context.getContentResolver().openInputStream(uri))
+      {
+        bmp = BitmapFactory.decodeStream(in, null, opts);
+      }
+      if (bmp == null)
+        throw new Exception("can't decode the image");
+      _image_view.setImageBitmap(bmp);
+      _image_view.setVisibility(View.VISIBLE);
+      _view.setVisibility(View.GONE);
+      _layer.setVisibility(View.VISIBLE);
+      _image_shown = true;
+      Log.i(TAG, "showing the image " + uri);
+    }
+    catch (Exception e)
+    {
+      Log.e(TAG, "can't show " + uri, e);
+      _failed_uri = uri.toString();
+      stop();
+    }
   }
 
   /** Read the preferences and apply them. */
@@ -88,6 +147,14 @@ public final class VideoBackground
     {
       if (_resumed)
         _player.play();
+      return;
+    }
+    if (is_image(Uri.parse(uri_str)))
+    {
+      if (uri_str.equals(_loaded_uri) && _image_shown)
+        return;
+      _loaded_uri = uri_str;
+      show_image(Uri.parse(uri_str));
       return;
     }
     stop();
@@ -170,6 +237,14 @@ public final class VideoBackground
       _player = null;
     }
     _loaded_uri = null;
+    _image_shown = false;
+    if (_image_view != null)
+    {
+      _image_view.setImageDrawable(null);
+      _image_view.setVisibility(View.GONE);
+    }
+    if (_view != null)
+      _view.setVisibility(View.VISIBLE);
     _layer.setVisibility(View.GONE);
   }
 }

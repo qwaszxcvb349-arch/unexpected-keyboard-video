@@ -47,7 +47,10 @@ public class SettingsActivity extends PreferenceActivity
   {
     Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
     intent.addCategory(Intent.CATEGORY_OPENABLE);
-    intent.setType("video/*");
+    // Videos and still images are both accepted as a keyboard background.
+    intent.setType("*/*");
+    intent.putExtra(Intent.EXTRA_MIME_TYPES,
+        new String[]{"video/*", "image/*"});
     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
         | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
     try

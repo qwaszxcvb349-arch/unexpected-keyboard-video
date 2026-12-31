@@ -17,6 +17,7 @@ import android.view.*;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ImageView;
 import android.view.inputmethod.InputMethodSubtype;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -133,7 +134,8 @@ public class Keyboard2 extends InputMethodService
     _video_background = new VideoBackground(this,
         _keyboard_container_view.findViewById(R.id.video_layer),
         _keyboard_container_view.findViewById(R.id.video_scrim),
-        (TextureView)_keyboard_container_view.findViewById(R.id.video_background));
+        (TextureView)_keyboard_container_view.findViewById(R.id.video_background),
+        (ImageView)_keyboard_container_view.findViewById(R.id.background_image));
     _tools_pane = null;
     setup_toolbar();
   }
