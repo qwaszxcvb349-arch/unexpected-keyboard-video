@@ -2,9 +2,9 @@
 <row height="1.05">
   <key width="1.25" role="action" key0="switch_numeric" key1="ctrl"/>
   <key width="0.95" role="action" key0="switch_emoji"/>
-  <key width="0.95" role="action" key0="loc change_method" key1="loc change_method_next"/>
-  <key width="3.6" role="space_bar" key0="space" key5="cursor_left" key6="cursor_right" key7="switch_forward" key8="switch_backward"/>
+  <key width="0.95" role="action" key0="loc change_method"/>
+  <key width="3.6" role="space_bar" key0="space" key5="cursor_left" key6="cursor_right"/>
   <key width="0.62" role="action" key0=","/>
   <key width="0.62" role="action" key0="."/>
-  <key width="1.25" role="action" key0="enter" key1="loc action"/>
+  <key width="1.25" role="action" key0="enter"/>
 </row>

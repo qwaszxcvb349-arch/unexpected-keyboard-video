@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <keyboard name="زخرف عربي" script="arabic">
   <row>
-    <key key0="ض" key1="&#1633;" key2="&#1648;" key3="loc esc"/>
+    <key key0="ض" key1="&#1633;" key2="&#1648;"/>
     <key key0="ص" key1="&#1634;" key2="&#1614;"/>
     <key key0="ث" key1="&#1635;" key2="&#1611;"/>
     <key key0="ق" key1="&#1636;" key2="&#1612;"/>
@@ -37,6 +37,6 @@
     <key key0="ز" key1="&#1639;" key2="&#1614;"/>
     <key key0="ظ" key1="&#1640;" key2="&#1611;"/>
     <key key0="د" key1="&#1641;" key2="&#1612;"/>
-    <key width="1.5" role="action" key0="backspace" key2="delete"/>
+    <key width="1.5" role="action" key0="backspace"/>
   </row>
 </keyboard>
