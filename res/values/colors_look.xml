@@ -6,29 +6,29 @@
 -->
 <resources>
   <!-- Accent: the teal from the reference -->
-  <color name="look_teal">#FF3EC6B0</color>
+  <color name="look_teal">#FF06B6D4</color>
   <!-- Teal for text on light surfaces (5.1:1 on white) -->
-  <color name="look_teal_deep">#FF0A7C6A</color>
+  <color name="look_teal_deep">#FF0891B2</color>
   <!-- Label drawn on top of a teal key: pressed, and modifier held -->
   <color name="look_teal_ink">#FF062420</color>
   <!-- Press ripple -->
   <color name="look_teal_ripple">#333EC6B0</color>
 
   <!-- Dark -->
-  <color name="look_dark_bg">#FF0E1116</color>
-  <color name="look_dark_key">#FF232B36</color>
-  <color name="look_dark_key_action">#FF171E26</color>
-  <color name="look_dark_key_space">#FF1A222B</color>
-  <color name="look_dark_divider">#FF1F2731</color>
-  <color name="look_dark_label">#FFE6EAF1</color>
-  <color name="look_dark_label_dim">#FF98A2B0</color>
+  <color name="look_dark_bg">#FF0F172A</color>
+  <color name="look_dark_key">#FF1E293B</color>
+  <color name="look_dark_key_action">#FF172033</color>
+  <color name="look_dark_key_space">#FF1A2436</color>
+  <color name="look_dark_divider">#FF475569</color>
+  <color name="look_dark_label">#FFF1F5F9</color>
+  <color name="look_dark_label_dim">#FF94A3B8</color>
 
   <!-- Light -->
-  <color name="look_light_bg">#FFF1F3F6</color>
+  <color name="look_light_bg">#FFE8EFF8</color>
   <color name="look_light_key">#FFFFFFFF</color>
-  <color name="look_light_key_action">#FFE6EAEF</color>
-  <color name="look_light_key_space">#FFE9EDF2</color>
-  <color name="look_light_divider">#FFDFE4EA</color>
-  <color name="look_light_label">#FF12171E</color>
-  <color name="look_light_label_dim">#FF5B6673</color>
+  <color name="look_light_key_action">#FFD4E2F0</color>
+  <color name="look_light_key_space">#FFDDE8F4</color>
+  <color name="look_light_divider">#FFCBD5E1</color>
+  <color name="look_light_label">#FF0F172A</color>
+  <color name="look_light_label_dim">#FF475569</color>
 </resources>
