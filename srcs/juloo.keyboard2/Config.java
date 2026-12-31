@@ -127,6 +127,19 @@ public final class Config extends ConfigPrefs
         keyboard_height, keyboard_height_landscape,
         keyboard_height_unfolded, keyboard_height_landscape_unfolded);
     layouts = LayoutsPreference.load_from_preferences(res, _prefs);
+    // The system layout is the upstream default; Zakhraf starts on its own
+    // Arabic layout instead. A layout the user picked explicitly is kept.
+    if (layouts.isEmpty() || layouts.get(0) == null)
+    {
+      KeyboardData arabic = LayoutsPreference.layout_of_string(res, "arab_zakhraf");
+      if (arabic != null)
+      {
+        if (layouts.isEmpty())
+          layouts.add(arabic);
+        else
+          layouts.set(0, arabic);
+      }
+    }
     // The baseline for the swipe distance correspond to approximately the
     // width of a key in portrait mode, as most layouts have 10 columns.
     // Multipled by the DPI ratio because most swipes are made in the diagonals.
