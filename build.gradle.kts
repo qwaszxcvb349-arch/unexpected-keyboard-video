@@ -26,8 +26,10 @@ android {
     applicationId = "juloo.keyboard2.video"
     minSdk = 21
     targetSdk { version = release(36) }
-    versionCode = 1
-    versionName = "2.3.0-video1"
+    // Every build gets a higher version code, so a new APK installs over the
+    // old one instead of being refused as a downgrade.
+    versionCode = (System.currentTimeMillis() / 60000L).toInt()
+    versionName = "زخرف 1.0"
     vectorDrawables.generatedDensities() // Reproducibility
   }
 
