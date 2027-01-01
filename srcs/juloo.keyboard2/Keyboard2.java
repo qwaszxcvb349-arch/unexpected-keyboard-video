@@ -152,11 +152,12 @@ public class Keyboard2 extends InputMethodService
             String v = intent.getStringExtra("value");
             if (v != null)
             {
-              boolean ok = android.preference.PreferenceManager
-                .getDefaultSharedPreferences(Keyboard2.this)
-                .edit().putString("theme", v).commit();
-              String back = android.preference.PreferenceManager
-                .getDefaultSharedPreferences(Keyboard2.this).getString("theme", "?");
+              // The keyboard reads its settings from the direct-boot aware
+              // prefs file, not from the default one.
+              android.content.SharedPreferences sp =
+                DirectBootAwarePreferences.get_shared_preferences(Keyboard2.this);
+              boolean ok = sp.edit().putString("theme", v).commit();
+              String back = sp.getString("theme", "?");
               Log.i("UKVideo", "theme set " + v + " stored=" + ok + " read=" + back);
             }
             return;
@@ -482,14 +483,14 @@ public class Keyboard2 extends InputMethodService
   /** 0: full width, 1: shifted to the right, 2: shifted to the left. */
   int one_handed_mode()
   {
-    return android.preference.PreferenceManager
-      .getDefaultSharedPreferences(this).getInt("one_handed_mode", 0);
+    return DirectBootAwarePreferences.get_shared_preferences(this)
+      .getInt("one_handed_mode", 0);
   }
 
   void cycle_one_handed()
   {
     int mode = (one_handed_mode() + 1) % 3;
-    android.preference.PreferenceManager.getDefaultSharedPreferences(this)
+    DirectBootAwarePreferences.get_shared_preferences(this)
       .edit().putInt("one_handed_mode", mode).apply();
     apply_one_handed();
     back_to_keyboard();
