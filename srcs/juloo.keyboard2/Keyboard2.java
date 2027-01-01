@@ -238,6 +238,7 @@ public class Keyboard2 extends InputMethodService
         (ImageView)_keyboard_container_view.findViewById(R.id.background_image));
     _tools_pane = null;
     setup_toolbar();
+    setup_tashkeel_row();
   }
 
   private void setup_toolbar()
@@ -317,6 +318,55 @@ public class Keyboard2 extends InputMethodService
     {
       public void onClick(View _) { _recvr.handle_event_key(ev); }
     });
+  }
+
+  /** The Arabic diacritics, offered in their own row above the letters. The
+      row closes as soon as one is picked. */
+  static final String[] TASHKEEL = {
+    "\u064E", "\u064F", "\u0650", "\u0651", "\u0652",
+    "\u064B", "\u064C", "\u064D"
+  };
+
+  void toggle_tashkeel_row()
+  {
+    View row = _keyboard_container_view.findViewById(R.id.tashkeel_row);
+    if (row == null)
+      return;
+    row.setVisibility(row.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+  }
+
+  private void setup_tashkeel_row()
+  {
+    final View row = _keyboard_container_view.findViewById(R.id.tashkeel_row);
+    if (!(row instanceof android.widget.LinearLayout))
+      return;
+    android.widget.LinearLayout ll = (android.widget.LinearLayout)row;
+    ll.removeAllViews();
+    float d = getResources().getDisplayMetrics().density;
+    for (int i = 0; i < TASHKEEL.length; i++)
+    {
+      final String mark = TASHKEEL[i];
+      android.widget.TextView v = new android.widget.TextView(this);
+      android.widget.LinearLayout.LayoutParams lp =
+        new android.widget.LinearLayout.LayoutParams(0,
+            ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+      v.setLayoutParams(lp);
+      v.setGravity(android.view.Gravity.CENTER);
+      v.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 20);
+      v.setTextColor(0xFFEAF6F7);
+      v.setText(mark);
+      v.setOnClickListener(new View.OnClickListener()
+      {
+        public void onClick(View _v)
+        {
+          android.view.inputmethod.InputConnection c = getCurrentInputConnection();
+          if (c != null)
+            c.commitText(mark, 1);
+          row.setVisibility(View.GONE);
+        }
+      });
+      ll.addView(v);
+    }
   }
 
   void show_tools_pane()
@@ -688,6 +738,9 @@ public class Keyboard2 extends InputMethodService
     if (_candidates_view != null)
       _candidates_view.setVisibility(View.GONE);
     update_lang_labels();
+    View tashkeel_row = _keyboard_container_view.findViewById(R.id.tashkeel_row);
+    if (tashkeel_row != null)
+      tashkeel_row.setVisibility(View.GONE);
     _config.editor_config.refresh(info, getResources());
     refresh_config();
     _config.refresh_special_layout(getResources());
@@ -958,6 +1011,10 @@ public class Keyboard2 extends InputMethodService
 
         case SWITCH_DECOR:
           show_decor_pane();
+          break;
+
+        case SWITCH_TASHKEEL:
+          toggle_tashkeel_row();
           break;
 
         case SWITCH_EMOJI:

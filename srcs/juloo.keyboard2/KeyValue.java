@@ -27,6 +27,7 @@ public final class KeyValue implements Comparable<KeyValue>
     HIDE_SELF,
     CHANGE_DICTIONARY,
     SWITCH_DECOR,
+    SWITCH_TASHKEEL,
   }
 
   // Must be evaluated in the reverse order of their values.
@@ -665,6 +666,7 @@ public final class KeyValue implements Comparable<KeyValue>
       case "hide_self": return eventKey("⊻", Event.HIDE_SELF, FLAG_SMALLER_FONT);
       case "change_dictionary": return eventKey(0xE01D, Event.CHANGE_DICTIONARY, 0);
       case "decor": return eventKey("\u2726", Event.SWITCH_DECOR, FLAG_SMALLER_FONT);
+      case "tashkeel": return eventKey("\u064B", Event.SWITCH_TASHKEEL, FLAG_SMALLER_FONT);
 
       /* Key events */
       case "esc": return keyeventKey("Esc", KeyEvent.KEYCODE_ESCAPE, FLAG_SMALLER_FONT);

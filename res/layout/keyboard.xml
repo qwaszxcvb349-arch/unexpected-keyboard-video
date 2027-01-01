@@ -20,6 +20,7 @@
     </LinearLayout>
     <juloo.keyboard2.suggestions.CandidatesView android:id="@+id/candidates_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
     </FrameLayout>
+    <LinearLayout android:id="@+id/tashkeel_row" android:layout_width="match_parent" android:layout_height="38dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="#FF11151B" android:visibility="gone"/>
     <juloo.keyboard2.Keyboard2View android:id="@+id/keyboard_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
   </LinearLayout>
 </FrameLayout>
