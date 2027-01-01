@@ -282,7 +282,6 @@ public class Keyboard2 extends InputMethodService
     if (_keyboard_container_view != null)
       _keyboard_container_view.postDelayed(new Runnable()
           { public void run() { apply_video_state(); } }, 900);
-  {
     _config.editor_config.refresh(info, getResources());
     refresh_config();
     _config.refresh_special_layout(getResources());
