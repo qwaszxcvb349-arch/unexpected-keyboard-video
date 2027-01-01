@@ -145,6 +145,21 @@ echo "fast triple tap -> $(field_text)" >> shots/18-touch.txt
 adb exec-out screencap -p > shots/18-touch.png
 cat shots/18-touch.txt
 
+# Clean look for the final screenshots: no video behind the keys.
+adb shell "sed -i 's|name=\"video_background_enabled\" value=\"true\"|name=\"video_background_enabled\" value=\"false\"|' /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml" || true
+adb shell am force-stop juloo.keyboard2.video
+adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 > /dev/null 2>&1 || true
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel theme --es value dark > /dev/null 2>&1 || true
+sleep 3
+adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
+sleep 8
+adb shell input tap 540 2170 || true
+sleep 12
+adb exec-out screencap -p > shots/40-default-dark.png
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "يس" > /dev/null 2>&1 || true
+sleep 3
+adb exec-out screencap -p > shots/41-dark-suggestions.png
+
 # Themes: the Ramadan and Eid looks.
 for th in ramadan eid; do
   adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel theme --es value $th > /dev/null 2>&1 || true
