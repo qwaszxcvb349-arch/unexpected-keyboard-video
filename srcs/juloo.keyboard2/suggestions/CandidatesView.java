@@ -104,13 +104,6 @@ public class CandidatesView extends LinearLayout
   /** The strip is a fixed 38dp tall row, independent of the key height. */
   void set_sizes(Config config)
   {
-    float d = getResources().getDisplayMetrics().density;
-    ViewGroup.LayoutParams p = getLayoutParams();
-    if (p != null)
-    {
-      p.height = (int)(38 * d);
-      setLayoutParams(p);
-    }
     for (int i = 0; i < NUM_CANDIDATES; i++)
       _item_views[i].setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
   }

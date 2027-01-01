@@ -6,7 +6,8 @@
     <View android:id="@+id/video_scrim" android:layout_width="match_parent" android:layout_height="match_parent"/>
   </FrameLayout>
   <LinearLayout android:id="@+id/keyboard_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="?attr/colorKeyboard">
-    <LinearLayout android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="4dp">
+    <FrameLayout android:id="@+id/top_slot" android:layout_width="match_parent" android:layout_height="38dp">
+    <LinearLayout android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="4dp">
       <ImageButton android:id="@+id/tool_grid" style="@style/toolbar_button" android:src="@drawable/ic_tool_grid" android:contentDescription="@string/tool_grid"/>
       <ImageButton android:id="@+id/tool_emoji" style="@style/toolbar_button" android:src="@drawable/ic_tool_emoji" android:contentDescription="@string/tool_emoji"/>
       <ImageButton android:id="@+id/tool_decor" style="@style/toolbar_button" android:src="@drawable/ic_tool_decor" android:contentDescription="@string/tool_decor"/>
@@ -14,7 +15,8 @@
       <ImageButton android:id="@+id/tool_settings" style="@style/toolbar_button" android:src="@drawable/ic_tool_settings" android:contentDescription="@string/tool_settings"/>
       <ImageButton android:id="@+id/tool_mic" style="@style/toolbar_button" android:src="@drawable/ic_tool_mic" android:contentDescription="@string/tool_mic"/>
     </LinearLayout>
-    <juloo.keyboard2.suggestions.CandidatesView android:id="@+id/candidates_view" style="@style/candidates_view"/>
+    <juloo.keyboard2.suggestions.CandidatesView android:id="@+id/candidates_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </FrameLayout>
     <juloo.keyboard2.Keyboard2View android:id="@+id/keyboard_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
   </LinearLayout>
 </FrameLayout>

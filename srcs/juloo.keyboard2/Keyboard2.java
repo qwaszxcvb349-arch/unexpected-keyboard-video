@@ -51,6 +51,7 @@ public class Keyboard2 extends InputMethodService
   private Stickers _stickers;
   /** The part of the keyboard that is drawn over the video background. */
   private ViewGroup _keyboard_content_view;
+  private View _toolbar;
   private Keyboard2View _keyboard_layout_view;
   private CandidatesView _candidates_view;
   /** Plays the video behind the keys, 'null' when the view is not created. */
@@ -206,6 +207,7 @@ public class Keyboard2 extends InputMethodService
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
     _keyboard_content_view = (ViewGroup)_keyboard_container_view.findViewById(R.id.keyboard_content);
+    _toolbar = _keyboard_container_view.findViewById(R.id.toolbar);
     _decor_pane = null;
     if (_video_background != null)
       _video_background.release();
@@ -613,6 +615,11 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onStartInputView(EditorInfo info, boolean restarting)
   {
+    // Start on the toolbar, with the word strip hidden.
+    if (_toolbar != null)
+      _toolbar.setVisibility(View.VISIBLE);
+    if (_candidates_view != null)
+      _candidates_view.setVisibility(View.GONE);
     _config.editor_config.refresh(info, getResources());
     refresh_config();
     _config.refresh_special_layout(getResources());
@@ -991,6 +998,13 @@ public class Keyboard2 extends InputMethodService
     public void set_suggestions(Suggestions suggestions)
     {
       _candidates_view.set_candidates(suggestions);
+      // The toolbar and the word strip share one slot: the toolbar shows while
+      // the field is empty, the strip takes its place as soon as a word is
+      // being typed, so the keyboard never jumps.
+      boolean show_strip = suggestions.count > 0;
+      _candidates_view.setVisibility(show_strip ? View.VISIBLE : View.GONE);
+      if (_toolbar != null)
+        _toolbar.setVisibility(show_strip ? View.GONE : View.VISIBLE);
     }
 
     public String provide_stateful_key_symbol(KeyValue.Stateful q)
