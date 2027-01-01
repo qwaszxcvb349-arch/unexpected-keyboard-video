@@ -465,12 +465,45 @@ public class Keyboard2View extends View
     }
     if (kv == null)
       return;
-    float w = keyW;
-    float h = keyH;
-    float top = Math.max(0, y - h - 4 * d);
-    Theme.Computed.Key tc = _tc.key_activated;
-    drawKeyFrame(canvas, x, top, w, h, tc);
-    drawLabel(canvas, kv, w / 2f + x, top, h, true, tc);
+    // A bubble in the accent colour with a contrasting digit: it sits over its
+    // key and stays visible in the first row, where there is no room above.
+    float w = keyW * 1.25f;
+    float h = keyH * 1.25f;
+    float left = Math.max(2 * d, x + keyW / 2f - w / 2f);
+    float top = Math.max(2 * d, y - h * 0.75f);
+    _tmpRect.set(left, top, left + w, top + h);
+    if (_popup_paint == null)
+    {
+      _popup_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+      _popup_text = new Paint(Paint.ANTI_ALIAS_FLAG);
+      _popup_text.setTextAlign(Paint.Align.CENTER);
+      _popup_text.setFakeBoldText(true);
+    }
+    int accent = _theme.colorKeyActivated;
+    int label = _theme.labelColor;
+    _popup_paint.setColor(accent);
+    canvas.drawRoundRect(_tmpRect, h / 4f, h / 4f, _popup_paint);
+    _popup_paint.setStyle(Paint.Style.STROKE);
+    _popup_paint.setStrokeWidth(2 * d);
+    _popup_paint.setColor(label);
+    canvas.drawRoundRect(_tmpRect, h / 4f, h / 4f, _popup_paint);
+    _popup_paint.setStyle(Paint.Style.FILL);
+    _popup_text.setColor(luma(accent) > 0.5f ? 0xFF101828 : 0xFFFFFFFF);
+    _popup_text.setTextSize(h * 0.6f);
+    float baseline = top + h / 2f
+      - (_popup_text.descent() + _popup_text.ascent()) / 2f;
+    canvas.drawText(kv.getString(), left + w / 2f, baseline, _popup_text);
+  }
+
+  private Paint _popup_paint;
+  private Paint _popup_text;
+
+  static float luma(int c)
+  {
+    float r = ((c >> 16) & 0xFF) / 255f;
+    float g = ((c >> 8) & 0xFF) / 255f;
+    float b = (c & 0xFF) / 255f;
+    return 0.299f * r + 0.587f * g + 0.114f * b;
   }
 
   @Override
