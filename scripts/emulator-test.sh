@@ -56,10 +56,15 @@ adb shell settings put secure show_ime_with_hard_keyboard 1 || true
 adb shell settings get secure default_input_method
 adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
 sleep 6
-adb shell input tap 540 2170 || true
-sleep 20
+# Tap the message field itself, twice with a pause, so the keyboard is really
+# up in the video shot.
+adb shell input tap 540 2230 || true
+sleep 6
+adb shell input tap 540 2230 || true
+sleep 12
 adb shell am force-stop com.google.android.apps.nexuslauncher || true
 adb shell dumpsys input_method > shots/02-ime-state.txt || true
+grep -E 'mInputShown' shots/02-ime-state.txt | head -2 || true
 grep -E 'mCurMethodId|mInputShown|mCurId=' shots/02-ime-state.txt | head -6 || true
 adb exec-out screencap -p > shots/03-keyboard-video-silent.png
 # Every panel is opened through the debug broadcast, so the test does not
