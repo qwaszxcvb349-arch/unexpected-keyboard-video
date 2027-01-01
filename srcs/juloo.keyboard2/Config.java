@@ -396,6 +396,8 @@ public final class Config extends ConfigPrefs
     public void key_up(KeyValue value, Pointers.Modifiers mods);
     public void mods_changed(Pointers.Modifiers mods);
     public void suggestion_entered(String text);
+    /** The editor connection, for moving the cursor from the space bar. */
+    public android.view.inputmethod.InputConnection getCurrentInputConnection();
   }
 
   /** Config migrations. */
