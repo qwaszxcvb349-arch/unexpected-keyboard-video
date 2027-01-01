@@ -865,7 +865,17 @@ public class Keyboard2 extends InputMethodService
           new Stickers.Callback()
           {
             public void sticker_chosen(String name)
-            { Stickers.share_sticker(Keyboard2.this, name); }
+            {
+              // The sticker goes into the message; the share sheet is only for
+              // apps that do not take pictures from the keyboard.
+              if (!Stickers.insert_sticker(Keyboard2.this, name))
+                Stickers.share_sticker(Keyboard2.this, name);
+              else
+              {
+                setInputView(_keyboard_container_view);
+                _keyboard_layout_view.reset();
+              }
+            }
 
             public void close_stickers()
             {

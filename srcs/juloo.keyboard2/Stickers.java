@@ -2,6 +2,7 @@ package juloo.keyboard2;
 
 import android.content.Context;
 import android.content.Intent;
+import android.view.inputmethod.InputConnection;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -109,6 +110,32 @@ public final class Stickers
     {
       Logs.exn("Stickers.save_to_gallery(" + name + ")", e);
       return null;
+    }
+  }
+
+  /** Put the sticker into the message being written. Falls back to the share
+      sheet when the app does not take pictures from the keyboard. */
+  public static boolean insert_sticker(Keyboard2 ime, String name)
+  {
+    if (android.os.Build.VERSION.SDK_INT < 25)
+      return false;
+    InputConnection ic = ime.getCurrentInputConnection();
+    Uri uri = save_to_gallery(ime, name);
+    if (ic == null || uri == null)
+      return false;
+    try
+    {
+      android.content.ClipDescription desc =
+        new android.content.ClipDescription("sticker", new String[]{"image/png"});
+      android.view.inputmethod.InputContentInfo info =
+        new android.view.inputmethod.InputContentInfo(uri, desc, null);
+      return ic.commitContent(info,
+          InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION, null);
+    }
+    catch (Exception e)
+    {
+      Logs.exn("Stickers.insert_sticker(" + name + ")", e);
+      return false;
     }
   }
 

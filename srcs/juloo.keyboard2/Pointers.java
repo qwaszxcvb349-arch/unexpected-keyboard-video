@@ -160,9 +160,11 @@ public final class Pointers implements Handler.Callback
     if (ptr.hasFlagsAny(FLAG_P_POPUP))
     {
       KeyValue[] items = popup_items(ptr.key);
-      KeyValue v = items[Math.max(0, Math.min(items.length - 1, _popup_index))];
+      KeyValue v = items.length == 0 ? ptr.value
+        : items[Math.max(0, Math.min(items.length - 1, _popup_index))];
       removePtr(ptr);
-      _handler.onPointerUp(v, ptr.modifiers);
+      if (v != null)
+        _handler.onPointerUp(v, ptr.modifiers);
       _handler.onPointerFlagsChanged(false);
       return;
     }

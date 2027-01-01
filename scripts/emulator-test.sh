@@ -159,7 +159,12 @@ for th in dark light ramadan eid; do
   adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
   sleep 8
   adb shell input tap 540 2170 || true
-  sleep 12
+  sleep 8
+  # Start from an empty field, otherwise the word before the cursor is left
+  # over from the previous theme and no suggestions come out.
+  adb shell input keyevent KEYCODE_MOVE_END || true
+  for i in $(seq 1 40); do adb shell input keyevent 67 || true; done
+  sleep 3
   adb shell dumpsys input_method | grep -E 'mCurMethodId' | head -1 >> shots/30-theme-$th.txt
   adb exec-out screencap -p > shots/30-theme-$th.png
   adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "تعا" > /dev/null 2>&1 || true
