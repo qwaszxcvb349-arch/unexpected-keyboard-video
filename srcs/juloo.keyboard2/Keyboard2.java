@@ -142,6 +142,13 @@ public class Keyboard2 extends InputMethodService
       ViewGroup.LayoutParams lp = video_layer.getLayoutParams();
       lp.height = _keyboard_content_view.getHeight();
       video_layer.setLayoutParams(lp);
+      video_layer.measure(
+          View.MeasureSpec.makeMeasureSpec(_keyboard_content_view.getWidth(),
+            View.MeasureSpec.EXACTLY),
+          View.MeasureSpec.makeMeasureSpec(_keyboard_content_view.getHeight(),
+            View.MeasureSpec.EXACTLY));
+      video_layer.layout(0, 0, _keyboard_content_view.getWidth(),
+          _keyboard_content_view.getHeight());
     }
     if (_keyboard_layout_view != null)
       _keyboard_layout_view.set_video_background(video,
@@ -191,6 +198,17 @@ public class Keyboard2 extends InputMethodService
                   {
                     lp.height = h;
                     video_layer_view.setLayoutParams(lp);
+                  }
+                  // The layer was gone when the keyboard was measured, so it
+                  // may never be laid out on its own: size it by hand, the
+                  // texture needs a surface to draw the video on.
+                  if (video_layer_view.getHeight() != h)
+                  {
+                    int w = v.getWidth();
+                    video_layer_view.measure(
+                        View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+                    video_layer_view.layout(0, 0, w, h);
                   }
                   android.util.Log.i("UKVideo", "layer size="
                       + video_layer_view.getWidth() + "x" + video_layer_view.getHeight()
