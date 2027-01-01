@@ -47,10 +47,37 @@ public final class ArabicPredictor
   final SharedPreferences _prefs;
   final Map<String, Integer> _learned = new HashMap<String, Integer>();
 
+  /** Bundled Arabic word frequency list, most common first. */
+  static final String WORDLIST_ASSET = "ar_words.txt";
+  final List<String> _common = new ArrayList<String>();
+  final List<String> _common_norm = new ArrayList<String>();
+
   ArabicPredictor(Context c)
   {
     _prefs = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    load_wordlist(c);
     load();
+  }
+
+  /** Read the bundled word list. Runs once, at keyboard startup. */
+  void load_wordlist(Context c)
+  {
+    try
+    {
+      java.io.BufferedReader r = new java.io.BufferedReader(
+          new java.io.InputStreamReader(c.getAssets().open(WORDLIST_ASSET), "UTF-8"));
+      String line;
+      while ((line = r.readLine()) != null)
+      {
+        line = line.trim();
+        if (line.length() == 0 || line.charAt(0) == '#')
+          continue;
+        _common.add(line);
+        _common_norm.add(normalize(line));
+      }
+      r.close();
+    }
+    catch (Exception e) { /* the seed list still works without it */ }
   }
 
   void load()
@@ -117,6 +144,8 @@ public final class ArabicPredictor
     List<Integer> scores = new ArrayList<Integer>();
     for (Map.Entry<String, Integer> e : _learned.entrySet())
       add(hits, scores, e.getKey(), p, e.getValue() * 10 + 100);
+    for (int i = 0; i < _common.size(); i++)
+      add(hits, scores, _common.get(i), p, 5000 - i / 4);
     for (String w : SEED)
       add(hits, scores, w, p, 10);
     List<Integer> order = new ArrayList<Integer>();
