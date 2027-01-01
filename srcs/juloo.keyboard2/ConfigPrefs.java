@@ -62,6 +62,9 @@ public class ConfigPrefs
   public boolean translation_enabled;
   public Key_sound key_sound;
   public boolean arabic_digits;
+  /** Our toolbar on top of the keys; off by default so the keyboard looks
+      like the original one. */
+  public boolean toolbar_enabled;
   public boolean auto_arabic_punct;
   public boolean shortcuts_enabled;
 
@@ -124,6 +127,7 @@ public class ConfigPrefs
     translation_enabled = prefs.getBoolean("translation_enabled", true);
     key_sound = Key_sound.of_string(prefs.getString("key_sound", "off"), Key_sound.Off);
     arabic_digits = prefs.getBoolean("arabic_digits", true);
+    toolbar_enabled = prefs.getBoolean("toolbar_enabled", false);
     auto_arabic_punct = prefs.getBoolean("auto_arabic_punct", true);
     shortcuts_enabled = prefs.getBoolean("shortcuts_enabled", true);
   }

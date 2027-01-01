@@ -95,4 +95,6 @@
     <string name="in_autocorrect_title">تصحيح تلقائي للعربي</string>
     <string name="in_franco_title">فرانكو إلى عربي أثناء الكتابة</string>
     <string name="in_space_cursor_title">السحب على المسافة لتحريك المؤشر</string>
+    <string name="in_pref_toolbar_title">شريط الأدوات</string>
+    <string name="in_pref_toolbar_summary">شريط الأيقونات فوق الحروف. مقفول افتراضيًا عشان الكيبورد يفضل زي الأصل</string>
 </resources>

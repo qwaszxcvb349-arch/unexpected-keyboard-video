@@ -95,4 +95,6 @@
     <string name="in_autocorrect_title">Arabic autocorrect</string>
     <string name="in_franco_title">Franco to Arabic while typing</string>
     <string name="in_space_cursor_title">Drag on the space bar to move the cursor</string>
+    <string name="in_pref_toolbar_title">شريط الأدوات</string>
+    <string name="in_pref_toolbar_summary">شريط الأيقونات فوق الحروف. مقفول افتراضيًا عشان الكيبورد يفضل زي الأصل</string>
 </resources>

@@ -634,10 +634,24 @@ public class Keyboard2 extends InputMethodService
       visible at any time. */
   void update_top_slot(boolean show_strip)
   {
+    // The original keyboard has no toolbar: it is an option, off by default.
+    boolean toolbar = _config.toolbar_enabled;
     if (_candidates_view != null)
       _candidates_view.setVisibility(show_strip ? View.VISIBLE : View.GONE);
     if (_toolbar != null)
-      _toolbar.setVisibility(show_strip ? View.GONE : View.VISIBLE);
+      _toolbar.setVisibility(toolbar && !show_strip ? View.VISIBLE : View.GONE);
+    View slot = _keyboard_container_view == null ? null
+      : _keyboard_container_view.findViewById(R.id.top_slot);
+    if (slot != null)
+    {
+      int h = (show_strip || toolbar) ? (int)(38 * getResources().getDisplayMetrics().density) : 0;
+      ViewGroup.LayoutParams lp = slot.getLayoutParams();
+      if (lp.height != h)
+      {
+        lp.height = h;
+        slot.setLayoutParams(lp);
+      }
+    }
   }
 
   void show_tools_pane()
