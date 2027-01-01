@@ -182,6 +182,29 @@ for th in dark light ramadan eid; do
   adb exec-out screencap -p > shots/32-theme-$th-applied.png
   adb logcat -d | grep -E 'suggestions count|strip label' | tail -8 > shots/33-theme-$th-log.txt || true
 done
+# Real key taps, the way a person types: «تعا» on the Arabic layout, with no
+# debug broadcast involved, so the suggestions must come from the real path.
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel theme --es value light > /dev/null 2>&1 || true
+adb shell am force-stop juloo.keyboard2.video
+adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 > /dev/null 2>&1 || true
+adb shell am start -a android.intent.action.SENDTO -d sms:10084 || true
+sleep 8
+adb shell input tap 540 2230 || true
+sleep 8
+adb shell input keyevent KEYCODE_MOVE_END || true
+for i in $(seq 1 30); do adb shell input keyevent 67 || true; done
+sleep 2
+adb exec-out screencap -p > shots/60-real-typing-empty.png
+adb shell input tap 641 1690 || true
+sleep 1
+adb shell input tap 641 1535 || true
+sleep 1
+adb shell input tap 543 1690 || true
+sleep 3
+adb exec-out screencap -p > shots/61-real-typing-suggestions.png
+adb logcat -d | grep -E 'suggestions count' | tail -6 > shots/62-real-typing-log.txt || true
+cat shots/62-real-typing-log.txt
+
 # Long press a letter: the popup shows its digit, and releasing types it.
 adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel theme --es value light > /dev/null 2>&1 || true
 adb shell am force-stop juloo.keyboard2.video
