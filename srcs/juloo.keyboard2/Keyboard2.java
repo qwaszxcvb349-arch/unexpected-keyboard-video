@@ -183,6 +183,13 @@ public class Keyboard2 extends InputMethodService
             }
             return;
           }
+          if (panel.equals("tool"))
+          {
+            String id = intent.getStringExtra("id");
+            if (id != null)
+              run_tool(id);
+            return;
+          }
           if (panel.equals("suggest"))
           {
             // Tap the Nth visible suggestion, for automated tests.
@@ -643,6 +650,21 @@ public class Keyboard2 extends InputMethodService
       {
         public void tool_clicked(String id)
         {
+          run_tool(id);
+        }
+
+        public void close_tools()
+        {
+          setInputView(_keyboard_container_view);
+          _keyboard_layout_view.reset();
+        }
+      });
+    setInputView(style_pane(_tools_pane.view()));
+  }
+
+  /** One place for every tool, so the tests can open them too. */
+  void run_tool(String id)
+  {
           Log.i("UKVideo", "tools pane: " + id);
           if (id.equals("mic"))
             _recvr.handle_event_key(KeyValue.Event.SWITCH_VOICE_TYPING);
@@ -686,15 +708,6 @@ public class Keyboard2 extends InputMethodService
             cycle_one_handed();
           else if (id.equals("clipboard"))
             _recvr.handle_event_key(KeyValue.Event.SWITCH_CLIPBOARD);
-        }
-
-        public void close_tools()
-        {
-          setInputView(_keyboard_container_view);
-          _keyboard_layout_view.reset();
-        }
-      });
-    setInputView(style_pane(_tools_pane.view()));
   }
 
   void show_translation_pane()

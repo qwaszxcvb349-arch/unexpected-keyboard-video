@@ -208,6 +208,24 @@ adb exec-out screencap -p > shots/61-real-typing-suggestions.png
 adb logcat -d | grep -E 'suggestions count' | tail -6 > shots/62-real-typing-log.txt || true
 cat shots/62-real-typing-log.txt
 
+# The 123+ row must give Arabic digits on the Arabic layout.
+adb shell input tap 63 2025 || true
+sleep 4
+adb exec-out screencap -p > shots/55-numbers-row.png
+adb shell input keyevent KEYCODE_BACK || true
+sleep 2
+
+# The tools that are built but were never photographed.
+for tool in clipboard onehand backup privacy size sound text_tools phrases stickers edit_text; do
+  adb shell input tap 540 2230 || true
+  sleep 2
+  adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel tool --es id $tool > /dev/null 2>&1 || true
+  sleep 4
+  adb exec-out screencap -p > shots/70-tool-$tool.png
+done
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel keyboard > /dev/null 2>&1 || true
+sleep 2
+
 # Long press a letter: the popup shows its digit, and releasing types it.
 adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel theme --es value light > /dev/null 2>&1 || true
 adb shell am force-stop juloo.keyboard2.video
