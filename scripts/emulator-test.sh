@@ -7,7 +7,10 @@ mkdir -p shots
 adb install -r out/unexpected-keyboard-video.apk
 adb shell pm list packages | grep keyboard2
 # A short test video with moving colours, so a screenshot shows it is playing.
-ffmpeg -y -f lavfi -i testsrc2=size=720x1280:rate=30:duration=8 -f lavfi -i sine=frequency=440:duration=8 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest /tmp/bg.mp4
+# A clean moving gradient (crimson to blue), no test pattern, no overlay:
+# a screenshot over it shows the video colours through the keys and nothing
+# that looks like a debug HUD.
+ffmpeg -y -f lavfi -i "gradients=size=720x1280:rate=30:duration=8:c0=0xD81B60:c1=0x1E88E5:speed=0.03" -f lavfi -i sine=frequency=440:duration=8 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest /tmp/bg.mp4
 ls -l /tmp/bg.mp4
 adb root || true
 sleep 3
