@@ -34,6 +34,12 @@ public class CandidatesView extends LinearLayout
     super.onFinishInflate();
     removeAllViews();
     float d = getResources().getDisplayMetrics().density;
+    // The words take the label colour of the theme, so they stay readable on
+    // every theme and over a video.
+    android.util.TypedValue tv = new android.util.TypedValue();
+    int label = 0xFFEAF6F7;
+    if (getContext().getTheme().resolveAttribute(juloo.keyboard2.R.attr.colorLabel, tv, true))
+      label = tv.data;
     for (int i = 0; i < NUM_CANDIDATES; i++)
     {
       TextView v = new TextView(getContext());
@@ -47,7 +53,7 @@ public class CandidatesView extends LinearLayout
       v.setLayoutParams(lp);
       v.setGravity(Gravity.CENTER);
       v.setSingleLine(true);
-      v.setTextColor(0xFFEAF6F7);
+      v.setTextColor(label);
       v.setBackgroundResource(juloo.keyboard2.R.drawable.suggestions_item_background);
       v.setVisibility(View.GONE);
       final int index = i;

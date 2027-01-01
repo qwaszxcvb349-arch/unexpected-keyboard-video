@@ -350,8 +350,9 @@ public class Keyboard2 extends InputMethodService
     // The language circle takes its colour from the theme, so a new theme
     // changes it too.
     android.util.TypedValue tv = new android.util.TypedValue();
-    getTheme().resolveAttribute(R.attr.colorKeyActivated, tv, true);
-    int accent = tv.data;
+    int accent = 0xFF06B6D4;
+    if (getTheme().resolveAttribute(R.attr.colorKeyActivated, tv, true) && tv.data != 0)
+      accent = tv.data;
     primary.setBackground(accent_circle(accent, arabic));
     second.setBackground(accent_circle(accent, !arabic));
   }
