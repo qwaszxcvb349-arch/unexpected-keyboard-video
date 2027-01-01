@@ -105,6 +105,22 @@ public class CandidatesView extends LinearLayout
   {
     clear_candidates();
     set_sizes(config);
+    apply_label_color();
+  }
+
+  /** The words take the theme's label colour. Resolved again on every config
+      change, because the theme can change while the strip exists. */
+  void apply_label_color()
+  {
+    android.util.TypedValue tv = new android.util.TypedValue();
+    int label = 0xFFEAF6F7;
+    if (getContext().getTheme().resolveAttribute(juloo.keyboard2.R.attr.colorLabel, tv, true)
+        && tv.data != 0)
+      label = tv.data;
+    for (TextView v : _item_views)
+      v.setTextColor(label);
+    android.util.Log.i("UKVideo", "strip label color="
+        + Integer.toHexString(label));
   }
 
   /** The strip is a fixed 38dp tall row, independent of the key height. */

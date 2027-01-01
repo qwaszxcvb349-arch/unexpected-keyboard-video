@@ -266,7 +266,7 @@ public final class QuickSettingsPane
     _content.addView(label(R.string.bg_theme_title));
     String[] names = _context.getResources().getStringArray(R.array.pref_theme_entries);
     String[] values = _context.getResources().getStringArray(R.array.pref_theme_values);
-    String current = _prefs.getString("theme", "system");
+    String current = _prefs.getString("theme", "dark");
     LinearLayout row = null;
     for (int i = 0; i < values.length; i++)
     {

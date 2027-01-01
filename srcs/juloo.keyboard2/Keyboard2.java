@@ -164,15 +164,28 @@ public class Keyboard2 extends InputMethodService
           }
           if (panel.equals("type"))
           {
-            // Type text through the editor, for automated tests.
+            // Type text through the editor, for automated tests. The word is
+            // then handed to the handler exactly like real typing does, so
+            // suggestions and word replacement behave as they do for a user.
             String text = intent.getStringExtra("text");
             if (text != null)
             {
               android.view.inputmethod.InputConnection c =
                 getCurrentInputConnection();
               if (c != null)
+              {
                 c.commitText(text, 1);
+                refresh_word_suggestions();
+              }
             }
+            return;
+          }
+          if (panel.equals("suggest"))
+          {
+            // Tap the Nth visible suggestion, for automated tests.
+            int n = intent.getIntExtra("index", 0);
+            if (_suggestions != null && n < _suggestions.count)
+              _keyeventhandler.suggestion_entered(_suggestions.suggestions[n]);
             return;
           }
           switch (panel)
@@ -349,10 +362,19 @@ public class Keyboard2 extends InputMethodService
     second.setText(arabic ? "En" : "\u0639");
     // The language circle takes its colour from the theme, so a new theme
     // changes it too.
+    // The keyboard theme lives on the inflated views' context, not on the
+    // service theme: resolving from [getTheme()] always gave the app accent.
+    android.view.ContextThemeWrapper ctx =
+      new android.view.ContextThemeWrapper(this, _config.theme);
     android.util.TypedValue tv = new android.util.TypedValue();
     int accent = 0xFF06B6D4;
-    if (getTheme().resolveAttribute(R.attr.colorKeyActivated, tv, true) && tv.data != 0)
+    if (ctx.getTheme().resolveAttribute(R.attr.colorKeyActivated, tv, true) && tv.data != 0)
       accent = tv.data;
+    int ink = 0xFFFFFFFF;
+    if (ctx.getTheme().resolveAttribute(R.attr.colorLabelActivated, tv, true) && tv.data != 0)
+      ink = tv.data;
+    primary.setTextColor(ink);
+    second.setTextColor(ink);
     primary.setBackground(accent_circle(accent, arabic));
     second.setBackground(accent_circle(accent, !arabic));
   }
@@ -952,9 +974,6 @@ public class Keyboard2 extends InputMethodService
       _candidates_view.setVisibility(View.GONE);
     update_lang_labels();
     apply_one_handed();
-    // The field may already hold text with the cursor inside a word: offer
-    // suggestions for it right away, like a keyboard that was typing.
-    refresh_word_suggestions();
     View tashkeel_row = _keyboard_container_view.findViewById(R.id.tashkeel_row);
     if (tashkeel_row != null)
       tashkeel_row.setVisibility(View.GONE);
@@ -963,6 +982,11 @@ public class Keyboard2 extends InputMethodService
     _config.refresh_special_layout(getResources());
     set_layout(_config.current_layout());
     _keyeventhandler.started();
+    // The field may already hold text with the cursor inside a word: offer
+    // suggestions for it right away, like a keyboard that was typing. This
+    // runs after the layout and the handler are ready, otherwise the toolbar
+    // takes the slot back.
+    refresh_word_suggestions();
     setInputView(_keyboard_container_view);
     Logs.debug_startup_input_view(info, _config);
   }
@@ -1339,6 +1363,8 @@ public class Keyboard2 extends InputMethodService
 
     public void set_suggestions(Suggestions suggestions)
     {
+      Log.i("UKVideo", "suggestions count=" + suggestions.count
+          + (suggestions.count > 0 ? " first=" + suggestions.suggestions[0] : ""));
       _candidates_view.set_candidates(suggestions);
       // The toolbar and the word strip share one slot: the toolbar shows while
       // the field is empty, the strip takes its place as soon as a word is
