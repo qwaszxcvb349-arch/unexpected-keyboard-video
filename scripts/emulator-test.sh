@@ -32,15 +32,38 @@ adb shell am force-stop juloo.keyboard2.video
 adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
 adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
 adb shell settings put secure default_input_method juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell settings put global window_animation_scale 0 || true
+adb shell settings put global transition_animation_scale 0 || true
+adb shell settings put global animator_duration_scale 0 || true
 adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
-sleep 8
-adb shell input tap 540 2230 || true
-sleep 10
-adb shell input tap 540 2230 || true
-sleep 15
+
+# Tap the message field and wait for OUR keyboard to actually be on screen.
+shown=0
+for i in $(seq 1 12); do
+  sleep 5
+  adb shell input tap 540 2230 || true
+  sleep 3
+  cur=$(adb shell dumpsys input_method | grep -m1 'mCurMethodId' || true)
+  sh=$(adb shell dumpsys input_method | grep -m1 'mInputShown' || true)
+  echo "try $i: $cur | $sh"
+  if echo "$cur" | grep -q juloo.keyboard2.video && echo "$sh" | grep -q 'true'; then
+    shown=1
+    break
+  fi
+  # Keep our IME selected if something switched it away.
+  adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
+  adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
+  adb shell settings put secure default_input_method juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
+done
+
+# Let the player start and the see-through state settle.
+sleep 4
 adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' > shots/ime-before-shot.txt || true
+echo "SHOWN=$shown" >> shots/ime-before-shot.txt
 cat shots/ime-before-shot.txt
 adb exec-out screencap -p > shots/video-on.png
 adb shell dumpsys input_method > shots/ime-state.txt || true
 adb logcat -d > shots/logcat.txt || true
 grep -iE "ExoPlayer|VideoBackground|FATAL" shots/logcat.txt | tail -20 || true
+exit 0
