@@ -29,7 +29,7 @@ android {
     // Every build gets a higher version code, so a new APK installs over the
     // old one instead of being refused as a downgrade.
     versionCode = (System.currentTimeMillis() / 60000L).toInt()
-    versionName = "زخرف 1.0"
+    versionName = "زخرف 1.0 (" + (System.getenv("GITHUB_SHA")?.take(7) ?: "local") + ")"
     vectorDrawables.generatedDensities() // Reproducibility
   }
 
