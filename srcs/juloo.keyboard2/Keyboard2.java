@@ -325,8 +325,25 @@ public class Keyboard2 extends InputMethodService
     boolean arabic = layout == null || !"latin".equals(layout.script);
     primary.setText(arabic ? "\u0639" : "En");
     second.setText(arabic ? "En" : "\u0639");
-    primary.setBackgroundResource(arabic ? R.drawable.bg_lang_circle : 0);
-    second.setBackgroundResource(arabic ? 0 : R.drawable.bg_lang_circle);
+    // The language circle takes its colour from the theme, so a new theme
+    // changes it too.
+    android.util.TypedValue tv = new android.util.TypedValue();
+    getTheme().resolveAttribute(R.attr.colorKeyActivated, tv, true);
+    int accent = tv.data;
+    primary.setBackground(accent_circle(accent, arabic));
+    second.setBackground(accent_circle(accent, !arabic));
+  }
+
+  /** An oval in the theme accent colour, or nothing. */
+  static android.graphics.drawable.Drawable accent_circle(int color, boolean on)
+  {
+    if (!on)
+      return null;
+    android.graphics.drawable.GradientDrawable d =
+      new android.graphics.drawable.GradientDrawable();
+    d.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+    d.setColor(color);
+    return d;
   }
 
   private void set_tool(int id, final KeyValue.Event ev)
