@@ -311,6 +311,28 @@ public class Keyboard2 extends InputMethodService
 
   /** The language key shows the layout in use: «ع» for Arabic, «En» for
       English. The key for the other language sits next to it. */
+  /** Feed the word before the cursor to the suggestions, so the strip shows
+      when the keyboard opens on a field that already has text. */
+  void refresh_word_suggestions()
+  {
+    if (_keyeventhandler == null)
+      return;
+    android.view.inputmethod.InputConnection ic = getCurrentInputConnection();
+    if (ic == null)
+      return;
+    CharSequence before = ic.getTextBeforeCursor(64, 0);
+    if (before == null)
+    {
+      _keyeventhandler.currently_typed_word("");
+      return;
+    }
+    String t = before.toString();
+    int i = t.length();
+    while (i > 0 && !Character.isWhitespace(t.charAt(i - 1)))
+      i--;
+    _keyeventhandler.currently_typed_word(t.substring(i));
+  }
+
   void update_lang_labels()
   {
     if (_keyboard_container_view == null)
@@ -929,6 +951,9 @@ public class Keyboard2 extends InputMethodService
       _candidates_view.setVisibility(View.GONE);
     update_lang_labels();
     apply_one_handed();
+    // The field may already hold text with the cursor inside a word: offer
+    // suggestions for it right away, like a keyboard that was typing.
+    refresh_word_suggestions();
     View tashkeel_row = _keyboard_container_view.findViewById(R.id.tashkeel_row);
     if (tashkeel_row != null)
       tashkeel_row.setVisibility(View.GONE);
