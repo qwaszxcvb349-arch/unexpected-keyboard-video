@@ -424,10 +424,50 @@ public class Keyboard2View extends View
             drawSubLabel(canvas, k.keys[i], x, y, keyW, keyH, i, isKeyDown, tc_key);
         }
         drawIndication(canvas, k, x, y, keyW, keyH, _tc);
+        if (_pointers.popup_active() && isKeyDown
+            && Pointers.popup_items(k).length > 0)
+          _popup_rect = new float[]{x, y, keyW, keyH};
         x += _keyWidth * k.width;
       }
       y += row.height * _tc.row_height;
     }
+    if (_popup_rect != null)
+      drawPopup(canvas);
+    _popup_rect = null;
+  }
+
+  /** The popup a long press shows: the key's alternate symbols, one chosen. */
+  private float[] _popup_rect;
+
+  private void drawPopup(Canvas canvas)
+  {
+    float x = _popup_rect[0], y = _popup_rect[1];
+    float keyW = _popup_rect[2], keyH = _popup_rect[3];
+    float d = getResources().getDisplayMetrics().density;
+    int idx = Math.max(0, _pointers.popup_index());
+    KeyValue kv = null;
+    for (KeyboardData.Row row : _keyboard.rows)
+    {
+      for (KeyboardData.Key k : row.keys)
+      {
+        KeyValue[] items = Pointers.popup_items(k);
+        if (items.length > 0 && _pointers.isKeyDown(k))
+        {
+          kv = items[Math.min(idx, items.length - 1)];
+          break;
+        }
+      }
+      if (kv != null)
+        break;
+    }
+    if (kv == null)
+      return;
+    float w = keyW;
+    float h = keyH;
+    float top = Math.max(0, y - h - 4 * d);
+    Theme.Computed.Key tc = _tc.key_activated;
+    drawKeyFrame(canvas, x, top, w, h, tc);
+    drawLabel(canvas, kv, w / 2f + x, top, h, true, tc);
   }
 
   @Override

@@ -23,6 +23,8 @@ public final class Pointers implements Handler.Callback
   public static final int FLAG_P_CLEAR_LATCHED = (1 << 6);
   /** Can't be locked, even when long pressing. */
   public static final int FLAG_P_CANT_LOCK = (1 << 7);
+  /** A long press opened the alternate-keys popup on this pointer. */
+  public static final int FLAG_P_POPUP = (1 << 8);
 
   private Handler _longpress_handler;
   private ArrayList<Pointer> _ptrs = new ArrayList<Pointer>();
@@ -30,6 +32,9 @@ public final class Pointers implements Handler.Callback
   private Config _config;
   /** Moving the cursor by dragging on the space bar. */
   private SpaceCursor _space_cursor;
+  private float _density;
+  /** Which alternate the popup shows, 0 being the key's first alternate. */
+  private int _popup_index;
 
   public Pointers(IPointerEventHandler h, Config c, float density)
   {
@@ -37,6 +42,7 @@ public final class Pointers implements Handler.Callback
     _handler = h;
     _config = c;
     _space_cursor = new SpaceCursor(density);
+    _density = density;
   }
 
   /** Return the list of modifiers currently activated. */
@@ -150,6 +156,16 @@ public final class Pointers implements Handler.Callback
       return;
     }
     stopLongPress(ptr);
+    // A long press opened the popup: release types the chosen alternate.
+    if (ptr.hasFlagsAny(FLAG_P_POPUP))
+    {
+      KeyValue[] items = popup_items(ptr.key);
+      KeyValue v = items[Math.max(0, Math.min(items.length - 1, _popup_index))];
+      removePtr(ptr);
+      _handler.onPointerUp(v, ptr.modifiers);
+      _handler.onPointerFlagsChanged(false);
+      return;
+    }
     // A drag on the space bar moved the cursor: no space is typed.
     if (ptr.space_dragged)
     {
@@ -229,6 +245,34 @@ public final class Pointers implements Handler.Callback
     _handler.onPointerDown(value, false);
   }
 
+  /** The alternate symbols a key carries, the ones the popup offers. */
+  static KeyValue[] popup_items(KeyboardData.Key k)
+  {
+    if (k == null)
+      return new KeyValue[0];
+    java.util.ArrayList<KeyValue> l = new java.util.ArrayList<KeyValue>();
+    for (int i = 1; i < k.keys.length; i++)
+    {
+      KeyValue kv = k.keys[i];
+      if (kv != null && k.keys[0] != null && !kv.equals(k.keys[0]))
+        l.add(kv);
+    }
+    return l.toArray(new KeyValue[0]);
+  }
+
+  public boolean popup_active()
+  {
+    for (Pointer p : _ptrs)
+      if (p.hasFlagsAny(FLAG_P_POPUP))
+        return true;
+    return false;
+  }
+
+  public int popup_index()
+  {
+    return _popup_index;
+  }
+
   /** The space bar: dragging on it moves the cursor. */
   static boolean is_space(KeyValue kv)
   {
@@ -289,6 +333,19 @@ public final class Pointers implements Handler.Callback
     if (ptr.hasFlagsAny(FLAG_P_SLIDING))
     {
       ptr.sliding.onTouchMove(ptr, x, y);
+      return;
+    }
+    // The popup is open: sliding chooses among the alternates.
+    if (ptr.hasFlagsAny(FLAG_P_POPUP))
+    {
+      KeyValue[] items = popup_items(ptr.key);
+      if (items.length > 1)
+      {
+        float density = _density;
+        int idx = Math.round((x - ptr.downX) / (56 * density));
+        _popup_index = Math.max(0, Math.min(items.length - 1, idx));
+        _handler.onPointerFlagsChanged(false);
+      }
       return;
     }
     // Dragging on the space bar moves the cursor instead of typing spaces.
@@ -482,6 +539,15 @@ public final class Pointers implements Handler.Callback
     {
       ptr.value = kv;
       _handler.onPointerDown(kv, true);
+      return;
+    }
+    // Alternate symbols (the digit on a letter) open a popup instead of
+    // repeating the same letter.
+    if (popup_items(ptr.key).length > 0)
+    {
+      _popup_index = 0;
+      ptr.flags |= FLAG_P_POPUP;
+      _handler.onPointerFlagsChanged(true);
       return;
     }
     // Special keys
