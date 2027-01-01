@@ -159,6 +159,17 @@ adb exec-out screencap -p > shots/40-default-dark.png
 adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "يس" > /dev/null 2>&1 || true
 sleep 3
 adb exec-out screencap -p > shots/41-dark-suggestions.png
+# A word typed inside a sentence, then the first suggestion tapped: it must
+# replace the whole word, not insert at the cursor.
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text " " > /dev/null 2>&1 || true
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "تعا" > /dev/null 2>&1 || true
+sleep 3
+adb exec-out screencap -p > shots/41b-suggestions-typed.png
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel suggest --ei index 0 > /dev/null 2>&1 || true
+sleep 3
+adb exec-out screencap -p > shots/42-suggestion-applied.png
+adb logcat -d | grep -E 'suggestions count|strip label' | tail -20 > shots/41-suggestions-log.txt || true
+cat shots/41-suggestions-log.txt
 
 # Themes: the Ramadan and Eid looks.
 for th in ramadan eid; do
