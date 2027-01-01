@@ -23,6 +23,8 @@ import java.util.List;
 public class Keyboard2View extends View
   implements View.OnTouchListener, Pointers.IPointerEventHandler
 {
+  /** Text drawn on the space bar instead of the special glyph. */
+  public static String space_label_override = null;
   private KeyboardData _keyboard;
 
   /** The key holding the shift key is used to set shift state from

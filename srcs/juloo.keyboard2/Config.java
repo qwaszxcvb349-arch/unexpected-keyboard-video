@@ -140,6 +140,17 @@ public final class Config extends ConfigPrefs
           layouts.set(0, arabic);
       }
     }
+    // Keep an English layout in the list so the language key can switch to it.
+    boolean has_latin = false;
+    for (KeyboardData l : layouts)
+      if (l != null && "latin".equals(l.script))
+        has_latin = true;
+    if (!has_latin)
+    {
+      KeyboardData latin = LayoutsPreference.layout_of_string(res, "qwerty");
+      if (latin != null)
+        layouts.add(latin);
+    }
     // The baseline for the swipe distance correspond to approximately the
     // width of a key in portrait mode, as most layouts have 10 columns.
     // Multipled by the DPI ratio because most swipes are made in the diagonals.

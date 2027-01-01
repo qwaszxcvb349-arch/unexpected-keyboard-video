@@ -322,4 +322,7 @@
     <string name="launcher_anim_g">حركة G</string>
     <string name="launcher_repo_url">رابط المشروع</string>
   <string name="space_label">العربية</string>
+  <string name="tool_language">لغة النظام</string>
+  <string name="tool_stickers">ملصقات</string>
+  <string name="tool_translate_label">a→ي</string>
 </resources>

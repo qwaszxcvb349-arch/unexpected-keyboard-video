@@ -230,4 +230,7 @@
     <string name="pref_translation_enabled_title">الترجمة الأونلاين</string>
     <string name="pref_translation_enabled_summary">اقفلها لو عايز كل كلمة تفضل على الموبايل. الفرانكو بيفضل شغال.</string>
   <string name="space_label">العربية</string>
+  <string name="tool_language">لغة النظام</string>
+  <string name="tool_stickers">ملصقات</string>
+  <string name="tool_translate_label">a→ي</string>
 </resources>

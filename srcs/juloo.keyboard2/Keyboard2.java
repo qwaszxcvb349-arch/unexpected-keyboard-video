@@ -222,6 +222,42 @@ public class Keyboard2 extends InputMethodService
 
   private void setup_toolbar()
   {
+    View.OnClickListener switch_language = new View.OnClickListener()
+    {
+      public void onClick(View v)
+      {
+        _recvr.handle_event_key(KeyValue.Event.SWITCH_TEXT);
+        _keyboard_container_view.postDelayed(new Runnable()
+        {
+          public void run() { update_lang_labels(); }
+        }, 150);
+      }
+    };
+    View lang_primary = _keyboard_container_view.findViewById(R.id.tool_lang_primary);
+    if (lang_primary != null)
+      lang_primary.setOnClickListener(switch_language);
+    View lang_second = _keyboard_container_view.findViewById(R.id.tool_lang_second);
+    if (lang_second != null)
+      lang_second.setOnClickListener(switch_language);
+    set_tool(R.id.tool_globe, KeyValue.Event.CHANGE_METHOD_PICKER);
+    View stickers = _keyboard_container_view.findViewById(R.id.tool_stickers);
+    if (stickers != null)
+      stickers.setOnClickListener(new View.OnClickListener()
+      {
+        public void onClick(View v) { show_stickers(); }
+      });
+    View translate = _keyboard_container_view.findViewById(R.id.tool_translate);
+    if (translate != null)
+      translate.setOnClickListener(new View.OnClickListener()
+      {
+        public void onClick(View v) { show_translation_pane(); }
+      });
+    View gif = _keyboard_container_view.findViewById(R.id.tool_gif);
+    if (gif != null)
+      gif.setOnClickListener(new View.OnClickListener()
+      {
+        public void onClick(View v) { show_stickers(); }
+      });
     set_tool(R.id.tool_mic, KeyValue.Event.SWITCH_VOICE_TYPING);
 
     set_tool(R.id.tool_clipboard, KeyValue.Event.SWITCH_CLIPBOARD);
@@ -239,6 +275,26 @@ public class Keyboard2 extends InputMethodService
       {
         public void onClick(View v) { show_tools_pane(); }
       });
+  }
+
+  /** The language key shows the layout in use: «ع» for Arabic, «En» for
+      English. The key for the other language sits next to it. */
+  void update_lang_labels()
+  {
+    if (_keyboard_container_view == null)
+      return;
+    android.widget.TextView primary =
+      (android.widget.TextView)_keyboard_container_view.findViewById(R.id.tool_lang_primary);
+    android.widget.TextView second =
+      (android.widget.TextView)_keyboard_container_view.findViewById(R.id.tool_lang_second);
+    if (primary == null || second == null)
+      return;
+    KeyboardData layout = _config.current_layout();
+    boolean arabic = layout == null || !"latin".equals(layout.script);
+    primary.setText(arabic ? "\u0639" : "En");
+    second.setText(arabic ? "En" : "\u0639");
+    primary.setBackgroundResource(arabic ? R.drawable.bg_lang_circle : 0);
+    second.setBackgroundResource(arabic ? 0 : R.drawable.bg_lang_circle);
   }
 
   private void set_tool(int id, final KeyValue.Event ev)
@@ -620,6 +676,7 @@ public class Keyboard2 extends InputMethodService
       _toolbar.setVisibility(View.VISIBLE);
     if (_candidates_view != null)
       _candidates_view.setVisibility(View.GONE);
+    update_lang_labels();
     _config.editor_config.refresh(info, getResources());
     refresh_config();
     _config.refresh_special_layout(getResources());
