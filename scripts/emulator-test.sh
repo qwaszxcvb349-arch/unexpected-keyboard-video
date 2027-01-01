@@ -150,10 +150,14 @@ for th in ramadan eid; do
   adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel theme --es value $th > /dev/null 2>&1 || true
   sleep 2
   adb shell am force-stop juloo.keyboard2.video
+  adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 > /dev/null 2>&1 || true
+  adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 > /dev/null 2>&1 || true
+  sleep 2
   adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
   sleep 8
   adb shell input tap 540 2170 || true
   sleep 15
+  adb shell dumpsys input_method | grep -E 'mCurMethodId' | head -1 >> shots/30-theme-$th.txt
   adb exec-out screencap -p > shots/30-theme-$th.png
 done
 adb logcat -d > shots/logcat-silent.txt
