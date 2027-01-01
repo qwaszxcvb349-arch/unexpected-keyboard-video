@@ -160,11 +160,11 @@ for th in dark light ramadan eid; do
   sleep 8
   adb shell input tap 540 2170 || true
   sleep 8
-  # Start from an empty field, otherwise the word before the cursor is left
-  # over from the previous theme and no suggestions come out.
+  # Empty the field before the toolbar shot: a field that still holds text
+  # keeps the word strip open, and the toolbar is what shows the circle.
   adb shell input keyevent KEYCODE_MOVE_END || true
   for i in $(seq 1 40); do adb shell input keyevent 67 || true; done
-  sleep 3
+  sleep 4
   adb shell dumpsys input_method | grep -E 'mCurMethodId' | head -1 >> shots/30-theme-$th.txt
   adb exec-out screencap -p > shots/30-theme-$th.png
   adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "تعا" > /dev/null 2>&1 || true
