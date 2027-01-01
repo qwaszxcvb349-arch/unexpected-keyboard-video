@@ -15,7 +15,7 @@
       <TextView android:id="@+id/tool_translate" style="@style/toolbar_lang" android:text="@string/tool_translate_label"/>
       <ImageButton android:id="@+id/tool_decor" style="@style/toolbar_button" android:src="@drawable/ic_tool_decor" android:contentDescription="@string/tool_decor"/>
       <ImageButton android:id="@+id/tool_emoji" style="@style/toolbar_button" android:src="@drawable/ic_tool_emoji" android:contentDescription="@string/tool_emoji"/>
-      <TextView android:id="@+id/tool_gif" style="@style/toolbar_lang" android:text="GIF"/>
+      <ImageButton android:id="@+id/tool_grid" style="@style/toolbar_button" android:src="@drawable/ic_tool_grid" android:contentDescription="@string/tool_grid"/>
       <ImageButton android:id="@+id/tool_settings" style="@style/toolbar_button" android:src="@drawable/ic_tool_settings" android:contentDescription="@string/tool_settings"/>
     </LinearLayout>
     <juloo.keyboard2.suggestions.CandidatesView android:id="@+id/candidates_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
