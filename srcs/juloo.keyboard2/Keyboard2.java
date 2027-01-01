@@ -117,6 +117,25 @@ public class Keyboard2 extends InputMethodService
   }
 
   private VideoBackground _video_background;
+
+  /** Make the keyboard see-through when the video is playing. The player
+      starts asynchronously, so this runs again shortly after the keyboard
+      appears. */
+  private void apply_video_state()
+  {
+    if (_keyboard_container_view == null)
+      return;
+    boolean video = _video_background != null && _video_background.is_active();
+    if (_keyboard_content_view != null && _keyboard_content_view.getBackground() != null)
+    {
+      Drawable bg = _keyboard_content_view.getBackground().mutate();
+      bg.setAlpha(video ? 0 : 255);
+      _keyboard_content_view.setBackground(bg);
+    }
+    if (_keyboard_layout_view != null)
+      _keyboard_layout_view.set_video_background(video,
+          _video_background != null ? _video_background.key_alpha() : 0.25f);
+  }
   private ViewGroup _keyboard_content_view;
 
   private void create_keyboard_view()
@@ -203,15 +222,7 @@ public class Keyboard2 extends InputMethodService
   {
     if (_video_background != null)
       _video_background.refresh();
-    boolean video = _video_background != null && _video_background.is_active();
-    if (_keyboard_content_view != null && _keyboard_content_view.getBackground() != null)
-    {
-      Drawable bg = _keyboard_content_view.getBackground().mutate();
-      bg.setAlpha(video ? 0 : 255);
-      _keyboard_content_view.setBackground(bg);
-    }
-    _keyboard_layout_view.set_video_background(video,
-        _video_background != null ? _video_background.key_alpha() : 0.25f);
+    apply_video_state();
     int prev_theme = _config.theme;
     _config.refresh(getResources(), _foldStateTracker.isUnfolded(), _dictionaries);
     refresh_current_dictionary();
@@ -267,6 +278,10 @@ public class Keyboard2 extends InputMethodService
 
   @Override
   public void onStartInputView(EditorInfo info, boolean restarting)
+  {
+    if (_keyboard_container_view != null)
+      _keyboard_container_view.postDelayed(new Runnable()
+          { public void run() { apply_video_state(); } }, 900);
   {
     _config.editor_config.refresh(info, getResources());
     refresh_config();
