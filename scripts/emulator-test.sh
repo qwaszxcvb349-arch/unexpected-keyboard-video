@@ -105,7 +105,8 @@ adb logcat -d -s UKVideo | grep 'debug panel' | tail -12 || true
 # each produce exactly one letter, and fast repeated taps must not drop any.
 field_text() {
   adb shell uiautomator dump /sdcard/ui9.xml > /dev/null 2>&1
-  adb shell cat /sdcard/ui9.xml 2>/dev/null | grep -o 'text="[^"]*"' | sed -n '2p'
+  adb shell cat /sdcard/ui9.xml 2>/dev/null \
+    | grep -o 'text="[^"]*"' | grep -v 'text=""' | tail -1
 }
 adb shell am start -a android.intent.action.SENDTO -d sms:10087 || true
 sleep 6
