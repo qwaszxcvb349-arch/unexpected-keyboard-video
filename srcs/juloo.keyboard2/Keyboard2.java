@@ -383,7 +383,9 @@ public class Keyboard2 extends InputMethodService
       accent = label;
     int ink = luma(accent) > 0.5f ? 0xFF101828 : 0xFFFFFFFF;
     primary.setTextColor(ink);
-    second.setTextColor(ink);
+    // The other language has no circle: it takes the theme's label colour,
+    // like the icons next to it.
+    second.setTextColor(label);
     primary.setBackground(accent_circle(accent, arabic));
     second.setBackground(accent_circle(accent, !arabic));
   }
