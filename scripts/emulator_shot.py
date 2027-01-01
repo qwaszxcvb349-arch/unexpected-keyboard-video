@@ -105,7 +105,7 @@ def main():
     png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True)
     open(os.path.join(SHOTS, "video-on.png"), "wb").write(png.stdout)
     open(os.path.join(SHOTS, "ime-state.txt"), "w").write(adb("shell", "dumpsys", "input_method"))
-    open(os.path.join(SHOTS, "logcat.txt"), "w").write(adb("logcat", "-d", timeout=180))
+    subprocess.run("adb logcat -d > %s/logcat.txt 2>&1" % SHOTS, shell=True, timeout=300)
     print(open(os.path.join(SHOTS, "ime-before-shot.txt")).read())
     return 0 if shown else 1
 

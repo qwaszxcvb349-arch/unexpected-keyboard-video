@@ -61,6 +61,7 @@ public class Keyboard2View extends View
   /** Called by [Keyboard2] when a video background is shown or hidden. */
   public void set_video_background(boolean on, float key_alpha)
   {
+    android.util.Log.i("UKVideo", "set_video_background on=" + on + " alpha=" + key_alpha);
     if (_video_background == on && _key_alpha == key_alpha)
       return;
     _video_background = on;

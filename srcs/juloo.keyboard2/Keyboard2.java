@@ -131,6 +131,8 @@ public class Keyboard2 extends InputMethodService
       Drawable bg = _keyboard_content_view.getBackground().mutate();
       bg.setAlpha(video ? 0 : 255);
       _keyboard_content_view.setBackground(bg);
+      android.util.Log.i("UKVideo", "content background alpha=" + (video ? 0 : 255)
+          + " contentAlpha=" + _keyboard_content_view.getAlpha());
     }
     // The video layer is only as tall as the keyboard, and it is measured
     // after the keys: give it their height directly when it lags behind.
