@@ -185,7 +185,8 @@ public final class Config extends ConfigPrefs
     float characterSizeScale = orientation_landscape ? 1.25f : 1.f;
     characterSize = character_size * characterSizeScale;
     theme = getThemeId(res, super.theme);
-    Keyboard2View.space_label_override = res.getString(R.string.space_label);
+    // The space bar keeps the label the original keyboard gives it.
+    Keyboard2View.space_label_override = null;
     // Keys carry only their letter and digit: no Esc/Ctrl/icon corner keys.
     extra_keys_param = new java.util.HashMap<KeyValue, KeyboardData.PreferredPos>();
     extra_keys_custom = new java.util.HashMap<KeyValue, KeyboardData.PreferredPos>();
