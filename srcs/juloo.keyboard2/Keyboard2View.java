@@ -169,6 +169,11 @@ public class Keyboard2View extends View
     return KeyModifier.modify(k, mods);
   }
 
+  public android.view.inputmethod.InputConnection getCurrentInputConnection()
+  {
+    return _config.handler.getCurrentInputConnection();
+  }
+
   public void onPointerDown(KeyValue k, boolean isSwipe)
   {
     updateFlags();

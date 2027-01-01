@@ -131,6 +131,12 @@ public final class KeyEventHandler
   }
 
   @Override
+  /** The editor connection, for the space-bar cursor drag. */
+  public InputConnection getCurrentInputConnection()
+  {
+    return _recv.getCurrentInputConnection();
+  }
+
   public void suggestion_entered(String text)
   {
     suggestion_entered(text, _config.suggestions_add_space);
