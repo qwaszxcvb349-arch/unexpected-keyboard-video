@@ -32,7 +32,12 @@ public final class SpaceCursor
 
   public SpaceCursor(Context context)
   {
-    _density = context.getResources().getDisplayMetrics().density;
+    this(context.getResources().getDisplayMetrics().density);
+  }
+
+  public SpaceCursor(float density)
+  {
+    _density = density;
   }
 
   /** The finger touched the space bar: remember where the cursor is. */

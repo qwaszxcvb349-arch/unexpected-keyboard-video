@@ -78,7 +78,7 @@ public class ConfigPrefs
     circle_sensitivity = int_of_string(prefs.getString("circle_sensitivity", "2"), 2);
     slider_sensitivity = float_of_string(prefs.getString("slider_sensitivity", "30"), 30.0f);
     longpress_timeout = prefs.getInt("longpress_timeout", 600);
-    keyrepeat_enabled = prefs.getBoolean("keyrepeat_enabled", false);
+    keyrepeat_enabled = prefs.getBoolean("keyrepeat_enabled", true);
     longpress_interval = prefs.getInt("longpress_interval", 65);
     lock_double_tap = prefs.getBoolean("lock_double_tap", false);
     physical_keyboard_behavior = Physical_keyboard_behavior.of_string(prefs.getString("physical_keyboard_behavior", "hide"), Physical_keyboard_behavior.Hide);

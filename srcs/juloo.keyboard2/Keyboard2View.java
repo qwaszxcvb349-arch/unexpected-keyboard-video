@@ -75,7 +75,7 @@ public class Keyboard2View extends View
     _config = Config.globalConfig();
     _key_sound = new KeySound(getContext());
     _key_sound.reload();
-    _pointers = new Pointers(this, _config);
+    _pointers = new Pointers(this, _config, getResources().getDisplayMetrics().density);
     refresh_navigation_bar(context);
     setOnTouchListener(this);
     int layout_id = (attrs == null) ? 0 :

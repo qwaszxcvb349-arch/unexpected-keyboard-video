@@ -28,12 +28,15 @@ public final class Pointers implements Handler.Callback
   private ArrayList<Pointer> _ptrs = new ArrayList<Pointer>();
   private IPointerEventHandler _handler;
   private Config _config;
+  /** Moving the cursor by dragging on the space bar. */
+  private SpaceCursor _space_cursor;
 
-  public Pointers(IPointerEventHandler h, Config c)
+  public Pointers(IPointerEventHandler h, Config c, float density)
   {
     _longpress_handler = new Handler(this);
     _handler = h;
     _config = c;
+    _space_cursor = new SpaceCursor(density);
   }
 
   /** Return the list of modifiers currently activated. */
@@ -147,6 +150,15 @@ public final class Pointers implements Handler.Callback
       return;
     }
     stopLongPress(ptr);
+    // A drag on the space bar moved the cursor: no space is typed.
+    if (ptr.space_dragged)
+    {
+      _space_cursor.stop();
+      clearLatched();
+      removePtr(ptr);
+      return;
+    }
+    _space_cursor.stop();
     KeyValue ptr_value = ptr.value;
     if (ptr.gesture != null && ptr.gesture.is_in_progress())
     {
@@ -212,7 +224,16 @@ public final class Pointers implements Handler.Callback
     Pointer ptr = make_pointer(pointerId, key, value, x, y, mods);
     _ptrs.add(ptr);
     startLongPress(ptr);
+    if (is_space(value))
+      _space_cursor.start(_handler.getCurrentInputConnection());
     _handler.onPointerDown(value, false);
+  }
+
+  /** The space bar: dragging on it moves the cursor. */
+  static boolean is_space(KeyValue kv)
+  {
+    return kv != null && kv.getKind() == KeyValue.Kind.Editing
+      && kv.getEditing() == KeyValue.Editing.SPACE_BAR;
   }
 
   static final int[] DIRECTION_TO_INDEX = new int[]{
@@ -269,6 +290,20 @@ public final class Pointers implements Handler.Callback
     {
       ptr.sliding.onTouchMove(ptr, x, y);
       return;
+    }
+    // Dragging on the space bar moves the cursor instead of typing spaces.
+    if (_config.space_cursor_drag && is_space(ptr.value))
+    {
+      if (!_space_cursor.active())
+        _space_cursor.start(_handler.getCurrentInputConnection());
+      float space_dx = x - ptr.lastX;
+      ptr.lastX = x;
+      if (_space_cursor.drag(_handler.getCurrentInputConnection(), space_dx))
+      {
+        ptr.space_dragged = true;
+        stopLongPress(ptr);
+        return;
+      }
     }
 
     // The position in a IME windows is clampled to view.
@@ -556,6 +591,9 @@ public final class Pointers implements Handler.Callback
     public int timeoutWhat;
     /** [null] when not in sliding mode. */
     public Sliding sliding;
+    /** Last x of a space-bar drag, and whether that drag moved the cursor. */
+    public float lastX;
+    public boolean space_dragged;
 
     public Pointer(int p, KeyboardData.Key k, KeyValue v, float x, float y, Modifiers m, int f)
     {
@@ -569,6 +607,8 @@ public final class Pointers implements Handler.Callback
       flags = f;
       timeoutWhat = -1;
       sliding = null;
+      lastX = x;
+      space_dragged = false;
     }
 
     public boolean hasFlagsAny(int has)
@@ -830,6 +870,9 @@ public final class Pointers implements Handler.Callback
 
     /** Flags changed because latched or locked keys or cancelled pointers. */
     public void onPointerFlagsChanged(boolean shouldVibrate);
+
+    /** The editor connection, for moving the cursor from the space bar. */
+    public android.view.inputmethod.InputConnection getCurrentInputConnection();
 
     /** Key is repeating. */
     public void onPointerHold(KeyValue k, Modifiers mods, VibratorCompat.Mode vibrateStrength);
