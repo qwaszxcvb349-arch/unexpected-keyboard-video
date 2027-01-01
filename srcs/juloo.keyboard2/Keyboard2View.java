@@ -432,7 +432,10 @@ public class Keyboard2View extends View
       y += row.height * _tc.row_height;
     }
     if (_popup_rect != null)
+    {
+      android.util.Log.i("UKVideo", "popup draw at " + _popup_rect[0] + "," + _popup_rect[1]);
       drawPopup(canvas);
+    }
     _popup_rect = null;
   }
 

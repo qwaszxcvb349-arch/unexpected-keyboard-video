@@ -547,6 +547,7 @@ public final class Pointers implements Handler.Callback
     {
       _popup_index = 0;
       ptr.flags |= FLAG_P_POPUP;
+      android.util.Log.i("UKVideo", "popup open items=" + popup_items(ptr.key).length);
       _handler.onPointerFlagsChanged(true);
       return;
     }
