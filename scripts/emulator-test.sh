@@ -192,6 +192,29 @@ for th in light ramadan eid; do
   sleep 3
   adb exec-out screencap -p > shots/32-theme-$th-applied.png
 done
+# Long press a letter: the popup shows its digit, and releasing types it.
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel theme --es value light > /dev/null 2>&1 || true
+adb shell am force-stop juloo.keyboard2.video
+adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 > /dev/null 2>&1 || true
+adb shell am start -a android.intent.action.SENDTO -d sms:10085 || true
+sleep 8
+adb shell input tap 540 2170 || true
+sleep 10
+adb exec-out screencap -p > shots/50-before-longpress.png
+adb shell "input swipe 90 1540 90 1540 1400" &
+sleep 1
+adb exec-out screencap -p > shots/51-longpress-popup.png
+wait
+sleep 2
+adb exec-out screencap -p > shots/52-longpress-typed.png
+# Dragging on the space bar moves the cursor instead of typing spaces.
+adb shell input swipe 640 2025 950 2025 600 || true
+sleep 2
+adb exec-out screencap -p > shots/53-space-drag.png
+# Long press backspace deletes repeatedly.
+adb shell input swipe 1010 1550 1010 1550 1600 || true
+sleep 2
+adb exec-out screencap -p > shots/54-backspace-repeat.png
 adb logcat -d > shots/logcat-silent.txt
 
 adb shell ls -la /data/user_de/0/juloo.keyboard2.video/shared_prefs > shots/06-prefs-dir.txt 2>&1 || true
