@@ -54,6 +54,9 @@ public class Keyboard2 extends InputMethodService
   private View _toolbar;
   private Keyboard2View _keyboard_layout_view;
   private CandidatesView _candidates_view;
+  /** Whether the word strip currently holds words, so a later refresh does
+      not hand the slot back to the toolbar. */
+  private boolean _strip_has_words;
   /** Plays the video behind the keys, 'null' when the view is not created. */
   private VideoBackground _video_background;
   private Suggestions _suggestions;
@@ -917,7 +920,7 @@ public class Keyboard2 extends InputMethodService
     }
     // Only one of the two is ever visible: the strip takes the slot when it
     // has words, the toolbar keeps it otherwise.
-    update_top_slot(false);
+    update_top_slot(_strip_has_words);
   }
 
   /** Might re-create the keyboard view. [set_layout()] and [setInputView()]
@@ -988,6 +991,7 @@ public class Keyboard2 extends InputMethodService
   public void onStartInputView(EditorInfo info, boolean restarting)
   {
     // Start on the toolbar, with the word strip hidden.
+    _strip_has_words = false;
     if (_toolbar != null)
       _toolbar.setVisibility(View.VISIBLE);
     if (_candidates_view != null)
@@ -1386,10 +1390,11 @@ public class Keyboard2 extends InputMethodService
       Log.i("UKVideo", "suggestions count=" + suggestions.count
           + (suggestions.count > 0 ? " first=" + suggestions.suggestions[0] : ""));
       _candidates_view.set_candidates(suggestions);
+      _strip_has_words = suggestions.count > 0;
       // The toolbar and the word strip share one slot: the toolbar shows while
       // the field is empty, the strip takes its place as soon as a word is
       // being typed, so the keyboard never jumps.
-      update_top_slot(suggestions.count > 0);
+      update_top_slot(_strip_has_words);
     }
 
     public String provide_stateful_key_symbol(KeyValue.Stateful q)

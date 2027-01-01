@@ -163,7 +163,9 @@ for th in dark light ramadan eid; do
   adb shell dumpsys input_method | grep -E 'mCurMethodId' | head -1 >> shots/30-theme-$th.txt
   adb exec-out screencap -p > shots/30-theme-$th.png
   adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "تعا" > /dev/null 2>&1 || true
-  sleep 3
+  sleep 2
+  adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "" > /dev/null 2>&1 || true
+  sleep 2
   adb exec-out screencap -p > shots/31-theme-$th-suggestions.png
   adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel suggest --ei index 0 > /dev/null 2>&1 || true
   sleep 3
