@@ -331,4 +331,6 @@
   <string name="tool_privacy">وضع الخصوصية</string>
   <string name="tool_backup">نسخة احتياطية</string>
   <string name="tool_one_handed">وضع اليد الواحدة</string>
+  <string name="pref_theme_e_ramadan">رمضان</string>
+  <string name="pref_theme_e_eid">العيد</string>
 </resources>

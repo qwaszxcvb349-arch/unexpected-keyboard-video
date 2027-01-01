@@ -123,6 +123,8 @@
     <item>@string/pref_theme_e_epaperblack</item>
     <item>@string/pref_theme_e_dracula</item>
     <item>@string/pref_theme_e_gradientpurplepink</item>
+    <item>@string/pref_theme_e_ramadan</item>
+    <item>@string/pref_theme_e_eid</item>
   </string-array>
   <string-array name="pref_theme_values">
     <item>system</item>
@@ -144,6 +146,8 @@
     <item>epaperblack</item>
     <item>dracula</item>
     <item>gradientpurplepink</item>
+    <item>ramadan</item>
+    <item>eid</item>
   </string-array>
   <string-array name="pref_clipboard_history_duration_entries">
     <item>@string/pref_clipboard_history_duration_1</item>

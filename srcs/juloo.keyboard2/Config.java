@@ -347,6 +347,8 @@ public final class Config extends ConfigPrefs
       case "epaper": return R.style.ePaper;
       case "desert": return R.style.Desert;
       case "jungle": return R.style.Jungle;
+      case "ramadan": return R.style.Ramadan;
+      case "eid": return R.style.Eid;
       case "monetlight": return R.style.MonetLight;
       case "monetdark": return R.style.MonetDark;
       case "monet":
