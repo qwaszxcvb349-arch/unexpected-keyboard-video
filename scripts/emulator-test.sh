@@ -16,6 +16,7 @@ UID_APP=$(adb shell dumpsys package juloo.keyboard2.video | grep -m1 'userId=' |
 adb shell chown -R $UID_APP:$UID_APP /data/data/juloo.keyboard2.video/files
 adb shell chmod 644 /data/data/juloo.keyboard2.video/files/bg.mp4
 adb shell ime disable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME || true
+adb shell ime disable com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService || true
 adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
 adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
 adb shell settings put secure default_input_method juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
@@ -28,13 +29,17 @@ adb shell "cat /data/local/tmp/prefs.xml > /data/user_de/0/juloo.keyboard2.video
 adb shell chown -R $UID_APP:$UID_APP /data/user_de/0/juloo.keyboard2.video
 adb shell restorecon -R /data/user_de/0/juloo.keyboard2.video
 adb shell am force-stop juloo.keyboard2.video
+adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
 adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
+adb shell settings put secure default_input_method juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
 adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
 sleep 8
 adb shell input tap 540 2230 || true
 sleep 10
 adb shell input tap 540 2230 || true
 sleep 15
+adb shell dumpsys input_method | grep -E 'mCurMethodId|mInputShown' > shots/ime-before-shot.txt || true
+cat shots/ime-before-shot.txt
 adb exec-out screencap -p > shots/video-on.png
 adb shell dumpsys input_method > shots/ime-state.txt || true
 adb logcat -d > shots/logcat.txt || true
