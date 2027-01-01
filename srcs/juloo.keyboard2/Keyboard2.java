@@ -252,15 +252,6 @@ public class Keyboard2 extends InputMethodService
       {
         public void onClick(View v) { show_translation_pane(); }
       });
-    View gif = _keyboard_container_view.findViewById(R.id.tool_gif);
-    if (gif != null)
-      gif.setOnClickListener(new View.OnClickListener()
-      {
-        public void onClick(View v) { show_stickers(); }
-      });
-    set_tool(R.id.tool_mic, KeyValue.Event.SWITCH_VOICE_TYPING);
-
-    set_tool(R.id.tool_clipboard, KeyValue.Event.SWITCH_CLIPBOARD);
     set_tool(R.id.tool_emoji, KeyValue.Event.SWITCH_EMOJI);
     set_tool(R.id.tool_decor, KeyValue.Event.SWITCH_DECOR);
     View gear = _keyboard_container_view.findViewById(R.id.tool_settings);
