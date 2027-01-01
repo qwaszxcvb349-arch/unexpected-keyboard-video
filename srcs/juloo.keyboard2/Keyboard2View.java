@@ -54,6 +54,19 @@ public class Keyboard2View extends View
   private Theme.Computed _tc;
 
   private static RectF _tmpRect = new RectF();
+  /** Whether a video plays behind the keys, and how much of a key stays. */
+  private boolean _video_background = false;
+  private float _key_alpha = 0.25f;
+
+  /** Called by [Keyboard2] when a video background is shown or hidden. */
+  public void set_video_background(boolean on, float key_alpha)
+  {
+    if (_video_background == on && _key_alpha == key_alpha)
+      return;
+    _video_background = on;
+    _key_alpha = Math.max(0f, Math.min(1f, key_alpha));
+    invalidate();
+  }
 
   enum Vertical
   {
@@ -343,7 +356,7 @@ public class Keyboard2View extends View
   @Override
   protected void onDraw(Canvas canvas)
   {
-    if (_tc.keyboard_background_paint != null)
+    if (!_video_background && _tc.keyboard_background_paint != null)
     {
       canvas.drawRect(
               0,
@@ -405,7 +418,12 @@ public class Keyboard2View extends View
     float w = tc.border_width;
     float padding = w / 2.f;
     _tmpRect.set(x + padding, y + padding, x + keyW - padding, y + keyH - padding);
+    int saved_alpha = tc.bg_paint.getAlpha();
+    if (_video_background)
+      tc.bg_paint.setAlpha((int)(saved_alpha * _key_alpha));
     canvas.drawRoundRect(_tmpRect, r, r, tc.bg_paint);
+    if (_video_background)
+      tc.bg_paint.setAlpha(saved_alpha);
     if (w > 0.f)
     {
       float overlap = r - r * 0.85f + w; // sin(45°)

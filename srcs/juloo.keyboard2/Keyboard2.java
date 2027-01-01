@@ -18,7 +18,9 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputMethodManager;
 import android.view.inputmethod.InputMethodSubtype;
+import android.view.TextureView;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
@@ -105,15 +107,50 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onDestroy() {
     super.onDestroy();
+    if (_video_background != null)
+    {
+      _video_background.release();
+      _video_background = null;
+    }
 
     _foldStateTracker.close();
   }
+
+  private VideoBackground _video_background;
+  private ViewGroup _keyboard_content_view;
 
   private void create_keyboard_view()
   {
     _keyboard_container_view = (ViewGroup)inflate_view(R.layout.keyboard);
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
+    _keyboard_content_view = _keyboard_container_view.findViewById(R.id.keyboard_content);
+    // The video layer fills the keyboard but must not stretch it: a
+    // match_parent child inside a wrap_content container measures as tall as
+    // the whole screen and leaves an empty band under the keys.
+    final View video_layer_view = _keyboard_container_view.findViewById(R.id.video_layer);
+    if (_keyboard_content_view != null && video_layer_view != null)
+      _keyboard_content_view.addOnLayoutChangeListener(
+          new View.OnLayoutChangeListener()
+          {
+            public void onLayoutChange(View v, int l, int t, int r, int b,
+                int ol, int ot, int or, int ob)
+            {
+              ViewGroup.LayoutParams lp = video_layer_view.getLayoutParams();
+              if (lp.height != b - t)
+              {
+                lp.height = b - t;
+                video_layer_view.setLayoutParams(lp);
+              }
+            }
+          });
+    if (_video_background != null)
+      _video_background.release();
+    _video_background = new VideoBackground(this,
+        _keyboard_container_view.findViewById(R.id.video_layer),
+        _keyboard_container_view.findViewById(R.id.video_scrim),
+        (TextureView)_keyboard_container_view.findViewById(R.id.video_background),
+        (ImageView)_keyboard_container_view.findViewById(R.id.background_image));
   }
 
   InputMethodManager get_imm()
@@ -164,6 +201,17 @@ public class Keyboard2 extends InputMethodService
       must be called soon after. */
   private void refresh_config()
   {
+    if (_video_background != null)
+      _video_background.refresh();
+    boolean video = _video_background != null && _video_background.is_active();
+    if (_keyboard_content_view != null && _keyboard_content_view.getBackground() != null)
+    {
+      Drawable bg = _keyboard_content_view.getBackground().mutate();
+      bg.setAlpha(video ? 0 : 255);
+      _keyboard_content_view.setBackground(bg);
+    }
+    _keyboard_layout_view.set_video_background(video,
+        _video_background != null ? _video_background.key_alpha() : 0.25f);
     int prev_theme = _config.theme;
     _config.refresh(getResources(), _foldStateTracker.isUnfolded(), _dictionaries);
     refresh_current_dictionary();
@@ -237,6 +285,13 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void setInputView(View v)
   {
+    if (_video_background != null)
+    {
+      if (v == _keyboard_container_view)
+        _video_background.resume();
+      else
+        _video_background.pause();
+    }
     ViewParent parent = v.getParent();
     if (parent != null && parent instanceof ViewGroup)
       ((ViewGroup)parent).removeView(v);
@@ -330,6 +385,8 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onFinishInputView(boolean finishingInput)
   {
+    if (_video_background != null)
+      _video_background.pause();
     super.onFinishInputView(finishingInput);
     _keyboard_layout_view.reset();
   }

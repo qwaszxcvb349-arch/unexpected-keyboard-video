@@ -178,4 +178,17 @@
     <string name="pref_split_layout_wide">On wide screens</string>
     <string name="tile_show_keyboard">Show keyboard</string>
     <string name="tile_keyboard_not_selected">Please choose Unexpected Keyboard as your system keyboard</string>
+    <string name="pref_category_video_background">خلفيات الفيديو</string>
+    <string name="pref_video_background_enabled_title">خلفية الفيديو</string>
+    <string name="pref_video_background_enabled_summary">شغّل فيديو ورا المفاتيح</string>
+    <string name="pref_video_background_picker_title">الفيديو</string>
+    <string name="pref_video_background_summary_empty">مفيش فيديو مختار، دوس تختار واحد</string>
+    <string name="pref_video_background_pick_title">خلفية الفيديو</string>
+    <string name="pref_video_background_choose">اختار فيديو</string>
+    <string name="pref_video_background_clear">امسح الفيديو</string>
+    <string name="pref_video_background_sound_title">الصوت</string>
+    <string name="pref_video_background_sound_e_silent">صورة بس (من غير صوت)</string>
+    <string name="pref_video_background_sound_e_sound">صورة وصوت</string>
+    <string name="pref_video_background_dim_title">تعتيم الفيديو</string>
+    <string name="pref_video_background_key_alpha_title">شفافية المفاتيح فوق الخلفية</string>
 </resources>

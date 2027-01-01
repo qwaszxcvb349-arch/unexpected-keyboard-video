@@ -157,4 +157,12 @@
     <item>30</item>
     <item>-1</item>
   </string-array>
+  <string-array name="pref_video_background_sound_entries">
+    <item>@string/pref_video_background_sound_e_silent</item>
+    <item>@string/pref_video_background_sound_e_sound</item>
+  </string-array>
+  <string-array name="pref_video_background_sound_values">
+    <item>silent</item>
+    <item>sound</item>
+  </string-array>
 </resources>
