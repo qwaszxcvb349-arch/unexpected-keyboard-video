@@ -123,6 +123,13 @@ adb exec-out screencap -p > shots/19-suggestions.png
 adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "تعا" > /dev/null 2>&1 || true
 sleep 3
 adb exec-out screencap -p > shots/19b-suggestions2.png
+for panel in tools calc counter date; do
+  adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel $panel > /dev/null 2>&1 || true
+  sleep 3
+  adb exec-out screencap -p > shots/20-$panel.png
+done
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel keyboard > /dev/null 2>&1 || true
+sleep 2
 echo "touch: starting" > shots/18-touch.txt
 for point in "60 1684 edge-left" "196 1684 between-keys" "940 1684 edge-right" "540 1640 top-of-key" "540 1730 bottom-of-key"; do
   set -- $point

@@ -172,6 +172,9 @@ public class Keyboard2 extends InputMethodService
             case "phrases": show_phrases(); break;
             case "emoji_search": show_emoji_search(); break;
             case "stickers": show_stickers(); break;
+            case "calc": show_calc(); break;
+            case "counter": show_counter(); break;
+            case "date": show_date(); break;
             case "keyboard":
               ensure_visible();
               setInputView(_keyboard_container_view);
