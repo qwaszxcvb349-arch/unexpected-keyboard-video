@@ -321,4 +321,5 @@
     <string name="launcher_anim_dash">حركة شرطة</string>
     <string name="launcher_anim_g">حركة G</string>
     <string name="launcher_repo_url">رابط المشروع</string>
+  <string name="space_label">العربية</string>
 </resources>

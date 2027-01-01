@@ -99,7 +99,7 @@ public final class Config extends ConfigPrefs
     marginTop = res.getDimension(R.dimen.margin_top);
     keyPadding = res.getDimension(R.dimen.key_padding);
     labelTextSize = 0.33f;
-    sublabelTextSize = 0.22f;
+    sublabelTextSize = 0.32f;
     // from prefs
     refresh(res, foldableUnfolded, dicts);
     // initialized later
@@ -174,6 +174,7 @@ public final class Config extends ConfigPrefs
     float characterSizeScale = orientation_landscape ? 1.25f : 1.f;
     characterSize = character_size * characterSizeScale;
     theme = getThemeId(res, super.theme);
+    Keyboard2View.space_label_override = res.getString(R.string.space_label);
     extra_keys_param = ExtraKeysPreference.get_extra_keys(_prefs);
     extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
     // Set by the keyboard itself, these have no UI and no entry in [ConfigPrefs].

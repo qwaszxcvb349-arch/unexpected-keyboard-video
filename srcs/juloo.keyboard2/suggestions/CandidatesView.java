@@ -1,46 +1,27 @@
 package juloo.keyboard2.suggestions;
 
 import android.content.Context;
-import android.os.Build.VERSION;
 import android.text.InputType;
 import android.util.AttributeSet;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 import juloo.keyboard2.Config;
-import juloo.keyboard2.KeyValue;
-import juloo.keyboard2.Pointers;
-import juloo.keyboard2.R;
-import juloo.keyboard2.dict.SupportedDictionaries;
 
+/** The word suggestion strip shown directly above the letter keys. A row of
+    tappable Arabic words; tapping one completes the word being typed. */
 public class CandidatesView extends LinearLayout
 {
-  static final int NUM_CANDIDATES = 4;
+  static final int NUM_CANDIDATES = 6;
 
-  /** Candidates currently visible. Entries can be [null] when there are less
-      than [NUM_CANDIDATES] suggestions.
-      - Entries at indexes [0] to [2] are word suggestions.
-      - Entry at index [3] is the emoji suggestion. */
+  /** Suggestions currently visible. Entries are [null] when there are less
+      than [NUM_CANDIDATES] suggestions. */
   String[] _items = new String[NUM_CANDIDATES];
-
-  /** Text views showing the candidates in [_items]. Text views visibility is
-      set to [GONE] when there are less than [NUM_CANDIDATES] suggestions. */
   TextView[] _item_views = new TextView[NUM_CANDIDATES];
-
-  /** Message when no dictionary is installed. Visible when no candidates are
-      shown. Might be [null]. */
-  View _status_no_dict = null;
-
-  View _dictionary_switch_button;
-  boolean should_show_dictionary_switch = false;
-
-  TextView _lang_name_view;
 
   public CandidatesView(Context context, AttributeSet attrs)
   {
@@ -51,23 +32,45 @@ public class CandidatesView extends LinearLayout
   protected void onFinishInflate()
   {
     super.onFinishInflate();
-    setup_item_view(0, R.id.candidates_middle);
-    setup_item_view(1, R.id.candidates_right);
-    setup_item_view(2, R.id.candidates_left);
-    setup_item_view(3, R.id.candidates_emoji);
-    setup_dictionary_switch_button();
-    _lang_name_view = (TextView)findViewById(R.id.candidates_lang_name);
+    removeAllViews();
+    float d = getResources().getDisplayMetrics().density;
+    for (int i = 0; i < NUM_CANDIDATES; i++)
+    {
+      TextView v = new TextView(getContext());
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+          0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+      int gap = (int)(2 * d);
+      lp.setMarginStart(gap);
+      lp.setMarginEnd(gap);
+      lp.topMargin = (int)(2 * d);
+      lp.bottomMargin = (int)(2 * d);
+      v.setLayoutParams(lp);
+      v.setGravity(Gravity.CENTER);
+      v.setSingleLine(true);
+      v.setTextColor(0xFFEAF6F7);
+      v.setBackgroundResource(juloo.keyboard2.R.drawable.suggestions_item_background);
+      v.setVisibility(View.GONE);
+      final int index = i;
+      v.setOnClickListener(new View.OnClickListener()
+          {
+            @Override
+            public void onClick(View _v)
+            {
+              String it = _items[index];
+              if (it != null)
+                Config.globalConfig().handler.suggestion_entered(it);
+            }
+          });
+      addView(v);
+      _item_views[i] = v;
+    }
   }
 
   public void set_candidates(Suggestions s)
   {
     int s_count = s.count;
-    for (int i = 0; i < Suggestions.MAX_COUNT; i++)
+    for (int i = 0; i < NUM_CANDIDATES; i++)
       _items[i] = (i < s_count) ? s.suggestions[i] : null;
-    _items[3] = s.emoji_suggestion;
-    // Hide the status message when showing candidates.
-    if (s_count != 0 && _status_no_dict != null)
-      _status_no_dict.setVisibility(View.GONE);
     for (int i = 0; i < _item_views.length; i++)
     {
       TextView v = _item_views[i];
@@ -81,10 +84,6 @@ public class CandidatesView extends LinearLayout
         v.setVisibility(View.GONE);
       }
     }
-    int dict_vis =
-      (should_show_dictionary_switch && s.count == 0) ? View.VISIBLE : View.GONE;
-    _dictionary_switch_button.setVisibility(dict_vis);
-    _lang_name_view.setVisibility(dict_vis);
   }
 
   void clear_candidates()
@@ -99,93 +98,21 @@ public class CandidatesView extends LinearLayout
   public void refresh_config(Config config)
   {
     clear_candidates();
-    // The status message indicates whether the dictionaries should be
-    // installed.
-    if (config.current_dictionary == null)
-      inflate_status_no_dict(config);
-    else if (_status_no_dict != null)
-      _status_no_dict.setVisibility(View.GONE);
-    should_show_dictionary_switch = config.should_show_dictionary_switch;
     set_sizes(config);
-    SupportedDictionaries sd = SupportedDictionaries.get(getResources());
-    if (config.current_dictionary_name == null)
-      _lang_name_view.setText(R.string.dictionary_switcher_title);
-    else
-      _lang_name_view.setText(
-          sd.get_display_name(config.current_dictionary_name));
   }
 
-  /** Set the height of the suggestion row and the text size. */
+  /** The strip is a fixed 38dp tall row, independent of the key height. */
   void set_sizes(Config config)
   {
-    // Make the candidates view about as high as a keyboard row.
-    float row_height = config.keyboard_rows_height_pixels * (1 - config.key_vertical_margin_ratio);
-    ViewGroup.MarginLayoutParams p =
-      (ViewGroup.MarginLayoutParams)getLayoutParams();
-    p.height = (int)row_height;
-    setLayoutParams(p);
-    // Match the size of labels on the keyboard.
-    float text_size = row_height * config.characterSize * config.labelTextSize;
+    float d = getResources().getDisplayMetrics().density;
+    ViewGroup.LayoutParams p = getLayoutParams();
+    if (p != null)
+    {
+      p.height = (int)(38 * d);
+      setLayoutParams(p);
+    }
     for (int i = 0; i < NUM_CANDIDATES; i++)
-    {
-      TextView v = _item_views[i];
-      // Set text size and enable auto size if supported.
-      if (VERSION.SDK_INT < 26)
-        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, text_size);
-      else
-        v.setAutoSizeTextTypeUniformWithConfiguration(
-            (int)(text_size / 2.), (int)text_size, 1, TypedValue.COMPLEX_UNIT_PX);
-    }
-  }
-
-  void inflate_status_no_dict(Config config)
-  {
-    if (_status_no_dict == null)
-    {
-      _status_no_dict = View.inflate(getContext(),
-          R.layout.candidates_status_no_dict, null);
-      addView(_status_no_dict);
-    }
-    Locale current_locale = (config.device_locales.default_ != null) ?
-      Locale.forLanguageTag(config.device_locales.default_.lang_tag) : null;
-    TextView tv = _status_no_dict.findViewById(android.R.id.text1);
-    if (tv != null && current_locale != null)
-      tv.setText(getResources().getString(
-            R.string.candidates_status_click_to_install,
-            current_locale.getDisplayName()));
-    _status_no_dict.setVisibility(View.VISIBLE);
-  }
-
-  private void setup_item_view(final int item_index, int item_id)
-  {
-    TextView v = (TextView)findViewById(item_id);
-    v.setOnClickListener(new View.OnClickListener()
-        {
-          @Override
-          public void onClick(View _v)
-          {
-            String it = _items[item_index];
-            if (it != null)
-              Config.globalConfig().handler.suggestion_entered(it);
-          }
-        });
-    v.setVisibility(View.GONE);
-    _item_views[item_index] = v;
-  }
-
-  void setup_dictionary_switch_button()
-  {
-    _dictionary_switch_button = findViewById(R.id.dictionary_switch);
-    _dictionary_switch_button.setOnClickListener(new View.OnClickListener()
-        {
-          @Override
-          public void onClick(View _v)
-          {
-            Config.globalConfig().handler.key_up(
-                KeyValue.getKeyByName("change_dictionary"),
-                Pointers.Modifiers.EMPTY);
-          }
-        });
+      _item_views[i].setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
   }
 
   /** Whether the candidates view should be shown for a given editor. */
@@ -203,10 +130,6 @@ public class CandidatesView extends LinearLayout
           case InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD:
             return false;
           default:
-            /* Editor requested that we don't show suggestions. Enable
-               suggestions anyway when the flags [NO_SUGGESTIONS] and
-               [AUTO_CORRECT] are present at the same time. This happens with
-               Google Keep. */
             if ((flags &
                   (InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                    | InputType.TYPE_TEXT_FLAG_AUTO_CORRECT))
@@ -215,7 +138,6 @@ public class CandidatesView extends LinearLayout
             return true;
         }
       case InputType.TYPE_CLASS_NUMBER:
-        // Beware of TYPE_NUMBER_VARIATION_PASSWORD
         return false;
       default: return false;
     }

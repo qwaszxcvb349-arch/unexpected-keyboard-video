@@ -115,6 +115,13 @@ sleep 3
 adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel keyboard > /dev/null || true
 sleep 4
 adb exec-out screencap -p > shots/18a-touch-start.png
+# Word suggestions: type a word prefix through the editor and look at the strip.
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "يس" > /dev/null 2>&1 || true
+sleep 3
+adb exec-out screencap -p > shots/19-suggestions.png
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "تعا" > /dev/null 2>&1 || true
+sleep 3
+adb exec-out screencap -p > shots/19b-suggestions2.png
 echo "touch: starting" > shots/18-touch.txt
 for point in "60 1528 edge-left" "196 1528 between-keys" "940 1528 edge-right" "540 1490 top-of-key" "540 1560 bottom-of-key"; do
   set -- $point

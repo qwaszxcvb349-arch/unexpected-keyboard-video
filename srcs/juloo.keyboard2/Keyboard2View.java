@@ -495,9 +495,16 @@ public class Keyboard2View extends View
     kv = modifyKey(kv, _mods);
     if (kv == null)
       return;
+    String label = kv.getString();
+    boolean special = kv.hasFlagsAny(KeyValue.FLAG_KEY_FONT);
+    if (space_label_override != null && label.length() == 1 && label.charAt(0) == '\uE00D')
+    {
+      label = space_label_override;
+      special = false;
+    }
     float textSize = scaleTextSize(kv, true);
-    Paint p = tc.label_paint(kv.hasFlagsAny(KeyValue.FLAG_KEY_FONT), labelColor(kv, isKeyDown, false), textSize);
-    canvas.drawText(kv.getString(), x, (keyH - p.ascent() - p.descent()) / 2f + y, p);
+    Paint p = tc.label_paint(special, labelColor(kv, isKeyDown, false), textSize);
+    canvas.drawText(label, x, (keyH - p.ascent() - p.descent()) / 2f + y, p);
   }
 
   private void drawSubLabel(Canvas canvas, KeyValue kv, float x, float y,

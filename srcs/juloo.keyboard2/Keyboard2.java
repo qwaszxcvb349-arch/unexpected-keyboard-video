@@ -112,6 +112,7 @@ public class Keyboard2 extends InputMethodService
         _foldStateTracker.isUnfolded(), _dictionaries);
     _config = Config.globalConfig();
     _recvr = this.new Receiver();
+    juloo.keyboard2.suggestions.ArabicPredictor.init(this);
     _suggestions = new Suggestions(_recvr, _config);
     _keyeventhandler = new KeyEventHandler(_config, _recvr, _suggestions);
     KeyValue.Stateful._handler = _recvr;
@@ -145,6 +146,19 @@ public class Keyboard2 extends InputMethodService
           Log.i("UKVideo", "debug panel: " + panel);
           if (panel == null)
             return;
+          if (panel.equals("type"))
+          {
+            // Type text through the editor, for automated tests.
+            String text = intent.getStringExtra("text");
+            if (text != null)
+            {
+              android.view.inputmethod.InputConnection c =
+                getCurrentInputConnection();
+              if (c != null)
+                c.commitText(text, 1);
+            }
+            return;
+          }
           switch (panel)
           {
             case "decor": show_decor_pane(); break;

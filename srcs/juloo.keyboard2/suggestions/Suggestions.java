@@ -23,7 +23,7 @@ public final class Suggestions
   public int count = 0;
   public String emoji_suggestion = null;
   /** Number of suggestions in [suggestions]. */
-  public static final int MAX_COUNT = 3;
+  public static final int MAX_COUNT = 6;
 
   public Suggestions(Callback c, Config conf)
   {
@@ -37,15 +37,49 @@ public final class Suggestions
     clear();
   }
 
+  /** Last word seen while typing, learned when the word is finished. */
+  String _last_word = null;
+
   public void currently_typed_word(String word)
   {
     if (!_enabled)
       return;
-    if (word.length() < 2 || _config.current_dictionary == null)
+    // A word just ended: remember it so the keyboard learns the user's words.
+    if (word == null || word.length() == 0)
+    {
+      if (_last_word != null && _last_word.length() >= 2)
+      {
+        ArabicPredictor p = ArabicPredictor.get();
+        if (p != null)
+          p.learn(_last_word);
+      }
+      _last_word = null;
+    }
+    else
+    {
+      _last_word = word;
+    }
+    if (word == null || word.length() < 1)
       clear();
+    else if (_config.current_dictionary == null)
+      query_predictor(word);
     else
       query_suggestions(word);
     _callback.set_suggestions(this);
+  }
+
+  /** Suggestions without a downloaded dictionary, from [ArabicPredictor]. */
+  int query_predictor(String word)
+  {
+    ArabicPredictor p = ArabicPredictor.get();
+    if (p == null)
+    {
+      clear();
+      return 0;
+    }
+    count = p.suggest(word, suggestions);
+    emoji_suggestion = null;
+    return count;
   }
 
   void clear()
