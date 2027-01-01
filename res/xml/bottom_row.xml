@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <row height="1.12">
+  <key width="1.1" role="action" key0="shift"/>
   <key width="1.3" role="action" key0="switch_numeric"/>
   <key width="0.95" role="action" key0="switch_emoji"/>
   <key width="0.95" role="action" key0="change_method"/>

@@ -216,7 +216,7 @@ public final class Config extends ConfigPrefs
       if (layout_name != null)
         default_layout = LayoutsPreference.layout_of_string(res, layout_name);
     }
-    extra_keys_subtype = locs.extra_keys();
+    extra_keys_subtype = null; // keys stay clean: no gear/Esc/icon corners
     if (default_layout == null)
       default_layout = KeyboardData.load(res, R.xml.latn_qwerty_us);
     _current_layout = default_layout;
