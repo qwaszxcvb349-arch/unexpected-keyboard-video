@@ -155,8 +155,8 @@ adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
 sleep 8
 adb shell input tap 540 2170 || true
 sleep 12
-adb exec-out screencap -p > shots/40-default-dark.png
-adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "يس" > /dev/null 2>&1 || true
+adb exec-out screencap -p > shots/40-dark.png
+adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "تعا" > /dev/null 2>&1 || true
 sleep 3
 adb exec-out screencap -p > shots/41-dark-suggestions.png
 # A word typed inside a sentence, then the first suggestion tapped: it must
@@ -171,8 +171,8 @@ adb exec-out screencap -p > shots/42-suggestion-applied.png
 adb logcat -d | grep -E 'suggestions count|strip label' | tail -20 > shots/41-suggestions-log.txt || true
 cat shots/41-suggestions-log.txt
 
-# Themes: the Ramadan and Eid looks.
-for th in ramadan eid; do
+# Themes: light, Ramadan and Eid, each with words in the strip.
+for th in light ramadan eid; do
   adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel theme --es value $th > /dev/null 2>&1 || true
   sleep 2
   adb shell am force-stop juloo.keyboard2.video
@@ -182,9 +182,15 @@ for th in ramadan eid; do
   adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
   sleep 8
   adb shell input tap 540 2170 || true
-  sleep 15
+  sleep 12
   adb shell dumpsys input_method | grep -E 'mCurMethodId' | head -1 >> shots/30-theme-$th.txt
   adb exec-out screencap -p > shots/30-theme-$th.png
+  adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "تعا" > /dev/null 2>&1 || true
+  sleep 3
+  adb exec-out screencap -p > shots/31-theme-$th-suggestions.png
+  adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel suggest --ei index 0 > /dev/null 2>&1 || true
+  sleep 3
+  adb exec-out screencap -p > shots/32-theme-$th-applied.png
 done
 adb logcat -d > shots/logcat-silent.txt
 
