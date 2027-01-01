@@ -254,6 +254,9 @@ public final class VideoBackground
       apply_transparency(false);
       return;
     }
+    // [stop] hid the layer: show it again now that the player exists, or the
+    // texture view is never drawn and never gets a surface.
+    _layer.setVisibility(View.VISIBLE);
     apply_scrim(_background_luminance);
     apply_transparency(true);
     sample_video_luminance(0);
