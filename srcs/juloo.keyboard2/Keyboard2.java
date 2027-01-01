@@ -132,6 +132,17 @@ public class Keyboard2 extends InputMethodService
       bg.setAlpha(video ? 0 : 255);
       _keyboard_content_view.setBackground(bg);
     }
+    // The video layer is only as tall as the keyboard, and it is measured
+    // after the keys: give it their height directly when it lags behind.
+    View video_layer = _keyboard_container_view.findViewById(R.id.video_layer);
+    if (video_layer != null && _keyboard_content_view != null
+        && _keyboard_content_view.getHeight() > 0
+        && video_layer.getHeight() != _keyboard_content_view.getHeight())
+    {
+      ViewGroup.LayoutParams lp = video_layer.getLayoutParams();
+      lp.height = _keyboard_content_view.getHeight();
+      video_layer.setLayoutParams(lp);
+    }
     if (_keyboard_layout_view != null)
       _keyboard_layout_view.set_video_background(video,
           _video_background != null ? _video_background.key_alpha() : 0.25f);
@@ -165,15 +176,27 @@ public class Keyboard2 extends InputMethodService
       _keyboard_content_view.addOnLayoutChangeListener(
           new View.OnLayoutChangeListener()
           {
-            public void onLayoutChange(View v, int l, int t, int r, int b,
+            public void onLayoutChange(final View v, int l, int t, int r, int b,
                 int ol, int ot, int or, int ob)
             {
-              ViewGroup.LayoutParams lp = video_layer_view.getLayoutParams();
-              if (lp.height != b - t)
+              final int h = b - t;
+              // Setting the params during a layout pass is dropped: the layer
+              // was still gone in this pass, so ask again once it is over.
+              v.post(new Runnable()
               {
-                lp.height = b - t;
-                video_layer_view.setLayoutParams(lp);
-              }
+                public void run()
+                {
+                  ViewGroup.LayoutParams lp = video_layer_view.getLayoutParams();
+                  if (lp.height != h)
+                  {
+                    lp.height = h;
+                    video_layer_view.setLayoutParams(lp);
+                  }
+                  android.util.Log.i("UKVideo", "layer size="
+                      + video_layer_view.getWidth() + "x" + video_layer_view.getHeight()
+                      + " content=" + v.getWidth() + "x" + v.getHeight());
+                }
+              });
             }
           });
     if (_video_background != null)
