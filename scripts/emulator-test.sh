@@ -124,15 +124,15 @@ adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel type --es text "تع�
 sleep 3
 adb exec-out screencap -p > shots/19b-suggestions2.png
 echo "touch: starting" > shots/18-touch.txt
-for point in "60 1528 edge-left" "196 1528 between-keys" "940 1528 edge-right" "540 1490 top-of-key" "540 1560 bottom-of-key"; do
+for point in "60 1684 edge-left" "196 1684 between-keys" "940 1684 edge-right" "540 1640 top-of-key" "540 1730 bottom-of-key"; do
   set -- $point
   adb shell input tap $1 $2 || true
   sleep 2
   echo "tap $1,$2 ($3) -> $(field_text)" >> shots/18-touch.txt
 done
-adb shell input tap 540 1528 || true
-adb shell input tap 540 1528 || true
-adb shell input tap 540 1528 || true
+adb shell input tap 540 1684 || true
+adb shell input tap 540 1684 || true
+adb shell input tap 540 1684 || true
 sleep 3
 echo "fast triple tap -> $(field_text)" >> shots/18-touch.txt
 adb exec-out screencap -p > shots/18-touch.png
