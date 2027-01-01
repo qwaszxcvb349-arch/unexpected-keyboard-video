@@ -389,8 +389,28 @@ public class Keyboard2 extends InputMethodService
     // The other language has no circle: it takes the theme's label colour,
     // like the icons next to it.
     second.setTextColor(label);
+    // Every toolbar icon takes the same label colour. Tinting them here
+    // instead of relying on the style keeps them readable on dark themes.
+    apply_toolbar_icon_color(label);
     primary.setBackground(accent_circle(accent, arabic));
     second.setBackground(accent_circle(accent, !arabic));
+  }
+
+  /** Tint every icon button in the toolbar with [color]. */
+  private void apply_toolbar_icon_color(int color)
+  {
+    View toolbar = _keyboard_container_view.findViewById(R.id.toolbar);
+    if (!(toolbar instanceof android.view.ViewGroup))
+      return;
+    android.content.res.ColorStateList tint =
+      android.content.res.ColorStateList.valueOf(color);
+    android.view.ViewGroup g = (android.view.ViewGroup)toolbar;
+    for (int i = 0; i < g.getChildCount(); i++)
+    {
+      View v = g.getChildAt(i);
+      if (v instanceof android.widget.ImageView)
+        ((android.widget.ImageView)v).setImageTintList(tint);
+    }
   }
 
   /** Perceived brightness of a colour, 0 to 1. */
