@@ -279,3 +279,22 @@ grep -c 'AndroidXMedia3' shots/logcat-silent.txt || true
 grep -i -E 'FATAL EXCEPTION|BadToken' shots/logcat-silent.txt shots/logcat-sound.txt | head -10 || true
 if grep -q 'FATAL EXCEPTION' shots/logcat-silent.txt shots/logcat-sound.txt; then echo "The app crashed"; exit 1; fi
 ls -l shots
+
+# The official keyboard from upstream, installed next to ours, for comparison.
+curl -sL -o /tmp/upstream.apk https://github.com/Julow/Unexpected-Keyboard/releases/download/2.3.0/Unexpected-Keyboard-release.apk || true
+adb install -r /tmp/upstream.apk || true
+adb shell ime enable juloo.keyboard2/juloo.keyboard2.Keyboard2 || true
+adb shell ime set juloo.keyboard2/juloo.keyboard2.Keyboard2 || true
+adb shell settings put secure default_input_method juloo.keyboard2/juloo.keyboard2.Keyboard2 || true
+adb shell am start -a android.intent.action.SENDTO -d sms:10083 || true
+sleep 8
+adb shell input tap 540 2230 || true
+sleep 10
+adb shell input tap 540 2230 || true
+sleep 12
+adb exec-out screencap -p > shots/80-upstream-default.png
+adb shell input swipe 90 1540 90 1540 1400 &
+sleep 1
+adb exec-out screencap -p > shots/81-upstream-longpress.png
+wait
+adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
