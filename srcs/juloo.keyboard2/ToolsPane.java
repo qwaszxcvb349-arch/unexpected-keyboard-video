@@ -38,6 +38,11 @@ public final class ToolsPane
     new Tool("share", R.drawable.ic_tool_share, R.string.tool_share, false),
     new Tool("size", R.drawable.ic_tool_size, R.string.tool_size, true),
     new Tool("general", R.drawable.ic_tool_general, R.string.tool_general, true),
+    new Tool("calc", R.drawable.ic_tool_edit_text, R.string.tool_calc, true),
+    new Tool("counter", R.drawable.ic_tool_edit_text, R.string.tool_counter, true),
+    new Tool("date", R.drawable.ic_tool_general, R.string.tool_date, true),
+    new Tool("privacy", R.drawable.ic_tool_size, R.string.tool_privacy, true),
+    new Tool("backup", R.drawable.ic_tool_share, R.string.tool_backup, true),
   };
 
   private final Context _context;

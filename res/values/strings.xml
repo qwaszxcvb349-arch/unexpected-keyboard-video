@@ -233,4 +233,9 @@
   <string name="tool_language">لغة النظام</string>
   <string name="tool_stickers">ملصقات</string>
   <string name="tool_translate_label">a→ي</string>
+  <string name="tool_calc">حاسبة</string>
+  <string name="tool_counter">عداد الكلمات</string>
+  <string name="tool_date">التاريخ</string>
+  <string name="tool_privacy">وضع الخصوصية</string>
+  <string name="tool_backup">نسخة احتياطية</string>
 </resources>

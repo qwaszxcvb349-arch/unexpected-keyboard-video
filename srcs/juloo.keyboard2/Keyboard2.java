@@ -369,6 +369,97 @@ public class Keyboard2 extends InputMethodService
     }
   }
 
+
+  /* Calculator, word counter, date insert, privacy mode and settings backup,
+     opened from the tools pane. */
+
+  private QuickCalc _quick_calc;
+  private TextCounter _text_counter;
+  private DateInsert _date_insert;
+
+  /** The text of the field being typed in, around the cursor. */
+  String editor_text()
+  {
+    android.view.inputmethod.InputConnection c = getCurrentInputConnection();
+    if (c == null)
+      return "";
+    CharSequence before = c.getTextBeforeCursor(2000, 0);
+    CharSequence after = c.getTextAfterCursor(2000, 0);
+    return "" + (before == null ? "" : before) + (after == null ? "" : after);
+  }
+
+  void back_to_keyboard()
+  {
+    setInputView(_keyboard_container_view);
+    _keyboard_layout_view.reset();
+  }
+
+  void commit_text(String text)
+  {
+    android.view.inputmethod.InputConnection c = getCurrentInputConnection();
+    if (c != null && text != null)
+      c.commitText(text, 1);
+  }
+
+  void show_calc()
+  {
+    ensure_visible();
+    if (_quick_calc == null)
+      _quick_calc = new QuickCalc(new ContextThemeWrapper(this, _config.theme),
+          new QuickCalc.Callback()
+          {
+            public String editor_text() { return Keyboard2.this.editor_text(); }
+            public void apply_result(String expression, String result)
+            { commit_text(result); }
+            public void close_calc() { back_to_keyboard(); }
+          });
+    setInputView(style_pane(_quick_calc.view()));
+  }
+
+  void show_counter()
+  {
+    ensure_visible();
+    if (_text_counter == null)
+      _text_counter = new TextCounter(new ContextThemeWrapper(this, _config.theme),
+          new TextCounter.Callback()
+          {
+            public String editor_text() { return Keyboard2.this.editor_text(); }
+            public void close_counter() { back_to_keyboard(); }
+          });
+    setInputView(style_pane(_text_counter.view()));
+    _text_counter.refresh();
+  }
+
+  void show_date()
+  {
+    ensure_visible();
+    if (_date_insert == null)
+      _date_insert = new DateInsert(new ContextThemeWrapper(this, _config.theme),
+          new DateInsert.Callback()
+          {
+            public void insert_text(String text)
+            {
+              commit_text(text);
+              back_to_keyboard();
+            }
+            public void close_date() { back_to_keyboard(); }
+          });
+    setInputView(style_pane(_date_insert.view()));
+  }
+
+  void toggle_privacy()
+  {
+    PrivacyMode.set_on(this, !PrivacyMode.is_on(this));
+    back_to_keyboard();
+  }
+
+  void run_backup()
+  {
+    SettingsBackup.Result r = SettingsBackup.write(this);
+    Log.i("UKVideo", "backup: " + (r == null ? "null" : r.path + " ok=" + r.written));
+    back_to_keyboard();
+  }
+
   void show_tools_pane()
   {
     ensure_visible();
@@ -408,6 +499,16 @@ public class Keyboard2 extends InputMethodService
             _recvr.handle_event_key(KeyValue.Event.CONFIG);
           else if (id.equals("decor"))
             show_decor_pane();
+          else if (id.equals("calc"))
+            show_calc();
+          else if (id.equals("counter"))
+            show_counter();
+          else if (id.equals("date"))
+            show_date();
+          else if (id.equals("privacy"))
+            toggle_privacy();
+          else if (id.equals("backup"))
+            run_backup();
           else if (id.equals("clipboard"))
             _recvr.handle_event_key(KeyValue.Event.SWITCH_CLIPBOARD);
         }

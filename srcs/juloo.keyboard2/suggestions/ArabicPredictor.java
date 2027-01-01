@@ -49,13 +49,16 @@ public final class ArabicPredictor
 
   /** Bundled Arabic word frequency list, most common first. */
   static final String WORDLIST_ASSET = "ar_words.txt";
+  static final String WORDLIST_ASSET_EN = "en_words.txt";
   final List<String> _common = new ArrayList<String>();
   final List<String> _common_norm = new ArrayList<String>();
+  final List<String> _common_en = new ArrayList<String>();
 
   ArabicPredictor(Context c)
   {
     _prefs = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     load_wordlist(c);
+    load_wordlist_en(c);
     load();
   }
 
@@ -78,6 +81,38 @@ public final class ArabicPredictor
       r.close();
     }
     catch (Exception e) { /* the seed list still works without it */ }
+  }
+
+  /** The English list, for the Latin layout. */
+  void load_wordlist_en(Context c)
+  {
+    try
+    {
+      java.io.BufferedReader r = new java.io.BufferedReader(
+          new java.io.InputStreamReader(c.getAssets().open(WORDLIST_ASSET_EN), "UTF-8"));
+      String line;
+      while ((line = r.readLine()) != null)
+      {
+        line = line.trim();
+        if (line.length() == 0 || line.charAt(0) == '#')
+          continue;
+        _common_en.add(line);
+      }
+      r.close();
+    }
+    catch (Exception e) { /* optional */ }
+  }
+
+  /** Whether the word being typed uses Latin letters. */
+  static boolean is_latin(String s)
+  {
+    for (int i = 0; i < s.length(); i++)
+    {
+      char c = s.charAt(i);
+      if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))
+        return true;
+    }
+    return false;
   }
 
   void load()
@@ -144,8 +179,16 @@ public final class ArabicPredictor
     List<Integer> scores = new ArrayList<Integer>();
     for (Map.Entry<String, Integer> e : _learned.entrySet())
       add(hits, scores, e.getKey(), p, e.getValue() * 10 + 100);
-    for (int i = 0; i < _common.size(); i++)
-      add(hits, scores, _common.get(i), p, 5000 - i / 4);
+    if (is_latin(prefix))
+    {
+      for (int i = 0; i < _common_en.size(); i++)
+        add(hits, scores, _common_en.get(i), p, 5000 - i / 4);
+    }
+    else
+    {
+      for (int i = 0; i < _common.size(); i++)
+        add(hits, scores, _common.get(i), p, 5000 - i / 4);
+    }
     for (String w : SEED)
       add(hits, scores, w, p, 10);
     List<Integer> order = new ArrayList<Integer>();
