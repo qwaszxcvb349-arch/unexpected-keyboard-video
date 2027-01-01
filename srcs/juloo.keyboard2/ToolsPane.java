@@ -35,15 +35,14 @@ public final class ToolsPane
     new Tool("gif", R.drawable.ic_tool_grid, R.string.tool_gif, true),
     new Tool("edit_text", R.drawable.ic_tool_edit_text, R.string.tool_edit_text, true),
     new Tool("translate", R.drawable.ic_tool_translate, R.string.tool_translate, true),
-    new Tool("share", R.drawable.ic_tool_share, R.string.tool_share, false),
     new Tool("size", R.drawable.ic_tool_size, R.string.tool_size, true),
     new Tool("general", R.drawable.ic_tool_general, R.string.tool_general, true),
-    new Tool("calc", R.drawable.ic_tool_edit_text, R.string.tool_calc, true),
-    new Tool("counter", R.drawable.ic_tool_edit_text, R.string.tool_counter, true),
-    new Tool("date", R.drawable.ic_tool_general, R.string.tool_date, true),
-    new Tool("privacy", R.drawable.ic_tool_size, R.string.tool_privacy, true),
-    new Tool("backup", R.drawable.ic_tool_share, R.string.tool_backup, true),
-    new Tool("onehand", R.drawable.ic_tool_size, R.string.tool_one_handed, true),
+    new Tool("calc", R.drawable.ic_tool_calc, R.string.tool_calc, true),
+    new Tool("counter", R.drawable.ic_tool_counter, R.string.tool_counter, true),
+    new Tool("date", R.drawable.ic_tool_calendar, R.string.tool_date, true),
+    new Tool("privacy", R.drawable.ic_tool_lock, R.string.tool_privacy, true),
+    new Tool("backup", R.drawable.ic_tool_restore, R.string.tool_backup, true),
+    new Tool("onehand", R.drawable.ic_tool_hand, R.string.tool_one_handed, true),
   };
 
   private final Context _context;
