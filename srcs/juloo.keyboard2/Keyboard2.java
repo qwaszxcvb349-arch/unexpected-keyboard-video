@@ -135,8 +135,17 @@ public class Keyboard2 extends InputMethodService
     if (_keyboard_layout_view != null)
       _keyboard_layout_view.set_video_background(video,
           _video_background != null ? _video_background.key_alpha() : 0.25f);
+    android.util.Log.i("UKVideo", "apply_video_state video=" + video
+        + " content=" + (_keyboard_content_view != null)
+        + " layout=" + (_keyboard_layout_view != null)
+        + " texture=" + (_video_texture != null
+          ? (_video_texture.getWidth() + "x" + _video_texture.getHeight()
+             + " avail=" + _video_texture.isAvailable()
+             + " attached=" + _video_texture.isAttachedToWindow())
+          : "none"));
   }
   private ViewGroup _keyboard_content_view;
+  private TextureView _video_texture;
 
   private void create_keyboard_view()
   {
@@ -147,7 +156,11 @@ public class Keyboard2 extends InputMethodService
     // The video layer fills the keyboard but must not stretch it: a
     // match_parent child inside a wrap_content container measures as tall as
     // the whole screen and leaves an empty band under the keys.
+    _video_texture = (TextureView)_keyboard_container_view.findViewById(R.id.video_background);
     final View video_layer_view = _keyboard_container_view.findViewById(R.id.video_layer);
+    if (video_layer_view != null)
+      android.util.Log.i("UKVideo", "video layer visibility=" + video_layer_view.getVisibility()
+          + " texture=" + (_video_texture != null));
     if (_keyboard_content_view != null && video_layer_view != null)
       _keyboard_content_view.addOnLayoutChangeListener(
           new View.OnLayoutChangeListener()

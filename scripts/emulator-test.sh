@@ -22,7 +22,7 @@ adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
 adb shell settings put secure default_input_method juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
 adb shell settings put secure show_ime_with_hard_keyboard 1 || true
 # The video background, on, with the sound off.
-printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" "<map>" "<boolean name=\"video_background_enabled\" value=\"true\" />" "<string name=\"video_background_uri\">file:///data/data/juloo.keyboard2.video/files/bg.mp4</string>" "<string name=\"video_background_sound\">silent</string>" "<int name=\"video_background_dim\" value=\"30\" />" "<int name=\"video_background_key_alpha\" value=\"40\" />" "<string name=\"physical_keyboard_behavior\">show</string>" "<string name=\"layout\">arab_alt</string>" "<boolean name=\"need_migration\" value=\"false\" />" "</map>" > /tmp/prefs.xml
+printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" "<map>" "<boolean name=\"video_background_enabled\" value=\"true\" />" "<string name=\"video_background_uri\">file:///data/data/juloo.keyboard2.video/files/bg.mp4</string>" "<string name=\"video_background_sound\">silent</string>" "<int name=\"video_background_dim\" value=\"30\" />" "<int name=\"video_background_key_alpha\" value=\"40\" />" "<string name=\"physical_keyboard_behavior\">show</string>" "<string name=\"layouts\">[\"arab_alt\"]</string>" "<boolean name=\"need_migration\" value=\"false\" />" "</map>" > /tmp/prefs.xml
 adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
 adb shell mkdir -p /data/user_de/0/juloo.keyboard2.video/shared_prefs
 adb shell "cat /data/local/tmp/prefs.xml > /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
