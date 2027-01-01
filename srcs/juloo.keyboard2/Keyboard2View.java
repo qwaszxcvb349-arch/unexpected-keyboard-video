@@ -418,10 +418,18 @@ public class Keyboard2View extends View
         drawKeyFrame(canvas, x, y, keyW, keyH, tc_key);
         if (k.keys[0] != null)
           drawLabel(canvas, k.keys[0], keyW / 2f + x, y, keyH, isKeyDown, tc_key);
-        for (int i = 1; i < 9; i++)
+        // Action keys that carry an icon (backspace) must not show a second
+        // icon in the corner: it looked like two keys stacked.
+        boolean icon_key = k.role == KeyboardData.Key.Role.Action
+          && k.keys[0] != null
+          && k.keys[0].getKind() == KeyValue.Kind.Editing;
+        if (!icon_key)
         {
-          if (k.keys[i] != null)
-            drawSubLabel(canvas, k.keys[i], x, y, keyW, keyH, i, isKeyDown, tc_key);
+          for (int i = 1; i < 9; i++)
+          {
+            if (k.keys[i] != null)
+              drawSubLabel(canvas, k.keys[i], x, y, keyW, keyH, i, isKeyDown, tc_key);
+          }
         }
         drawIndication(canvas, k, x, y, keyW, keyH, _tc);
         if (_pointers.popup_active() && isKeyDown
