@@ -147,6 +147,15 @@ public class Keyboard2 extends InputMethodService
           Log.i("UKVideo", "debug panel: " + panel);
           if (panel == null)
             return;
+          if (panel.equals("theme"))
+          {
+            String v = intent.getStringExtra("value");
+            if (v != null)
+              android.preference.PreferenceManager
+                .getDefaultSharedPreferences(Keyboard2.this)
+                .edit().putString("theme", v).apply();
+            return;
+          }
           if (panel.equals("type"))
           {
             // Type text through the editor, for automated tests.
@@ -501,6 +510,16 @@ public class Keyboard2 extends InputMethodService
         : android.view.Gravity.CENTER_HORIZONTAL;
     }
     _keyboard_layout_view.setLayoutParams(lp);
+  }
+
+  /** The toolbar and the word strip share one slot: exactly one of them is
+      visible at any time. */
+  void update_top_slot(boolean show_strip)
+  {
+    if (_candidates_view != null)
+      _candidates_view.setVisibility(show_strip ? View.VISIBLE : View.GONE);
+    if (_toolbar != null)
+      _toolbar.setVisibility(show_strip ? View.GONE : View.VISIBLE);
   }
 
   void show_tools_pane()
@@ -1273,10 +1292,7 @@ public class Keyboard2 extends InputMethodService
       // The toolbar and the word strip share one slot: the toolbar shows while
       // the field is empty, the strip takes its place as soon as a word is
       // being typed, so the keyboard never jumps.
-      boolean show_strip = suggestions.count > 0;
-      _candidates_view.setVisibility(show_strip ? View.VISIBLE : View.GONE);
-      if (_toolbar != null)
-        _toolbar.setVisibility(show_strip ? View.GONE : View.VISIBLE);
+      update_top_slot(suggestions.count > 0);
     }
 
     public String provide_stateful_key_symbol(KeyValue.Stateful q)

@@ -147,7 +147,8 @@ cat shots/18-touch.txt
 
 # Themes: the Ramadan and Eid looks.
 for th in ramadan eid; do
-  adb shell "sed -i 's|name=\"theme\" value=\"[a-z]*\"|name=\"theme\" value=\"$th\"|' /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
+  adb shell am broadcast -a juloo.keyboard2.DEBUG --es panel theme --es value $th > /dev/null 2>&1 || true
+  sleep 2
   adb shell am force-stop juloo.keyboard2.video
   adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
   sleep 8
