@@ -175,6 +175,19 @@ public class Keyboard2 extends InputMethodService
     // match_parent child inside a wrap_content container measures as tall as
     // the whole screen and leaves an empty band under the keys.
     _video_texture = (TextureView)_keyboard_container_view.findViewById(R.id.video_background);
+    if (_video_texture != null)
+      _video_texture.setSurfaceTextureListener(new TextureView.SurfaceTextureListener()
+      {
+        public void onSurfaceTextureAvailable(android.graphics.SurfaceTexture st, int w, int h)
+        {
+          android.util.Log.i("UKVideo", "surface available " + w + "x" + h);
+          if (_video_background != null)
+            _video_background.on_texture_ready();
+        }
+        public void onSurfaceTextureSizeChanged(android.graphics.SurfaceTexture st, int w, int h) {}
+        public boolean onSurfaceTextureDestroyed(android.graphics.SurfaceTexture st) { return true; }
+        public void onSurfaceTextureUpdated(android.graphics.SurfaceTexture st) {}
+      });
     final View video_layer_view = _keyboard_container_view.findViewById(R.id.video_layer);
     if (video_layer_view != null)
       android.util.Log.i("UKVideo", "video layer visibility=" + video_layer_view.getVisibility()

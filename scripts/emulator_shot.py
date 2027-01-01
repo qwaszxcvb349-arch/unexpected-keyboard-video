@@ -98,7 +98,7 @@ def main():
         adb("shell", "settings", "put", "secure", "default_input_method", IME)
 
     adb("exec-out", "screencap", "-p")  # warm up
-    time.sleep(3)
+    time.sleep(8)
     cur, sh = ime_state()
     with open(os.path.join(SHOTS, "ime-before-shot.txt"), "w") as f:
         f.write("mCurMethodId=%s\nmInputShown=%s\nSHOWN=%d\n" % (cur, sh, shown))

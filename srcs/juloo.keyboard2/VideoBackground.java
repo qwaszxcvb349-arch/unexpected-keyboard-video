@@ -107,6 +107,19 @@ public final class VideoBackground
     return _player != null || _image_shown;
   }
 
+  /** Called when the [TextureView] finally has a surface: the player was
+      attached before the keyboard was laid out, so hand it the texture again
+      and make sure it is playing. */
+  public void on_texture_ready()
+  {
+    Log.i(TAG, "texture ready, player=" + (_player != null));
+    if (_player == null)
+      return;
+    _player.setVideoTextureView(_view);
+    if (_resumed)
+      _player.play();
+  }
+
   /** Dimming applied to the background, in percent, after the readability
       floor. */
   public int effective_dim()
