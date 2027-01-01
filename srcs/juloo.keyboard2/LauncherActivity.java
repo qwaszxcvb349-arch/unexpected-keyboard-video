@@ -92,6 +92,41 @@ public class LauncherActivity extends Activity implements Handler.Callback
     return super.onOptionsItemSelected(item);
   }
 
+  @Override
+  protected void onResume()
+  {
+    super.onResume();
+    show_ime_warning_if_needed();
+  }
+
+  /** The keyboard can fall back to another one after an update: say so, with
+      the button that brings it back. */
+  private void show_ime_warning_if_needed()
+  {
+    View warning = findViewById(R.id.launcher_ime_warning);
+    View fix = findViewById(R.id.launcher_ime_fix);
+    if (warning == null || fix == null)
+      return;
+    boolean ours = false;
+    try
+    {
+      String current = Settings.Secure.getString(getContentResolver(),
+          Settings.Secure.DEFAULT_INPUT_METHOD);
+      ours = current != null && current.startsWith(getPackageName() + "/");
+      if (!ours)
+      {
+        InputMethodManager imm =
+          (InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
+        for (android.view.inputmethod.InputMethodInfo info : imm.getEnabledInputMethodList())
+          if (info.getPackageName().equals(getPackageName()))
+            ours = true;
+      }
+    }
+    catch (Exception e) { /* Never break the launcher. */ }
+    warning.setVisibility(ours ? View.GONE : View.VISIBLE);
+    fix.setVisibility(ours ? View.GONE : View.VISIBLE);
+  }
+
   public void launch_imesettings(View _btn)
   {
     startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));

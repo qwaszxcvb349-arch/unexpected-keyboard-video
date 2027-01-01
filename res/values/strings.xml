@@ -241,4 +241,6 @@
   <string name="tool_one_handed">وضع اليد الواحدة</string>
   <string name="pref_theme_e_ramadan">رمضان</string>
   <string name="pref_theme_e_eid">العيد</string>
+  <string name="launcher_ime_off">The keyboard is not the one in use right now.</string>
+  <string name="launcher_ime_fix">Bring the keyboard back</string>
 </resources>
