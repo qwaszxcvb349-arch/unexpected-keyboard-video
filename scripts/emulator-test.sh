@@ -145,6 +145,16 @@ echo "fast triple tap -> $(field_text)" >> shots/18-touch.txt
 adb exec-out screencap -p > shots/18-touch.png
 cat shots/18-touch.txt
 
+# Themes: the Ramadan and Eid looks.
+for th in ramadan eid; do
+  adb shell "sed -i 's|name=\"theme\" value=\"[a-z]*\"|name=\"theme\" value=\"$th\"|' /data/user_de/0/juloo.keyboard2.video/shared_prefs/juloo.keyboard2.video_preferences.xml"
+  adb shell am force-stop juloo.keyboard2.video
+  adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
+  sleep 8
+  adb shell input tap 540 2170 || true
+  sleep 15
+  adb exec-out screencap -p > shots/30-theme-$th.png
+done
 adb logcat -d > shots/logcat-silent.txt
 
 adb shell ls -la /data/user_de/0/juloo.keyboard2.video/shared_prefs > shots/06-prefs-dir.txt 2>&1 || true
