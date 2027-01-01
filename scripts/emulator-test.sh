@@ -282,7 +282,10 @@ ls -l shots
 
 # The official keyboard from upstream, installed next to ours, for comparison.
 curl -sL -o /tmp/upstream.apk https://github.com/Julow/Unexpected-Keyboard/releases/download/2.3.0/Unexpected-Keyboard-release.apk || true
-adb install -r /tmp/upstream.apk || true
+adb install -r /tmp/upstream.apk > shots/78-upstream-install.txt 2>&1 || true
+cat shots/78-upstream-install.txt
+adb shell ime list -a -s > shots/79-ime-list-upstream.txt 2>&1 || true
+cat shots/79-ime-list-upstream.txt
 adb shell ime enable juloo.keyboard2/juloo.keyboard2.Keyboard2 || true
 adb shell ime set juloo.keyboard2/juloo.keyboard2.Keyboard2 || true
 adb shell settings put secure default_input_method juloo.keyboard2/juloo.keyboard2.Keyboard2 || true
