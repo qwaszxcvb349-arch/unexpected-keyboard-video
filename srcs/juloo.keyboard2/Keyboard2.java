@@ -589,6 +589,13 @@ public class Keyboard2 extends InputMethodService
   {
     SettingsBackup.Result r = SettingsBackup.write(this);
     Log.i("UKVideo", "backup: " + (r == null ? "null" : r.path));
+    // Say where the file went: a silent save looks like nothing happened.
+    String message;
+    if (r == null || r.error != null)
+      message = "مش قادر أحفظ النسخة الاحتياطية";
+    else
+      message = "النسخة الاحتياطية اتحفظت: " + r.path;
+    android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show();
     back_to_keyboard();
   }
 
