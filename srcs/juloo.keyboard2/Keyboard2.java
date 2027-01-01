@@ -456,7 +456,7 @@ public class Keyboard2 extends InputMethodService
   void run_backup()
   {
     SettingsBackup.Result r = SettingsBackup.write(this);
-    Log.i("UKVideo", "backup: " + (r == null ? "null" : r.path + " ok=" + r.written));
+    Log.i("UKVideo", "backup: " + (r == null ? "null" : r.path));
     back_to_keyboard();
   }
 
