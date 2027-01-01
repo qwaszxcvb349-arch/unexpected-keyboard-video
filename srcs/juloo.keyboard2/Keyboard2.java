@@ -151,9 +151,14 @@ public class Keyboard2 extends InputMethodService
           {
             String v = intent.getStringExtra("value");
             if (v != null)
-              android.preference.PreferenceManager
+            {
+              boolean ok = android.preference.PreferenceManager
                 .getDefaultSharedPreferences(Keyboard2.this)
-                .edit().putString("theme", v).apply();
+                .edit().putString("theme", v).commit();
+              String back = android.preference.PreferenceManager
+                .getDefaultSharedPreferences(Keyboard2.this).getString("theme", "?");
+              Log.i("UKVideo", "theme set " + v + " stored=" + ok + " read=" + back);
+            }
             return;
           }
           if (panel.equals("type"))
@@ -827,7 +832,9 @@ public class Keyboard2 extends InputMethodService
       _candidates_view.refresh_config(_config);
       _keyeventhandler.dictionary_changed();
     }
-    _candidates_view.setVisibility(should_show ? View.VISIBLE : View.GONE);
+    // Only one of the two is ever visible: the strip takes the slot when it
+    // has words, the toolbar keeps it otherwise.
+    update_top_slot(false);
   }
 
   /** Might re-create the keyboard view. [set_layout()] and [setInputView()]
