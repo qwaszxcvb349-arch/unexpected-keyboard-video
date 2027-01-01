@@ -186,8 +186,9 @@ public final class Config extends ConfigPrefs
     characterSize = character_size * characterSizeScale;
     theme = getThemeId(res, super.theme);
     Keyboard2View.space_label_override = res.getString(R.string.space_label);
-    extra_keys_param = ExtraKeysPreference.get_extra_keys(_prefs);
-    extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
+    // Keys carry only their letter and digit: no Esc/Ctrl/icon corner keys.
+    extra_keys_param = new java.util.HashMap<KeyValue, KeyboardData.PreferredPos>();
+    extra_keys_custom = new java.util.HashMap<KeyValue, KeyboardData.PreferredPos>();
     // Set by the keyboard itself, these have no UI and no entry in [ConfigPrefs].
     clipboard_history_enabled = _prefs.getBoolean("clipboard_history_enabled", false);
     _current_layout_id_narrow = _prefs.getInt("current_layout_portrait", 0);

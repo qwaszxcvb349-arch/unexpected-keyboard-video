@@ -208,6 +208,26 @@ public class Keyboard2 extends InputMethodService
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
     _keyboard_content_view = (ViewGroup)_keyboard_container_view.findViewById(R.id.keyboard_content);
     _toolbar = _keyboard_container_view.findViewById(R.id.toolbar);
+    // The video layer fills the keyboard but must not stretch it: a
+    // match_parent child inside a wrap_content container measures as tall as
+    // the whole screen and leaves an empty band under the keys.
+    final View video_layer_view = _keyboard_container_view.findViewById(R.id.video_layer);
+    _keyboard_content_view.addOnLayoutChangeListener(
+        new View.OnLayoutChangeListener()
+        {
+          public void onLayoutChange(View v, int l, int t, int r, int b,
+              int ol, int ot, int or, int ob)
+          {
+            if (video_layer_view == null)
+              return;
+            ViewGroup.LayoutParams lp = video_layer_view.getLayoutParams();
+            if (lp.height != b - t)
+            {
+              lp.height = b - t;
+              video_layer_view.setLayoutParams(lp);
+            }
+          }
+        });
     _decor_pane = null;
     if (_video_background != null)
       _video_background.release();

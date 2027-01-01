@@ -33,6 +33,7 @@ public class CandidatesView extends LinearLayout
   {
     super.onFinishInflate();
     removeAllViews();
+    setBackgroundColor(0xFF11151B);
     float d = getResources().getDisplayMetrics().density;
     for (int i = 0; i < NUM_CANDIDATES; i++)
     {

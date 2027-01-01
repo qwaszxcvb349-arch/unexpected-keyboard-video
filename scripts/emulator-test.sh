@@ -106,7 +106,8 @@ adb logcat -d -s UKVideo | grep 'debug panel' | tail -12 || true
 field_text() {
   adb shell uiautomator dump /sdcard/ui9.xml > /dev/null 2>&1
   adb shell cat /sdcard/ui9.xml 2>/dev/null \
-    | grep -o 'text="[^"]*"' | grep -v 'text=""' | tail -1
+    | grep 'class="android.widget.EditText"' \
+    | grep -o 'text="[^"]*"' | tail -1
 }
 adb shell am start -a android.intent.action.SENDTO -d sms:10087 || true
 sleep 6
