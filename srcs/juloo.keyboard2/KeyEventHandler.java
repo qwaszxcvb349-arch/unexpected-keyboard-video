@@ -130,7 +130,6 @@ public final class KeyEventHandler
     update_meta_state(mods);
   }
 
-  @Override
   /** The editor connection, for the space-bar cursor drag. */
   public InputConnection getCurrentInputConnection()
   {

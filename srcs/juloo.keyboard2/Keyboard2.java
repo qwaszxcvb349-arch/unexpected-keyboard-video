@@ -368,15 +368,33 @@ public class Keyboard2 extends InputMethodService
       new android.view.ContextThemeWrapper(this, _config.theme);
     android.util.TypedValue tv = new android.util.TypedValue();
     int accent = 0xFF06B6D4;
+    int key = 0xFF1E293B;
+    int label = 0xFFFFFFFF;
     if (ctx.getTheme().resolveAttribute(R.attr.colorKeyActivated, tv, true) && tv.data != 0)
       accent = tv.data;
-    int ink = 0xFFFFFFFF;
-    if (ctx.getTheme().resolveAttribute(R.attr.colorLabelActivated, tv, true) && tv.data != 0)
-      ink = tv.data;
+    if (ctx.getTheme().resolveAttribute(R.attr.colorKey, tv, true) && tv.data != 0)
+      key = tv.data;
+    if (ctx.getTheme().resolveAttribute(R.attr.colorLabel, tv, true) && tv.data != 0)
+      label = tv.data;
+    // The accent has to stand out from the keys: on themes whose accent is
+    // close to the key colour (Ramadan's purple) the label colour is used
+    // instead, so the circle is always visible.
+    if (Math.abs(luma(accent) - luma(key)) < 0.25f)
+      accent = label;
+    int ink = luma(accent) > 0.5f ? 0xFF101828 : 0xFFFFFFFF;
     primary.setTextColor(ink);
     second.setTextColor(ink);
     primary.setBackground(accent_circle(accent, arabic));
     second.setBackground(accent_circle(accent, !arabic));
+  }
+
+  /** Perceived brightness of a colour, 0 to 1. */
+  static float luma(int c)
+  {
+    float r = ((c >> 16) & 0xFF) / 255f;
+    float g = ((c >> 8) & 0xFF) / 255f;
+    float b = (c & 0xFF) / 255f;
+    return 0.299f * r + 0.587f * g + 0.114f * b;
   }
 
   /** An oval in the theme accent colour, or nothing. */
