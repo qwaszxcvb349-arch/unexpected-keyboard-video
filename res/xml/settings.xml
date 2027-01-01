@@ -92,7 +92,7 @@
   </PreferenceCategory>
   <PreferenceCategory android:title="@string/pref_category_sound_haptics">
     <ListPreference android:key="key_sound" android:defaultValue="off" android:entries="@array/pref_key_sound_entries" android:entryValues="@array/pref_key_sound_values" android:title="@string/in_pref_key_sound_title" android:summary="%s" />
-    <CheckBoxPreference android:key="arabic_digits" android:defaultValue="false" android:title="@string/in_pref_arabic_digits_title" android:summary="@string/in_pref_arabic_digits_summary" />
+    <CheckBoxPreference android:key="arabic_digits" android:defaultValue="true" android:title="@string/in_pref_arabic_digits_title" android:summary="@string/in_pref_arabic_digits_summary" />
     <CheckBoxPreference android:key="auto_arabic_punct" android:defaultValue="true" android:title="@string/in_pref_arabic_punct_title" android:summary="@string/in_pref_arabic_punct_summary" />
     <CheckBoxPreference android:key="shortcuts_enabled" android:defaultValue="true" android:title="@string/in_shortcuts_title" />
   </PreferenceCategory>

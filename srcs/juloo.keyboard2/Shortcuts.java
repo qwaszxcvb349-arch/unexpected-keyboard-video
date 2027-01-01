@@ -177,8 +177,18 @@ public final class Shortcuts
     String sentence = expand(prefs, word);
     if (sentence == null)
       return false;
-    conn.deleteSurroundingText(end - start, 0);
-    conn.commitText(sentence + text.substring(stop, end), 1);
+    // One edit for the delete and the insert: apps that re-read the text
+    // between the two calls can otherwise put the letters out of order.
+    conn.beginBatchEdit();
+    try
+    {
+      conn.deleteSurroundingText(end - start, 0);
+      conn.commitText(sentence + text.substring(stop, end), 1);
+    }
+    finally
+    {
+      conn.endBatchEdit();
+    }
     return true;
   }
 
@@ -524,7 +534,7 @@ public final class Shortcuts
     {
       if (text == null)
         return null;
-      boolean arabic_digits = prefs.getBoolean(KEY_ARABIC_DIGITS, false);
+      boolean arabic_digits = prefs.getBoolean(KEY_ARABIC_DIGITS, true);
       String result = digits(text, arabic_digits);
       if (prefs.getBoolean(KEY_ARABIC_PUNCT, true)
           && (arabic_context || has_arabic(text)))

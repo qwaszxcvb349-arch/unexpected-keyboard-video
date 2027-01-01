@@ -278,7 +278,7 @@ public final class KeyEventHandler
     if (text.length() == 1)
     {
       text = Shortcuts.Typing.digits(text,
-          prefs.getBoolean(Shortcuts.Typing.KEY_ARABIC_DIGITS, false));
+          prefs.getBoolean(Shortcuts.Typing.KEY_ARABIC_DIGITS, true));
       if (prefs.getBoolean(Shortcuts.Typing.KEY_ARABIC_PUNCT, true))
         text = Shortcuts.Typing.punctuation(text);
     }

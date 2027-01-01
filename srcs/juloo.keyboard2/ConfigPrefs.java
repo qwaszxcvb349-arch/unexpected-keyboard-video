@@ -123,7 +123,7 @@ public class ConfigPrefs
     date_insert = prefs.getBoolean("date_insert", true);
     translation_enabled = prefs.getBoolean("translation_enabled", true);
     key_sound = Key_sound.of_string(prefs.getString("key_sound", "off"), Key_sound.Off);
-    arabic_digits = prefs.getBoolean("arabic_digits", false);
+    arabic_digits = prefs.getBoolean("arabic_digits", true);
     auto_arabic_punct = prefs.getBoolean("auto_arabic_punct", true);
     shortcuts_enabled = prefs.getBoolean("shortcuts_enabled", true);
   }
