@@ -36,26 +36,55 @@ adb shell settings put global hide_error_dialogs 1 || true
 adb shell settings put global window_animation_scale 0 || true
 adb shell settings put global transition_animation_scale 0 || true
 adb shell settings put global animator_duration_scale 0 || true
+adb shell wm size || true
 adb shell am start -a android.intent.action.SENDTO -d sms:10086 || true
 
-# Tap the message field and wait for OUR keyboard to actually be on screen.
+# Find the message field on screen and tap its real centre, then wait for OUR
+# keyboard to actually be visible.
 shown=0
-for i in $(seq 1 12); do
+for i in $(seq 1 10); do
   sleep 5
-  adb shell input tap 540 2230 || true
-  sleep 3
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+  XY=$(python3 - <<'PYEOF'
+import re
+try:
+    s = open('/tmp/ui.xml', encoding='utf-8', errors='replace').read()
+except Exception:
+    print(''); raise SystemExit
+best = None
+for m in re.finditer(r'<node[^>]*>', s):
+    t = m.group(0)
+    if 'EditText' not in t and 'android.widget.EditText' not in t:
+        continue
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', t)
+    if not b:
+        continue
+    x1, y1, x2, y2 = map(int, b.groups())
+    if x2 - x1 < 50 or y2 - y1 < 20:
+        continue
+    best = ((x1 + x2) // 2, (y1 + y2) // 2)
+if best:
+    print('%d %d' % best)
+PYEOF
+)
+  if [ -z "$XY" ]; then XY="540 2230"; fi
+  echo "try $i: tap $XY"
+  adb shell input tap $XY || true
+  sleep 4
   cur=$(adb shell dumpsys input_method | grep -m1 'mCurMethodId' || true)
   sh=$(adb shell dumpsys input_method | grep -m1 'mInputShown' || true)
-  echo "try $i: $cur | $sh"
+  focus=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus || true)
+  echo "try $i: $cur | $sh | $focus"
   if echo "$cur" | grep -q juloo.keyboard2.video && echo "$sh" | grep -q 'true'; then
     shown=1
     break
   fi
-  # Keep our IME selected if something switched it away.
   adb shell ime enable juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
   adb shell ime set juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
   adb shell settings put secure default_input_method juloo.keyboard2.video/juloo.keyboard2.Keyboard2 || true
 done
+adb exec-out screencap -p > shots/last-try.png || true
 
 # Let the player start and the see-through state settle.
 sleep 4
