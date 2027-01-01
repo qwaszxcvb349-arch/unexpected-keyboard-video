@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- نصوص الخلفية ولوحة الإعدادات السريعة. كل مفتاح يبدأ بـ bg_.
+     النص العربي هو الافتراضي كمان، عشان مفيش إنجليزي يظهر على أي لغة للجهاز. -->
+<resources>
+    <!-- اختيار الخلفية -->
+    <string name="bg_pref_dialog_title">خلفية الكيبورد</string>
+    <string name="bg_pref_choose">اختار فيديو أو صورة</string>
+    <string name="bg_pref_clear">شيل الخلفية</string>
+    <string name="bg_pref_empty">مفيش خلفية مختارة، دوس تختار واحدة</string>
+    <string name="bg_pref_missing">الملف مش متاح تاني، اختار ملف غيره</string>
+    <string name="bg_pref_image">صورة: %1$s</string>
+    <string name="bg_pref_video">فيديو: %1$s</string>
+
+    <!-- الإعدادات السريعة -->
+    <string name="bg_qs_title">إعدادات سريعة</string>
+    <string name="bg_close">\u2328</string>
+    <string name="bg_all_settings">كل الإعدادات</string>
+    <string name="bg_tab_theme">الثيم</string>
+    <string name="bg_tab_size">الحجم</string>
+    <string name="bg_tab_sound">الصوت</string>
+    <string name="bg_tab_vibration">الاهتزاز</string>
+    <string name="bg_tab_background">الخلفية</string>
+    <string name="bg_tab_decor">الزخرفة</string>
+    <string name="bg_tab_language">اللغة</string>
+
+    <!-- الثيم -->
+    <string name="bg_theme_title">ألوان الكيبورد</string>
+
+    <!-- الحجم -->
+    <string name="bg_size_title">حجم الكيبورد</string>
+    <string name="bg_size_height">ارتفاع الكيبورد</string>
+    <string name="bg_size_key">حجم المفتاح</string>
+    <string name="bg_size_hspace">المسافة الأفقية بين المفاتيح</string>
+    <string name="bg_size_vspace">المسافة الرأسية بين المفاتيح</string>
+    <string name="bg_size_side">الهوامش الجانبية</string>
+    <string name="bg_size_bottom">الفراغ السفلي</string>
+    <string name="bg_size_reset">استرجاع الحجم الافتراضي</string>
+
+    <!-- الأصوات -->
+    <string name="bg_sound_key">صوت المفاتيح</string>
+    <string name="bg_sound_off">إيقاف</string>
+    <string name="bg_sound_click">تك</string>
+    <string name="bg_sound_tock">طق</string>
+    <string name="bg_sound_pop">بوب</string>
+    <string name="bg_sound_note">صوت المفاتيح بيتبع أصوات اللمس في النظام.</string>
+
+    <!-- الاهتزاز -->
+    <string name="bg_vibrate_title">الاهتزاز</string>
+    <string name="bg_vibrate_on">اهتزاز عند الضغط على المفتاح</string>
+    <string name="bg_vibrate_strength">قوة الاهتزاز</string>
+    <string name="bg_vibrate_note">الاهتزاز الخفيف بيوفر البطارية، والقوي أسهل في الإحساس بيه.</string>
+
+    <!-- الخلفية -->
+    <string name="bg_bg_title">الخلفية ورا المفاتيح</string>
+    <string name="bg_bg_enabled">إظهار الخلفية</string>
+    <string name="bg_bg_none">مفيش خلفية مختارة</string>
+    <string name="bg_bg_is_image">صورة: %1$s</string>
+    <string name="bg_bg_is_video">فيديو: %1$s</string>
+    <string name="bg_bg_choose">اختار ملف</string>
+    <string name="bg_bg_choose_note">الملف بيتختار من شاشة الإعدادات، فيديو أو صورة من المعرض.</string>
+    <string name="bg_bg_sound">صوت الفيديو</string>
+    <string name="bg_bg_silent">صورة بس</string>
+    <string name="bg_bg_sound_on">صورة وصوت</string>
+    <string name="bg_bg_dim">تعتيم الخلفية</string>
+    <string name="bg_bg_key_alpha">شفافية المفاتيح</string>
+    <string name="bg_bg_floor_note">المفاتيح مش بتبقى شفافة خالص، والخلفية بتعتّم أكتر لما الحروف تبقى صعبة القراءة.</string>
+
+    <!-- الزخرفة -->
+    <string name="bg_decor_title">زخرفة النص</string>
+    <string name="bg_decor_open">افتح لوحة الزخرفة</string>
+    <string name="bg_decor_note">بيحوّل الكلمة اللي بتكتبها لكلمة مزخرفة، بـ 52 نمط.</string>
+
+    <!-- اللغة -->
+    <string name="bg_lang_title">اللغة</string>
+    <string name="bg_lang_manage">إدارة اللغات</string>
+    <string name="bg_lang_note">دوس على لغة عشان تحوّل لها على طول.</string>
+
+    <!-- ترجمة اللي بيتنسخ -->
+    <string name="bg_tp_to_arabic">ترجمة للعربي</string>
+    <string name="bg_tp_to_english">ترجمة للإنجليزي</string>
+    <string name="bg_tp_franco">فرانكو → عربي</string>
+    <string name="bg_tp_busy">بيترجم…</string>
+    <string name="bg_tp_failed">الترجمة مش متاحة</string>
+    <string name="bg_tp_no_field">مفيش حقل مفتوح</string>
+    <string name="bg_tp_close">\u00d7</string>
+
+    <!-- نسخة احتياطية للإعدادات -->
+    <string name="bg_tab_backup">احتياطي</string>
+    <string name="bg_bk_title">نسخة احتياطية للإعدادات</string>
+    <string name="bg_bk_save">احفظ نسخة</string>
+    <string name="bg_bk_restore_last">استرجع آخر نسخة</string>
+    <string name="bg_bk_restore_clip">استرجع من الحافظة</string>
+    <string name="bg_bk_saved">اتحفظت: %1$s (%2$d إعداد)</string>
+    <string name="bg_bk_restored">اترجعت %2$d إعداد من %1$s</string>
+    <string name="bg_bk_none">مفيش نسخة احتياطية</string>
+    <string name="bg_bk_none_yet">لسه محفظتش نسخة.</string>
+    <string name="bg_bk_failed">الملف مش اتكتب</string>
+    <string name="bg_bk_bad">دي مش نسخة إعدادات</string>
+    <string name="bg_bk_empty">مفيش حاجة في الحافظة</string>
+    <string name="bg_bk_from_clipboard">الحافظة</string>
+    <string name="bg_bk_note">ملف JSON فيه إعدادات الكيبورد بس: مفيش باسوردات ولا نص كتبته ولا حاجة من الحافظة، ومسار ملف الخلفية مش جواه.</string>
+
+    <!-- وضع الخصوصية -->
+    <string name="bg_tab_privacy">الخصوصية</string>
+    <string name="bg_pv_title">وضع الخصوصية</string>
+    <string name="bg_pv_on">وضع الخصوصية</string>
+    <string name="bg_pv_why">بيوقف سجل الحافظة، والقاموس الشخصي، وأي نص بيتحفظ من كتابتك.</string>
+    <string name="bg_pv_state_on">شغال: الكيبورد مش بيحفظ حاجة.</string>
+    <string name="bg_pv_state_off">مقفول: سجل الحافظة ماشي على إعداده.</string>
+</resources>
