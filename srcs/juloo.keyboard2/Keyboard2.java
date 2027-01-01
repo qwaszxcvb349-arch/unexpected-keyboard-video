@@ -192,6 +192,7 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onDestroy() {
     super.onDestroy();
+    PasteTranslate.release();
 
     if (_video_background != null)
     {
@@ -239,6 +240,7 @@ public class Keyboard2 extends InputMethodService
     _tools_pane = null;
     setup_toolbar();
     setup_tashkeel_row();
+    PasteTranslate.install(_keyboard_container_view);
   }
 
   private void setup_toolbar()
@@ -460,6 +462,44 @@ public class Keyboard2 extends InputMethodService
     back_to_keyboard();
   }
 
+  /** 0: full width, 1: shifted to the right, 2: shifted to the left. */
+  int one_handed_mode()
+  {
+    return android.preference.PreferenceManager
+      .getDefaultSharedPreferences(this).getInt("one_handed_mode", 0);
+  }
+
+  void cycle_one_handed()
+  {
+    int mode = (one_handed_mode() + 1) % 3;
+    android.preference.PreferenceManager.getDefaultSharedPreferences(this)
+      .edit().putInt("one_handed_mode", mode).apply();
+    apply_one_handed();
+    back_to_keyboard();
+  }
+
+  /** Shrink the keys and move them to one side, so one thumb reaches all of
+      them. The toolbar and the word strip stay full width. */
+  void apply_one_handed()
+  {
+    if (_keyboard_layout_view == null)
+      return;
+    android.view.ViewGroup.LayoutParams lp = _keyboard_layout_view.getLayoutParams();
+    int mode = one_handed_mode();
+    int width = getResources().getDisplayMetrics().widthPixels;
+    lp.width = (mode == 0) ? android.view.ViewGroup.LayoutParams.MATCH_PARENT
+      : (int)(width * 0.86f);
+    if (lp instanceof android.widget.LinearLayout.LayoutParams)
+    {
+      android.widget.LinearLayout.LayoutParams llp =
+        (android.widget.LinearLayout.LayoutParams)lp;
+      llp.gravity = (mode == 2) ? android.view.Gravity.START
+        : (mode == 1) ? android.view.Gravity.END
+        : android.view.Gravity.CENTER_HORIZONTAL;
+    }
+    _keyboard_layout_view.setLayoutParams(lp);
+  }
+
   void show_tools_pane()
   {
     ensure_visible();
@@ -509,6 +549,8 @@ public class Keyboard2 extends InputMethodService
             toggle_privacy();
           else if (id.equals("backup"))
             run_backup();
+          else if (id.equals("onehand"))
+            cycle_one_handed();
           else if (id.equals("clipboard"))
             _recvr.handle_event_key(KeyValue.Event.SWITCH_CLIPBOARD);
         }
@@ -839,6 +881,7 @@ public class Keyboard2 extends InputMethodService
     if (_candidates_view != null)
       _candidates_view.setVisibility(View.GONE);
     update_lang_labels();
+    apply_one_handed();
     View tashkeel_row = _keyboard_container_view.findViewById(R.id.tashkeel_row);
     if (tashkeel_row != null)
       tashkeel_row.setVisibility(View.GONE);

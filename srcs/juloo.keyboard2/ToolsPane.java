@@ -43,6 +43,7 @@ public final class ToolsPane
     new Tool("date", R.drawable.ic_tool_general, R.string.tool_date, true),
     new Tool("privacy", R.drawable.ic_tool_size, R.string.tool_privacy, true),
     new Tool("backup", R.drawable.ic_tool_share, R.string.tool_backup, true),
+    new Tool("onehand", R.drawable.ic_tool_size, R.string.tool_one_handed, true),
   };
 
   private final Context _context;

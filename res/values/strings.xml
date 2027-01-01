@@ -238,4 +238,5 @@
   <string name="tool_date">التاريخ</string>
   <string name="tool_privacy">وضع الخصوصية</string>
   <string name="tool_backup">نسخة احتياطية</string>
+  <string name="tool_one_handed">وضع اليد الواحدة</string>
 </resources>
